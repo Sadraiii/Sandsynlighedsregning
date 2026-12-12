@@ -203,4 +203,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     def topics(conn: sqlite3.Connection = Depends(db)) -> list[dict]:
         return [dict(r) for r in conn.execute("SELECT id, parent_id, level, code, name_en, name_da FROM topic ORDER BY id")]
 
+    from .classify_routes import make_router as classify_router
+    app.include_router(classify_router(db))
+
     return app

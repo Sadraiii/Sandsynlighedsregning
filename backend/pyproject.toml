@@ -25,8 +25,9 @@ build-backend = "setuptools.build_meta"
 include = ["dtu02405*"]
 
 [tool.setuptools.package-data]
-"dtu02405.db" = ["schema.sql"]
+"dtu02405.db" = ["schema.sql", "migrations/*.sql"]
 "dtu02405.seed" = ["*.json"]
+"dtu02405.classify" = ["*.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

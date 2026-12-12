@@ -7,4 +7,7 @@
 - [ ] Folder picker in Import (Tauri dialog plugin) instead of typing a path
 - [ ] Package the backend as a sidecar executable (PyInstaller) so the app installs without Python
 - [ ] CI workflow: pytest, `npm run typecheck`, `npm test`, `cargo check`
-- [ ] Topic classification of questions (Phase 2)
+- [x] Topic classification of questions (Phase 2, rule-based; see docs/research/classifier_validation.md)
+- [ ] Review queue UI for flagged classifications (`GET /classify/review-queue`, `POST /questions/{id}/classification`)
+- [ ] Exam statistics view in the desktop app (`GET /classify/stats`)
+- [ ] Re-parse English papers whose shared problem text is missing (classifier borrows the Danish text)
