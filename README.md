@@ -36,7 +36,20 @@ imported for a question, it says so.
 See [docs/ROADMAP.md](docs/ROADMAP.md) for what comes next (problem solver,
 formula reference, learning mode, OCR, semantic search).
 
-## Quick start (Windows)
+## Install (Windows, no Python needed)
+
+Download the installer from GitHub Actions: **Actions > Windows installer >**
+latest green run > artifact **dtu02405-windows-installer** (a zip with
+`DTU 02405_<version>_x64-setup.exe`). Run it; it installs for your user only (no
+admin rights) and contains everything: the backend, Tesseract OCR with English
+and Danish, and the WebView2 runtime, so it also works on a machine with no
+internet. SmartScreen may warn because it is not code-signed (**More info > Run
+anyway**). Then import your course folder from the Import page.
+
+Build it yourself, data/log locations and the offline check after install:
+[docs/PACKAGING.md](docs/PACKAGING.md).
+
+## Development quick start (Windows)
 
 Requirements: Python 3.11+, Node 20+, and for the desktop window the
 [Tauri prerequisites](https://tauri.app/start/prerequisites/) (Rust, WebView2).
