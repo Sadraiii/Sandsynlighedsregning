@@ -1,0 +1,271 @@
+{
+ "source": "Pitman, Probability (1993), chapters 1-6 as taught in DTU 02405 autumn 2026",
+ "topics": [
+  {
+   "code": "1",
+   "level": "chapter",
+   "parent": null,
+   "name_en": "Introduction",
+   "name_da": "Introduktion"
+  },
+  {
+   "code": "2",
+   "level": "chapter",
+   "parent": null,
+   "name_en": "Repeated trials and sampling",
+   "name_da": "Gentagne forsøg og stikprøver"
+  },
+  {
+   "code": "3",
+   "level": "chapter",
+   "parent": null,
+   "name_en": "Random variables",
+   "name_da": "Stokastiske variable"
+  },
+  {
+   "code": "4",
+   "level": "chapter",
+   "parent": null,
+   "name_en": "Continuous distributions",
+   "name_da": "Kontinuerte fordelinger"
+  },
+  {
+   "code": "5",
+   "level": "chapter",
+   "parent": null,
+   "name_en": "Continuous joint distributions",
+   "name_da": "Kontinuerte simultane fordelinger"
+  },
+  {
+   "code": "6",
+   "level": "chapter",
+   "parent": null,
+   "name_en": "Dependence",
+   "name_da": "Afhængighed"
+  },
+  {
+   "code": "1.1",
+   "level": "section",
+   "parent": "1",
+   "name_en": "Equally likely outcomes",
+   "name_da": null
+  },
+  {
+   "code": "1.2",
+   "level": "section",
+   "parent": "1",
+   "name_en": "Interpretations of probability",
+   "name_da": null
+  },
+  {
+   "code": "1.3",
+   "level": "section",
+   "parent": "1",
+   "name_en": "Distributions: axioms, inclusion-exclusion",
+   "name_da": null
+  },
+  {
+   "code": "1.4",
+   "level": "section",
+   "parent": "1",
+   "name_en": "Conditional probability and independence",
+   "name_da": null
+  },
+  {
+   "code": "1.5",
+   "level": "section",
+   "parent": "1",
+   "name_en": "Bayes' rule",
+   "name_da": null
+  },
+  {
+   "code": "1.6",
+   "level": "section",
+   "parent": "1",
+   "name_en": "Sequences of events",
+   "name_da": null
+  },
+  {
+   "code": "2.1",
+   "level": "section",
+   "parent": "2",
+   "name_en": "Binomial distribution",
+   "name_da": null
+  },
+  {
+   "code": "2.2",
+   "level": "section",
+   "parent": "2",
+   "name_en": "Normal approximation to the binomial",
+   "name_da": null
+  },
+  {
+   "code": "2.3",
+   "level": "section",
+   "parent": "2",
+   "name_en": "Normal approximation: derivation",
+   "name_da": null
+  },
+  {
+   "code": "2.4",
+   "level": "section",
+   "parent": "2",
+   "name_en": "Poisson approximation",
+   "name_da": null
+  },
+  {
+   "code": "2.5",
+   "level": "section",
+   "parent": "2",
+   "name_en": "Random sampling, hypergeometric",
+   "name_da": null
+  },
+  {
+   "code": "3.1",
+   "level": "section",
+   "parent": "3",
+   "name_en": "Random variables, joint and marginal distributions",
+   "name_da": null
+  },
+  {
+   "code": "3.2",
+   "level": "section",
+   "parent": "3",
+   "name_en": "Expectation, indicators, Markov inequality",
+   "name_da": null
+  },
+  {
+   "code": "3.3",
+   "level": "section",
+   "parent": "3",
+   "name_en": "Variance, SD, Chebyshev, LLN, CLT",
+   "name_da": null
+  },
+  {
+   "code": "3.4",
+   "level": "section",
+   "parent": "3",
+   "name_en": "Discrete distributions: geometric, negative binomial",
+   "name_da": null
+  },
+  {
+   "code": "3.5",
+   "level": "section",
+   "parent": "3",
+   "name_en": "Poisson distribution",
+   "name_da": null
+  },
+  {
+   "code": "3.6",
+   "level": "section",
+   "parent": "3",
+   "name_en": "Symmetry",
+   "name_da": null
+  },
+  {
+   "code": "4.1",
+   "level": "section",
+   "parent": "4",
+   "name_en": "Densities, uniform and normal",
+   "name_da": null
+  },
+  {
+   "code": "4.2",
+   "level": "section",
+   "parent": "4",
+   "name_en": "Exponential and gamma, Poisson process",
+   "name_da": null
+  },
+  {
+   "code": "4.3",
+   "level": "section",
+   "parent": "4",
+   "name_en": "Hazard rates",
+   "name_da": null
+  },
+  {
+   "code": "4.4",
+   "level": "section",
+   "parent": "4",
+   "name_en": "Change of variable",
+   "name_da": null
+  },
+  {
+   "code": "4.5",
+   "level": "section",
+   "parent": "4",
+   "name_en": "CDFs, maxima and minima",
+   "name_da": null
+  },
+  {
+   "code": "4.6",
+   "level": "section",
+   "parent": "4",
+   "name_en": "Order statistics, beta distribution",
+   "name_da": null
+  },
+  {
+   "code": "5.1",
+   "level": "section",
+   "parent": "5",
+   "name_en": "Uniform distributions in the plane",
+   "name_da": null
+  },
+  {
+   "code": "5.2",
+   "level": "section",
+   "parent": "5",
+   "name_en": "Joint densities",
+   "name_da": null
+  },
+  {
+   "code": "5.3",
+   "level": "section",
+   "parent": "5",
+   "name_en": "Independent normals, Rayleigh, chi-square",
+   "name_da": null
+  },
+  {
+   "code": "5.4",
+   "level": "section",
+   "parent": "5",
+   "name_en": "Sums and ratios, convolution",
+   "name_da": null
+  },
+  {
+   "code": "6.1",
+   "level": "section",
+   "parent": "6",
+   "name_en": "Conditional distributions: discrete",
+   "name_da": null
+  },
+  {
+   "code": "6.2",
+   "level": "section",
+   "parent": "6",
+   "name_en": "Conditional expectation: discrete",
+   "name_da": null
+  },
+  {
+   "code": "6.3",
+   "level": "section",
+   "parent": "6",
+   "name_en": "Conditioning: density case",
+   "name_da": null
+  },
+  {
+   "code": "6.4",
+   "level": "section",
+   "parent": "6",
+   "name_en": "Covariance and correlation",
+   "name_da": null
+  },
+  {
+   "code": "6.5",
+   "level": "section",
+   "parent": "6",
+   "name_en": "Bivariate normal",
+   "name_da": null
+  }
+ ]
+}
