@@ -22,3 +22,9 @@ app/src-tauri/gen/schemas/
 sources/
 data/
 app/tsconfig.tsbuildinfo
+
+# Packaging output (PyInstaller build, staged Tesseract, downloads)
+packaging/build/
+packaging/dist/
+packaging/cache/
+backend/build/

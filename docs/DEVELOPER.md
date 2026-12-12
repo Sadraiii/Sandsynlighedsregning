@@ -8,8 +8,9 @@ Tauri window (React UI)  --HTTP 127.0.0.1:8765-->  FastAPI backend  -->  SQLite 
                                                          +--> store/<sha256>.<ext> (read-only originals)
 ```
 
-The Tauri shell (`app/src-tauri/src/lib.rs`) spawns `python -m dtu02405 serve`
-on start and kills it on exit. The backend binds to loopback only and installs
+The Tauri shell (`app/src-tauri/src/lib.rs`) spawns the backend on start
+(`python -m dtu02405 serve` in development, the bundled PyInstaller build in the
+installed app; see [PACKAGING.md](PACKAGING.md)) and kills it on exit. The backend binds to loopback only and installs
 an offline guard (`dtu02405/offline.py`) that makes any non-loopback socket
 connection raise `NetworkBlocked`.
 
@@ -102,6 +103,22 @@ answers in about 8 seconds, with these known review items:
 
 Where both a short key and a worked solution exist (15/12/2023, 16/12/2022,
 18/12/2019, 18/8/2016) they agree on all 30 answers.
+
+## Packaging and CI
+
+The Windows installer (PyInstaller one-folder backend + Tesseract as a Tauri
+resource, NSIS) and both GitHub workflows are described in
+[PACKAGING.md](PACKAGING.md). Rules that affect other modules:
+
+- New package data (`*.sql`, `*.json` under `backend/dtu02405/`) is picked up by
+  the spec automatically; other file types need a line in
+  `packaging/dtu02405-backend.spec`.
+- Modules imported only by string (plugins, `importlib`) are covered because
+  the spec collects all `dtu02405` submodules; third-party packages imported
+  that way need a `hiddenimports` entry.
+- New heavy dependencies (numpy, scipy, sympy) are collected if installed.
+- CI's `packaging` job builds the frozen backend on Linux and runs `check` and
+  `/health`, so a missing module shows up on every push.
 
 ## Conventions
 

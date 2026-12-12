@@ -5,6 +5,6 @@
 - [ ] Recognise the answer to losn30_5_16 Q24 or allow manual entry with provenance `manual`
 - [ ] Parse `solles*.pdf` lesson solutions and link them to exam 16/12/2004 questions
 - [ ] Folder picker in Import (Tauri dialog plugin) instead of typing a path
-- [ ] Package the backend as a sidecar executable (PyInstaller) so the app installs without Python
-- [ ] CI workflow: pytest, `npm run typecheck`, `npm test`, `cargo check`
+- [x] Package the backend as a sidecar executable (PyInstaller) so the app installs without Python
+- [x] CI workflow: pytest, `npm run typecheck`, `npm test`, `cargo check`
 - [ ] Topic classification of questions (Phase 2)

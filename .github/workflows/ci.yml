@@ -1,0 +1,98 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: backend/pyproject.toml
+      - name: Install Tesseract (eng + dan)
+        run: sudo apt-get update && sudo apt-get install -y tesseract-ocr tesseract-ocr-dan
+      - name: Install backend
+        run: python -m pip install -e "./backend[dev]"
+      - name: pytest
+        working-directory: backend
+        run: python -m pytest -q
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+
+  tauri:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Tauri system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libgtk-3-dev librsvg2-dev \
+            libayatana-appindicator3-dev libsoup-3.0-dev libjavascriptcoregtk-4.1-dev \
+            build-essential pkg-config
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: app/src-tauri
+      # tauri::generate_context! embeds frontendDist, so it must exist.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - name: Build frontend
+        working-directory: app
+        run: npm ci && npm run build
+      - name: cargo check
+        working-directory: app/src-tauri
+        run: cargo check --locked
+
+  packaging:
+    # The PyInstaller build must keep working on every change to the backend.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: backend/pyproject.toml
+      - run: python -m pip install ./backend pyinstaller httpx
+      - name: Build frozen backend
+        run: >
+          python -m PyInstaller --noconfirm --clean
+          --distpath packaging/dist --workpath packaging/build
+          packaging/dtu02405-backend.spec
+      - name: Smoke test frozen backend
+        run: |
+          exe=packaging/dist/dtu02405-backend/dtu02405-backend
+          "$exe" --data-dir "$RUNNER_TEMP/data" check
+          "$exe" --data-dir "$RUNNER_TEMP/data" serve --port 8799 &
+          pid=$!
+          for i in $(seq 1 100); do
+            if curl -sf http://127.0.0.1:8799/health; then echo; echo "ready after $i tries"; kill $pid; exit 0; fi
+            sleep 0.2
+          done
+          kill $pid; echo "backend did not answer /health"; exit 1
