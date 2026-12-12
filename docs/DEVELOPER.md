@@ -79,6 +79,37 @@ Phase 2), `import_issue`. The FTS tables are contentless; their rowids are
 | POST | `/import` `{"paths": [...]}` | import files/folders |
 | GET | `/import/issues` | indexing report |
 | GET | `/topics` | Pitman taxonomy |
+| GET | `/practice/questions`, `/practice/next` | practice questions filtered by `topic`, `difficulty`, `exam_id`, `language`, `only_wrong`, `only_unanswered` (answer hidden) |
+| GET | `/practice/questions/{id}/hints?level=1..3` | hints: topic, method/recognition pattern, official solution page |
+| POST | `/practice/answer` | record an answer, reveal official answer, score +5/−1/0 |
+| GET | `/flashcards`, `/flashcards/due`, `/flashcards/stats` | cards (filter `deck`, `topic`, `q`), due queue, per-deck counts |
+| POST | `/flashcards/{id}/review` `{grade 0..3}` | SM-2 scheduling |
+| POST/DELETE | `/flashcards`, `/flashcards/{id}` | user cards |
+| GET | `/progress/summary`, `/progress/topics`, `/progress/recommendations`, `/progress/missed` | weakness tracking |
+| DELETE | `/progress?confirm=true` | reset attempts and flashcard state |
+| GET | `/exam-sim/sources` | past papers and "mixed" |
+| POST/GET | `/exam-sim/sessions`, `/exam-sim/sessions/{id}` | start / resume a 30-question simulation (answers hidden while running) |
+| PUT | `/exam-sim/sessions/{id}/answers/{pos}` | save an answer or flag |
+| POST/GET | `/exam-sim/sessions/{id}/finish`, `/results` | submit, score and explanations |
+
+## Learning mode (`backend/dtu02405/learning/`)
+
+- `scoring.py`: +5 correct, −1 wrong, 0 for "ved ikke" (option 6), unanswered or no agreed official answer.
+- `questions.py`: loads a question with its agreed official answer and a difficulty from the published
+  share of students answering correctly (≥70% easy, 40-69% medium, <40% hard). Topics come from the
+  `classification` table; until Phase 2 fills it, `topic_guess.py` keyword rules are used and labelled "guess".
+- `attempts.py`: every answered question (practice or exam) is one `attempt` row; `stats.py` reads them.
+- `hints.py`: level 1 topic and Pitman section, level 2 recognition pattern (flashcards), level 3 the official
+  worked-solution page, verbatim. Generated hints are marked `generated: true`.
+- `flashcards.py` + `seed/flashcards.json`: 156 cards in four decks (definitions, formulas, distributions,
+  recognition patterns), SM-2 scheduling. Exponential uses rate λ as in Pitman; the 02402 β = mean form is called out.
+- `stats.py`: mastery per section = recency-weighted, Laplace-smoothed accuracy; recommendations rank
+  (1 − mastery) × exam frequency.
+- `exam_sim.py`: a past paper in order, or "mixed" (30 questions, whole problems kept together, spread over topics).
+  The deadline is enforced server side; unanswered questions count as "ved ikke".
+
+Schema version 2 adds `attempt`, `flashcard`, `flashcard_review`, `exam_session` and `exam_session_question`;
+v1 databases migrate in place.
 
 ## Tests
 

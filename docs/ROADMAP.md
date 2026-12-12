@@ -25,5 +25,9 @@ Each phase ends with a check against the real course material before the next st
 - Sections A-G from the spec: recognise the problem type, list the method with references,
   compute with SymPy/SciPy, and keep official, independently derived and generated content visibly apart
 
-## Phase 5: learning mode and statistics
-- Practice by topic from the exam archive with +5/-1 scoring, progress per Pitman section
+## Learning mode and statistics (built early, on top of Phase 1)
+- [x] Practice by topic and difficulty from the exam archive, hints before the solution, +5/-1 scoring
+- [x] Flashcards: definitions, formulas, distributions, recognition patterns, spaced repetition
+- [x] Weakness tracking per Pitman section with recommendations
+- [x] Exam simulator: 30 questions, options 1-6 (6 = ved ikke), +5/-1, timer, results with explanations
+- [ ] Switch topic filters from keyword guesses to reviewed Phase 2 classification
