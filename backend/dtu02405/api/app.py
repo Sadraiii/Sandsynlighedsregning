@@ -16,6 +16,7 @@ from ..db import connect
 from ..ingest import store
 from ..ingest.importer import import_paths
 from ..search.fts import Filters, official_answers, query_terms, search_pages, search_questions
+from . import exam_sim, flashcards, practice, progress
 
 # Origins of the Tauri webview (Windows/macOS/Linux) and the Vite dev server.
 ALLOWED_ORIGINS = [
@@ -211,5 +212,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     @app.get("/topics")
     def topics(conn: sqlite3.Connection = Depends(db)) -> list[dict]:
         return [dict(r) for r in conn.execute("SELECT id, parent_id, level, code, name_en, name_da FROM topic ORDER BY id")]
+
+    # Learning mode (Phase 4): each feature owns its router module.
+    for module in (practice, flashcards, progress, exam_sim):
+        app.include_router(module.build_router(db))
 
     return app
