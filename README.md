@@ -46,6 +46,8 @@ pip install -e ".[dev]"
 
 # 2. Import the course files you downloaded (see "Getting the course files")
 python -m dtu02405 import C:\Users\<you>\Documents\DTU-02405\sources
+python -m dtu02405 model fetch    # once, with internet: semantic search model (~470 MB)
+python -m dtu02405 index          # embed the archive (import does this too)
 python -m dtu02405 check          # self-check, prints JSON
 
 # 3. Desktop app (starts the backend itself)

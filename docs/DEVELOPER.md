@@ -48,20 +48,63 @@ connection raise `NetworkBlocked`.
 - Queries pasted by the user go through the same `for_search`, so pasted text
   and indexed text match.
 
-## Search (`backend/dtu02405/search/fts.py`)
+## Search (`backend/dtu02405/search/`)
 
-SQLite FTS5 with `unicode61 remove_diacritics 2`, ranked by BM25. Queries of up
-to 4 words require every word (AND); longer pasted text becomes an OR over its
-distinctive words (common Danish/English words and single digits dropped).
-Question ranking weights the question stem above shared problem text and
-options.
+Three engines rank candidates separately, then weighted reciprocal-rank fusion
+(`hybrid.py`, k = 60) combines them:
+
+| Engine | Module | What it catches |
+| --- | --- | --- |
+| keyword | `fts.py` | FTS5 `unicode61 remove_diacritics 2`, BM25. Up to 4 words: AND (falls back to OR if nothing matches); longer pasted text: OR over distinctive words. Stem weighted above problem text and options. |
+| semantic | `embedding.py`, `vectors.py` | `intfloat/multilingual-e5-small` (384 dims, Danish + English) on ONNX Runtime, no torch. Exact dot product in NumPy over float32 vectors stored in SQLite: a few ms for the whole archive. |
+| math | `mathterms.py`, `vectors.py` | Canonical concept tokens (`dist:exponential`, `op:conditional_expectation`, `concept:memoryless`, `sym:phi`, ...) from Danish/English words, symbols (`E(X|Y)`, `Cov`, `Φ`) and typical exam phrasing ("har allerede kørt ... mere"), ranked by BM25 over a small FTS5 table. |
+
+After fusion, a method-aware term adds `METHOD_BONUS × weighted Jaccard` of the
+query's and candidate's concepts, so a question that only shares words with the
+query sinks below one solved the same way. Pages from official sources get a
+small priority boost. Danish and English versions of one question collapse into
+one result with `also_in`.
+
+Filters: `language`, `year_from`/`year_to`, `exam_id`, `topics` (taxonomy code
+prefix through `classification`, so `4` matches `4.2`), `concepts` (all must be
+present), `kinds` (pages). Every result carries `match` with each engine's rank,
+the shared concepts and their labels.
+
+**Similar questions** (`similar_questions`, `similar_to_text`) reuse the
+engines, leave out the source question's own sitting, and attach a
+`method_check`: `same_method`, `related` or `different_method`, labelled "same
+keywords, different method" when the keyword engine ranked it high anyway.
+Topic tags decide when both questions have them; otherwise core concepts must
+overlap and named techniques must agree.
+
+**Index** (`vectors.py`): tables `search_chunk`, `search_embedding`,
+`math_fts`, `search_meta`, created by the search module (not `schema.sql`) so
+they can be dropped and rebuilt. Units are questions (problem + stem) and
+1,000-character page windows with 200 overlap. Incremental by text hash and per
+model id: installing the real model re-embeds everything once, re-importing a
+changed page re-embeds that page. `python -m dtu02405 import` and `POST
+/import` update it; `python -m dtu02405 index` does it on demand.
+
+**Model files** live in `<data_dir>/models/multilingual-e5-small/`
+(`model.onnx`, `tokenizer.json`, `manifest.json` with sha256), or in
+`$DTU02405_MODEL_DIR`, or in `models/` next to a frozen executable. Install them
+once with internet (`python -m dtu02405 model fetch`) or from a folder or USB
+stick (`model import <folder>`). The fetch is refused while the offline guard is
+active, so the running app never downloads anything. Without a model, a
+deterministic character n-gram embedder stands in and `/search/status` reports
+`semantic_model: false`.
+
+**Evaluation**: `tests/fixtures/exam_corpus.py` holds 75 original Danish/English
+questions in 26 method clusters with decoys, and 42 eval queries (pasted with PDF
+artefacts, paraphrased, cross-language, short, decoy). `python -m
+tests.search_eval [data_dir]` prints recall@5 for keyword only, keyword + math
+and hybrid with whichever embedder is installed.
 
 ## Database
 
 `backend/dtu02405/db/schema.sql`. Key tables: `source_document`, `page`,
 `exam`, `question`, `answer_option`, `official_answer`, `topic` (Pitman
-chapter/section tree from `seed/taxonomy.json`), `classification` (empty until
-Phase 2), `import_issue`. The FTS tables are contentless; their rowids are
+chapter/section tree from `seed/taxonomy.json`), `classification`, `import_issue`. The FTS tables are contentless; their rowids are
 `page.id` and `question.id`.
 
 ## API
@@ -70,7 +113,11 @@ Phase 2), `import_issue`. The FTS tables are contentless; their rowids are
 | --- | --- | --- |
 | GET | `/health` | liveness |
 | GET | `/self-check` | offline guard, DB, FTS, originals present, counts |
-| GET | `/search?q=&kinds=&language=&year_from=&year_to=&limit=` | questions + pages |
+| GET | `/search?q=&kinds=&language=&year_from=&year_to=&exam_id=&topics=&concepts=&mode=hybrid\|keyword&limit=` | questions + pages, with match explanation |
+| GET | `/questions/{id}/similar` | questions from other exams, each with a method check |
+| POST | `/search/similar` `{"text": ...}` | similar questions for a pasted new question |
+| GET | `/search/status` | embedding model and index coverage |
+| POST | `/search/index` | build or update the search index |
 | GET | `/questions/{id}` | question, options, official answers, solution pages |
 | GET | `/exams`, `/exams/{id}/questions` | exam archive |
 | GET | `/documents`, `/documents/{id}` | library |

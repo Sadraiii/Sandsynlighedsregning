@@ -13,7 +13,8 @@ Each phase ends with a check against the real course material before the next st
 ## Phase 2: exam-time search quality
 - Classify every exam question by Pitman section (rule-based first, reviewed by hand) and filter by topic
 - Link each question to its worked-solution section precisely (not just the page)
-- Local embedding model for semantic search ("same kind of problem", not just same words), fully offline
+- [x] Local embedding model for semantic search ("same kind of problem", not just same words), fully offline
+- [x] Hybrid ranking (keyword + vectors + math concepts), metadata filters, similar-question search with a method check
 - OCR for scanned solutions (Tesseract, bundled) with a per-page "OCR" marker
 - Manual answer entry for questions with no machine-readable answer, marked as such
 

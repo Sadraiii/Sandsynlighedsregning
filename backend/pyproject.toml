@@ -8,10 +8,13 @@ dependencies = [
     "uvicorn>=0.34,<0.35",
     "pymupdf>=1.25,<1.26",
     "pydantic>=2.10,<3",
+    "numpy>=1.26",
+    "onnxruntime>=1.18",
+    "tokenizers>=0.19",
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8.3", "httpx>=0.28"]
+dev = ["pytest>=8.3", "httpx>=0.28", "onnx>=1.16"]
 
 [project.scripts]
 dtu02405 = "dtu02405.cli:main"
