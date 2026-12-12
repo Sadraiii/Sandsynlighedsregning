@@ -1,4 +1,4 @@
-"""Command line entry point: ``python -m dtu02405 import|serve|check|readiness``."""
+"""Command line entry point: ``python -m dtu02405 import|serve|check|readiness|ocr|bench``."""
 from __future__ import annotations
 
 import argparse
@@ -25,6 +25,10 @@ def main(argv: list[str] | None = None) -> int:
     rdy.add_argument("--full", action="store_true", help="also verify the SHA-256 of every original file")
     rdy.add_argument("--markdown", type=Path, metavar="OUT.md", help="also write the printable Markdown report")
     rdy.add_argument("--json", action="store_true", help="print the report as JSON")
+    ocr = sub.add_parser("ocr", help="OCR pages of imported documents that have no text layer")
+    ocr.add_argument("--all-missing", action="store_true", help="every document whose text status is not full")
+    ocr.add_argument("--doc", type=int, nargs="+", default=[], metavar="ID", help="document ids")
+    ocr.add_argument("--force", action="store_true", help="re-OCR pages that were OCR'd before")
     args = parser.parse_args(argv)
 
     offline.install()
@@ -54,6 +58,11 @@ def main(argv: list[str] | None = None) -> int:
             args.markdown.write_text(render_markdown(report), encoding="utf-8")
             print(f"report written to {args.markdown}")
         return 1 if report["status"] == "fail" else 0
+
+    if args.cmd == "ocr":
+        from .ocr_cli import run_ocr
+
+        return run_ocr(connect(settings.db_path), settings, args.doc, args.all_missing, args.force)
 
     from .api.app import create_app
 

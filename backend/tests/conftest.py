@@ -49,6 +49,12 @@ EXAM_PAGES = [
 KEY_PAGES = [["Eksamen 17. december 2020", "Spørgsmål", "1", "2", "3", "Svar", "5", "2", "1"]]
 
 
+@pytest.fixture(autouse=True)
+def _ocr_off_by_default(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Keep the suite fast: OCR runs only in tests that enable it (test_ocr.py)."""
+    monkeypatch.setenv("DTU02405_OCR", "0")
+
+
 @pytest.fixture()
 def settings(tmp_path: Path) -> Settings:
     return Settings.load(tmp_path / "data")
