@@ -6,10 +6,12 @@ import sqlite3
 from importlib import resources
 from pathlib import Path
 
-SCHEMA_VERSION = 2
+SCHEMA_VERSION = 3
 
-# Incremental migrations, applied in order after the base schema (version 1).
-MIGRATIONS = {2: "migrations/002_taxonomy.sql"}
+# On every upgrade schema.sql is re-applied (it only uses CREATE ... IF NOT EXISTS),
+# then the numbered migrations above the stored version run in order. Version 2 is
+# left to the learning-mode branch, which bumps it with new tables in schema.sql.
+MIGRATIONS = {3: "migrations/003_taxonomy.sql"}
 
 
 def connect(path: Path | str) -> sqlite3.Connection:
@@ -33,9 +35,8 @@ def migrate(conn: sqlite3.Connection) -> None:
     if current < SCHEMA_VERSION:
         pkg = resources.files(__package__)
         with conn:
-            if current < 1:
-                conn.executescript(pkg.joinpath("schema.sql").read_text(encoding="utf-8"))
-                current = 1
+            conn.executescript(pkg.joinpath("schema.sql").read_text(encoding="utf-8"))
+            current = max(current, 1)
             for version in sorted(v for v in MIGRATIONS if v > current):
                 conn.executescript(pkg.joinpath(MIGRATIONS[version]).read_text(encoding="utf-8"))
                 current = version

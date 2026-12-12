@@ -1,4 +1,4 @@
--- Schema version 2: taxonomy tags and rule-based classification.
+-- Schema version 3: taxonomy tags and rule-based classification.
 -- topic keeps the Pitman tree (chapter > section > problem_type); tag holds the
 -- cross-cutting labels (distribution, method, answer_form, trap).
 
