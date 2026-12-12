@@ -79,6 +79,35 @@ Phase 2), `import_issue`. The FTS tables are contentless; their rowids are
 | POST | `/import` `{"paths": [...]}` | import files/folders |
 | GET | `/import/issues` | indexing report |
 | GET | `/topics` | Pitman taxonomy |
+| GET | `/readiness?full=false` | pre-exam readiness report (see below) |
+| GET | `/readiness/report.md?full=false` | the same report as printable Markdown (download) |
+| GET | `/offline` | offline guard state, env vars set, blocked network attempts |
+
+## Offline guard and readiness (`offline.py`, `readiness.py`, `api/readiness.py`)
+
+`offline.install()` (called by every CLI command before anything else) patches
+`socket.socket.connect`/`connect_ex`/`sendto`, `socket.create_connection`,
+`socket.getaddrinfo` and `gethostbyname(_ex)` so that only loopback targets
+(`localhost`, `127.x`, `::1`) work; anything else raises `NetworkBlocked`. It
+also sets `HF_HUB_OFFLINE`, `TRANSFORMERS_OFFLINE`, `HF_DATASETS_OFFLINE`,
+`HF_HUB_DISABLE_TELEMETRY`, `DO_NOT_TRACK` and adds loopback to `NO_PROXY`.
+Blocked attempts are counted with the last 10 targets (`offline.status()`).
+`uninstall()` restores the socket functions and the environment.
+
+`run_readiness(settings, full=False)` returns `{status, ok, full, generated_at,
+app_version, data_dir, summary, counts, network, checks[]}`; each check has `id`,
+`label`, `status` (ok/warn/fail), `message`, `details`. Checks: offline guard,
+database + schema version, FTS (MATCH probe and row counts equal `page`/`question`),
+original files in the store (fast: exists and non-empty; full: SHA-256), exam
+archive coverage (unanswered questions by exam), open import issues, pages
+needing OCR, math engine (sympy/scipy/numpy versions), OCR engine
+(`dtu02405.ingest.ocr.ocr_available()` if present), free disk space, app
+version. Overall status is the worst check. `create_app` runs the fast check once
+at startup and logs a summary (never blocks). CLI:
+`python -m dtu02405 readiness [--full] [--markdown out.md] [--json]` exits 1 on fail.
+In the UI the header indicator (`OfflineIndicator.tsx`) polls `/readiness` every
+30 s; `/readiness` page (`ReadinessPage.tsx`) shows every check, runs the full
+check and saves the Markdown report.
 
 ## Tests
 

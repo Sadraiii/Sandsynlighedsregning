@@ -200,3 +200,50 @@ export const PROVENANCE_LABEL: Record<OfficialAnswer["provenance"], string> = {
   official_answer_key: "Official answer key",
   official_exam_solution: "Official worked solution",
 };
+
+// --- Readiness and offline status (backend/dtu02405/readiness.py, api/readiness.py) ---
+
+export type ReadinessStatus = "ok" | "warn" | "fail";
+
+export interface ReadinessCheck {
+  id: string;
+  label: string;
+  status: ReadinessStatus;
+  message: string;
+  details: Record<string, unknown>;
+}
+
+export interface BlockedAttempts {
+  count: number;
+  recent: { kind: string; target: string; at: string }[];
+}
+
+export interface ReadinessReport {
+  status: ReadinessStatus;
+  ok: boolean;
+  full: boolean;
+  generated_at: string;
+  app_version: string;
+  data_dir: string;
+  summary: Record<ReadinessStatus, number>;
+  counts: Record<string, number>;
+  network: BlockedAttempts;
+  checks: ReadinessCheck[];
+}
+
+export interface OfflineStatus {
+  installed: boolean;
+  patched: string[];
+  env: Record<string, string | null>;
+  blocked: BlockedAttempts;
+}
+
+export const readinessApi = {
+  readiness: (full = false) => getJson<ReadinessReport>(`/readiness?full=${full}`),
+  offline: () => getJson<OfflineStatus>("/offline"),
+  reportMarkdown: async (full = false): Promise<string> => {
+    const res = await fetch(`${API_BASE}/readiness/report.md?full=${full}`);
+    if (!res.ok) throw new Error(`${res.status}: ${res.statusText}`);
+    return res.text();
+  },
+};

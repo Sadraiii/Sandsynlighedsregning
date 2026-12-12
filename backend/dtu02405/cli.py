@@ -1,4 +1,4 @@
-"""Command line entry point: ``python -m dtu02405 import|serve|check``."""
+"""Command line entry point: ``python -m dtu02405 import|serve|check|readiness``."""
 from __future__ import annotations
 
 import argparse
@@ -21,6 +21,10 @@ def main(argv: list[str] | None = None) -> int:
     srv = sub.add_parser("serve", help="run the local API for the desktop UI")
     srv.add_argument("--port", type=int, default=8765)
     sub.add_parser("check", help="run the offline self-check and print it as JSON")
+    rdy = sub.add_parser("readiness", help="pre-exam readiness report; exits non-zero when not ready")
+    rdy.add_argument("--full", action="store_true", help="also verify the SHA-256 of every original file")
+    rdy.add_argument("--markdown", type=Path, metavar="OUT.md", help="also write the printable Markdown report")
+    rdy.add_argument("--json", action="store_true", help="print the report as JSON")
     args = parser.parse_args(argv)
 
     offline.install()
@@ -41,13 +45,28 @@ def main(argv: list[str] | None = None) -> int:
               f"unsupported={report.count('unsupported')} failed={report.count('failed')}")
         return 0
 
+    if args.cmd == "readiness":
+        from .readiness import render_markdown, render_text, run_readiness
+
+        report = run_readiness(settings, full=args.full)
+        print(json.dumps(report, indent=2) if args.json else render_text(report))
+        if args.markdown:
+            args.markdown.write_text(render_markdown(report), encoding="utf-8")
+            print(f"report written to {args.markdown}")
+        return 1 if report["status"] == "fail" else 0
+
     from .api.app import create_app
 
     app = create_app(settings)
     if args.cmd == "check":
-        from fastapi.testclient import TestClient
+        try:
+            from fastapi.testclient import TestClient  # needs httpx (dev extra)
+        except ImportError:
+            from .readiness import run_readiness
 
-        result = TestClient(app).get("/self-check").json()
+            result = run_readiness(settings)
+        else:
+            result = TestClient(app).get("/self-check").json()
         print(json.dumps(result, indent=2))
         return 0 if result["ok"] else 1
 

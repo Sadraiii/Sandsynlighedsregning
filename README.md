@@ -28,6 +28,10 @@ imported for a question, it says so.
   whose layout could not be parsed, missing or conflicting answers).
 - **Offline guard**: the backend refuses any outbound connection; the status
   bar shows the self-check on every screen.
+- **Pre-exam readiness**: a header badge (green / amber / red) on every screen
+  and a Readiness page that checks the guard, database, search index, every
+  original file (optionally by SHA-256), answer coverage, OCR and the math
+  engine, and saves a printable report (`python -m dtu02405 readiness --full`).
 
 See [docs/ROADMAP.md](docs/ROADMAP.md) for what comes next (problem solver,
 formula reference, learning mode, OCR, semantic search).
