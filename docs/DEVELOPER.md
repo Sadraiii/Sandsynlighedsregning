@@ -79,6 +79,8 @@ Phase 2), `import_issue`. The FTS tables are contentless; their rowids are
 | POST | `/import` `{"paths": [...]}` | import files/folders |
 | GET | `/import/issues` | indexing report |
 | GET | `/topics` | Pitman taxonomy |
+| POST | `/solve` `{"text", "question_id"?, "template_id"?}` | Problem Solver, sections A to G (docs/SOLVER.md); 404 for unknown ids |
+| GET | `/solver/templates` | method templates for the manual type picker |
 
 ## Tests
 

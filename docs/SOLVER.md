@@ -82,7 +82,7 @@ Response:
 `Ref = {"label", "kind", "pitman_page", "document_id", "page"}`,
 `Given = {"symbol", "value": Value|null, "meaning", "quote", "origin"}`,
 `Step = {"description", "latex", "substituted", "value": Value|null, "origin"}`,
-`Formula = {"name", "latex", "refs", "condition"}`,
+`Formula = {"name", "latex", "refs", "condition", "origin"}` (origin `course_source` when it has refs, else `method_template`),
 `Value = {"latex", "text", "float"}`; `OfficialAnswer` as in `/questions/{id}`.
 
 ## `GET /solver/templates`

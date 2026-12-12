@@ -8,14 +8,16 @@ from pathlib import Path
 from fastapi import Depends, FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from .. import __version__, offline
 from ..config import Settings
 from ..db import connect
 from ..ingest import store
 from ..ingest.importer import import_paths
-from ..search.fts import Filters, official_answers, query_terms, search_pages, search_questions
+from ..search.fts import Filters, query_terms, search_pages, search_questions
+from ..solver import engine as solver_engine
+from ..solver.official import question_detail
 
 # Origins of the Tauri webview (Windows/macOS/Linux) and the Vite dev server.
 ALLOWED_ORIGINS = [
@@ -29,6 +31,12 @@ ALLOWED_ORIGINS = [
 
 class ImportRequest(BaseModel):
     paths: list[str]
+
+
+class SolveRequest(BaseModel):
+    text: str = Field(min_length=1, max_length=20000)
+    question_id: int | None = None
+    template_id: str | None = None
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
@@ -153,38 +161,21 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     @app.get("/questions/{question_id}")
     def question(question_id: int, conn: sqlite3.Connection = Depends(db)) -> dict:
-        q = conn.execute(
-            """SELECT q.*, e.label AS exam_label, e.exam_date, d.original_filename
-               FROM question q JOIN exam e ON e.id = q.exam_id JOIN source_document d ON d.id = q.document_id
-               WHERE q.id = ?""",
-            (question_id,),
-        ).fetchone()
-        if q is None:
+        detail = question_detail(conn, question_id)
+        if detail is None:
             raise HTTPException(404, "question not found")
-        options = [dict(r) for r in conn.execute(
-            "SELECT option_no, text FROM answer_option WHERE question_id = ? ORDER BY option_no", (question_id,))]
-        answers = official_answers(conn, q["exam_id"], q["question_no"])
-        # The official worked solution page(s) for this question, shown verbatim with citation.
-        solution_pages = []
-        for a in answers:
-            if a["provenance"] != "official_exam_solution":
-                continue
-            c = a["citation"]
-            for page_no in (c["page"], c["page"] + 1):
-                row = conn.execute("SELECT text FROM page WHERE document_id = ? AND page_no = ?",
-                                   (c["document_id"], page_no)).fetchone()
-                if row:
-                    solution_pages.append({"document_id": c["document_id"], "filename": c["filename"],
-                                           "page": page_no, "text": row["text"]})
-        return {
-            "id": q["id"], "exam": {"id": q["exam_id"], "label": q["exam_label"], "date": q["exam_date"]},
-            "question_no": q["question_no"], "problem_no": q["problem_no"], "language": q["language"],
-            "problem_text": q["problem_text"], "stem_text": q["stem_text"], "options": options,
-            "parse_ok": bool(q["parse_ok"]),
-            "citation": {"document_id": q["document_id"], "filename": q["original_filename"],
-                         "page": q["page_start"], "page_end": q["page_end"]},
-            "official_answers": answers, "solution_pages": solution_pages,
-        }
+        return detail
+
+    @app.post("/solve")
+    def solve(req: SolveRequest, conn: sqlite3.Connection = Depends(db)) -> dict:
+        try:
+            return solver_engine.solve(conn, req.text, req.question_id, req.template_id)
+        except solver_engine.NotFound as e:
+            raise HTTPException(404, str(e)) from e
+
+    @app.get("/solver/templates")
+    def solver_templates() -> list[dict]:
+        return solver_engine.list_templates()
 
     @app.post("/import")
     def run_import(req: ImportRequest, conn: sqlite3.Connection = Depends(db)) -> dict:
