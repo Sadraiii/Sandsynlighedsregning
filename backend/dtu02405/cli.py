@@ -1,4 +1,4 @@
-"""Command line entry point: ``python -m dtu02405 import|serve|check``."""
+"""Command line entry point: ``python -m dtu02405 import|serve|check|ocr``."""
 from __future__ import annotations
 
 import argparse
@@ -21,6 +21,10 @@ def main(argv: list[str] | None = None) -> int:
     srv = sub.add_parser("serve", help="run the local API for the desktop UI")
     srv.add_argument("--port", type=int, default=8765)
     sub.add_parser("check", help="run the offline self-check and print it as JSON")
+    ocr = sub.add_parser("ocr", help="OCR pages of imported documents that have no text layer")
+    ocr.add_argument("--all-missing", action="store_true", help="every document whose text status is not full")
+    ocr.add_argument("--doc", type=int, nargs="+", default=[], metavar="ID", help="document ids")
+    ocr.add_argument("--force", action="store_true", help="re-OCR pages that were OCR'd before")
     args = parser.parse_args(argv)
 
     offline.install()
@@ -40,6 +44,11 @@ def main(argv: list[str] | None = None) -> int:
         print(f"imported={report.count('imported')} duplicates={report.count('duplicate')} "
               f"unsupported={report.count('unsupported')} failed={report.count('failed')}")
         return 0
+
+    if args.cmd == "ocr":
+        from .ocr_cli import run_ocr
+
+        return run_ocr(connect(settings.db_path), settings, args.doc, args.all_missing, args.force)
 
     from .api.app import create_app
 

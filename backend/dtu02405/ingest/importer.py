@@ -17,7 +17,8 @@ from ..textnorm import fix_pdf_artifacts, for_search
 from . import store
 from .answers import extract_answers
 from .exams import split_exam, validate
-from .extract import extract, is_supported
+from .extract import Extracted, extract, is_empty, is_supported
+from .ocr import LOW_CONFIDENCE
 from .metadata import DocMeta, classify, exam_label
 
 
@@ -74,8 +75,40 @@ def _insert_document(conn: sqlite3.Connection, sha: str, meta: DocMeta, url: str
     return int(cur.lastrowid)
 
 
-def _index_pages(conn: sqlite3.Connection, doc_id: int, pages: list[str], method: str) -> None:
-    for no, raw in enumerate(pages, start=1):
+NEEDS_OCR_MARK = "needs OCR to be searchable"
+LOW_CONF_MARK = "OCR'd with low confidence"
+
+
+def needs_ocr_message(pages: list[str]) -> str:
+    empty = sum(1 for p in pages if is_empty(p))
+    return f"no text layer on {empty} of {len(pages)} pages; {NEEDS_OCR_MARK}"
+
+
+def low_confidence_message(conf: dict[int, float | None]) -> str | None:
+    """Info issue text for OCR'd pages whose mean word confidence is low, else None."""
+    low = sorted(no for no, c in conf.items() if c is not None and c < LOW_CONFIDENCE)
+    if not low:
+        return None
+    detail = ", ".join(f"{no} ({conf[no]:.0f}%)" for no in low)
+    return (f"page(s) {detail} were {LOW_CONF_MARK}; "
+            "check the text against the original before relying on it")
+
+
+def _ocr_issues(conn: sqlite3.Connection, res: FileResult, doc_id: int, name: str, ex: Extracted) -> None:
+    if ex.status != "full":
+        res.issues.append(needs_ocr_message(ex.pages))
+        _issue(conn, doc_id, name, "review", res.issues[-1])
+    if msg := low_confidence_message(ex.ocr_confidence):
+        res.issues.append(msg)
+        _issue(conn, doc_id, name, "info", msg)
+    for err in ex.ocr_errors:
+        if not err.startswith("OCR unavailable"):  # unavailability is covered by "needs OCR"
+            res.issues.append(err)
+            _issue(conn, doc_id, name, "info", err)
+
+
+def _index_pages(conn: sqlite3.Connection, doc_id: int, pages: list[str], methods: list[str]) -> None:
+    for no, (raw, method) in enumerate(zip(pages, methods), start=1):
         text = fix_pdf_artifacts(raw)
         cur = conn.execute(
             "INSERT INTO page(document_id, page_no, text, text_method, char_count) VALUES (?,?,?,?,?)",
@@ -170,12 +203,8 @@ def import_file(conn: sqlite3.Connection, settings: Settings, path: Path, url: s
     with conn:
         doc_id = _insert_document(conn, sha, meta, url, len(extracted.pages), extracted.status)
         res.document_id = doc_id
-        _index_pages(conn, doc_id, extracted.pages, extracted.method)
-        if extracted.status != "full":
-            empty = sum(1 for p in extracted.pages if len(p.strip()) < 40)
-            msg = f"no text layer on {empty} of {len(extracted.pages)} pages; needs OCR to be searchable"
-            res.issues.append(msg)
-            _issue(conn, doc_id, meta.name, "review", msg)
+        _index_pages(conn, doc_id, extracted.pages, extracted.page_methods)
+        _ocr_issues(conn, res, doc_id, meta.name, extracted)
         if meta.kind == "exam" and extracted.status != "none":
             _import_exam(conn, res, meta, doc_id, extracted.pages)
         elif meta.kind in ("exam_solution", "answer_key") and meta.exam_key:

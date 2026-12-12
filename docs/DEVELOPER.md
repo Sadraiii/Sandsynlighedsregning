@@ -23,8 +23,10 @@ connection raise `NetworkBlocked`.
 2. `store.put`: copies the file to `store/<sha256><ext>`, read-only.
    Re-importing identical bytes is a no-op.
 3. `extract.extract`: per-page text with PyMuPDF (HTML and text files are one
-   page). Pages under 40 characters count as empty; `text_status` is `full`,
-   `partial` or `none`, and partial/none raise an import issue asking for OCR.
+   page). Pages under 40 characters count as empty and are OCR'd when
+   Tesseract is available (see "OCR" below). `text_status` (`full`, `partial`,
+   `none`) reflects the text after OCR; partial/none raise a `review` issue
+   asking for OCR.
 4. Pages are stored with `fix_pdf_artifacts` applied and indexed in `page_fts`
    with `for_search` applied.
 5. Exam papers go through `exams.split_exam`: `Opgave N` / `Problem N` starts a
@@ -39,6 +41,44 @@ connection raise `NetworkBlocked`.
    the most answers. Answers are stored per source in `official_answer`; when
    two sources disagree, the import report lists it and the UI shows
    "Official sources disagree" instead of picking one.
+
+### OCR (`ocr.py`, `reocr.py`)
+
+Scanned PDF pages are OCR'd offline with the Tesseract executable (no Python
+OCR dependency). PyMuPDF renders each empty page to a 300 dpi grayscale PNG on
+the calling thread; a `ThreadPoolExecutor` (`cpu_count - 1` workers, min 1)
+pipes the PNGs to `tesseract stdin stdout -l dan+eng --psm 1|3 tsv`
+(`OMP_THREAD_LIMIT=1`, `CREATE_NO_WINDOW` on Windows). The TSV gives the words
+and a mean word confidence per page. PyMuPDF's `get_textpage_ocr` fails with
+PyMuPDF 1.25.x here, which is why the subprocess is used.
+
+- Locating Tesseract: `DTU02405_TESSERACT` (exe or folder; authoritative, a
+  wrong path means unavailable), then the bundled
+  `<dir of sys.executable>/tesseract/` or `<sys._MEIPASS>/tesseract/`, then
+  `PATH`, then `C:\Program Files\Tesseract-OCR\tesseract.exe`. Language data:
+  `DTU02405_TESSDATA`, else `tessdata/` next to the exe, else Tesseract's
+  default. `ocr.ocr_available()` returns `(ok, {path, version, languages, ...})`.
+- **Bundling contract** for the installer: ship `<backend exe dir>/tesseract/`
+  containing `tesseract.exe` + DLLs and `tessdata/` with `eng`, `dan` and
+  `osd` traineddata (`osd` enables orientation detection via `--psm 1`).
+- `DTU02405_OCR=0` disables OCR at import (the test suite sets this by
+  default; `test_ocr.py` enables it). Without Tesseract, import behaves as
+  before: empty pages are flagged "needs OCR", nothing crashes.
+- OCR'd pages are stored with `text_method = 'ocr'` and indexed like any other
+  page, so exam splitting and answer extraction run on OCR text. Pages with
+  mean confidence below 70 get an `info` issue ("check the text against the
+  original"); no "needs OCR" issue is raised when OCR filled the page.
+- Re-OCR an existing library: `python -m dtu02405 ocr --all-missing` (every
+  document whose `text_status` is not `full`), `--doc ID ...`, `--force`
+  (redo pages OCR'd before). `reocr.ocr_documents(conn, settings, doc_ids,
+  force, progress)` replaces the `page` row and its `page_fts` entry
+  (contentless FTS5 with `contentless_delete=1`, so delete by rowid works),
+  recomputes `text_status`, marks old "needs OCR" / low-confidence issues
+  `resolved = 1`, and re-runs answer extraction (keys/solutions without
+  answers) or exam splitting (exams without questions). It prints one line per
+  document with seconds/page. A failing document is reported and skipped.
+- Speed (4-core Linux container, dense A4 text page): about 3.6 s/page with
+  one worker, 1.5 s/page with 3 workers. No schema change.
 
 ### Text artefacts handled by `textnorm.py`
 
@@ -98,7 +138,8 @@ answers in about 8 seconds, with these known review items:
 - `eks18_8_16.pdf` question 28: options are typeset as a formula layout, only 4 parsed.
 - `exam18_12_19.pdf` question 27: no extractable question text.
 - `losn30_5_16.pdf`: answer to question 24 not recognised (29/30).
-- `losn16_12_04.pdf` and many old `pit*.pdf` solutions: scanned, need OCR.
+- `losn16_12_04.pdf` and many old `pit*.pdf` solutions: scanned; OCR'd when
+  Tesseract is installed (otherwise run `python -m dtu02405 ocr --all-missing` later).
 
 Where both a short key and a worked solution exist (15/12/2023, 16/12/2022,
 18/12/2019, 18/8/2016) they agree on all 30 answers.
