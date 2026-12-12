@@ -11,7 +11,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8.3", "httpx>=0.28"]
+dev = ["pytest>=8.3", "httpx>=0.28", "sympy>=1.13"]
 
 [project.scripts]
 dtu02405 = "dtu02405.cli:main"
@@ -26,6 +26,7 @@ include = ["dtu02405*"]
 [tool.setuptools.package-data]
 "dtu02405.db" = ["schema.sql"]
 "dtu02405.seed" = ["*.json"]
+"dtu02405.reference" = ["schema.sql", "data/*.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

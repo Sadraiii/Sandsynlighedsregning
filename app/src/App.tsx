@@ -5,12 +5,14 @@ import ExamsPage from "./pages/ExamsPage";
 import ImportPage from "./pages/ImportPage";
 import LibraryPage from "./pages/LibraryPage";
 import QuestionPage from "./pages/QuestionPage";
+import ReferencePage from "./pages/ReferencePage";
 import SearchPage from "./pages/SearchPage";
 
 const NAV = [
   { to: "/", label: "Search" },
   { to: "/exams", label: "Exam archive" },
   { to: "/library", label: "Library" },
+  { to: "/reference", label: "Formulas" },
   { to: "/import", label: "Import" },
 ];
 
@@ -42,6 +44,8 @@ export default function App() {
         <Route path="/library/:id" element={<DocumentPage />} />
         <Route path="/question/:id" element={<QuestionPage />} />
         <Route path="/import" element={<ImportPage />} />
+        <Route path="/reference" element={<ReferencePage />} />
+        <Route path="/reference/:slug" element={<ReferencePage />} />
       </Routes>
     </div>
   );

@@ -64,6 +64,20 @@ chapter/section tree from `seed/taxonomy.json`), `classification` (empty until
 Phase 2), `import_issue`. The FTS tables are contentless; their rowids are
 `page.id` and `question.id`.
 
+## Formula and distribution reference (`backend/dtu02405/reference/`)
+
+`data/distributions.json` and `data/formulas.json` are the source of truth. On
+startup `ensure_loaded` hashes them and reseeds the `reference_*` tables
+(own `schema.sql`, no main-schema migration) when they change. The loader
+rejects entries missing a field, without a Pitman citation, or with a broken
+`related` link. Parameterisation follows Pitman (exponential rate λ,
+gamma(r, λ), Normal(μ, σ²), Poisson(μ)); entries that differ from the 02402
+sheet carry `other_conventions` warnings shown in the UI. Citations are Pitman
+sections only until page numbers are checked against the book.
+
+Each distribution has a `sympy` block (not served) from which
+`tests/test_reference_sympy.py` re-derives total mass, mean and variance.
+
 ## API
 
 | Method | Path | Purpose |
@@ -79,6 +93,9 @@ Phase 2), `import_issue`. The FTS tables are contentless; their rowids are
 | POST | `/import` `{"paths": [...]}` | import files/folders |
 | GET | `/import/issues` | indexing report |
 | GET | `/topics` | Pitman taxonomy |
+| GET | `/reference?kind=&full=` | formula and distribution reference (full bodies for the UI cache) |
+| GET | `/reference/search?q=&kind=` | prefix FTS over the reference (names weigh 10x) |
+| GET | `/reference/{slug}` | one entry with resolved related entries |
 
 ## Tests
 

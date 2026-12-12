@@ -18,8 +18,9 @@ Each phase ends with a check against the real course material before the next st
 - Manual answer entry for questions with no machine-readable answer, marked as such
 
 ## Phase 3: formula and distribution reference
-- Pitman-parameterised distribution sheet (exponential as rate λ), with the 02402 differences called out
-- KaTeX rendering; every formula links to its Pitman page and lecture slide
+- [x] Pitman-parameterised distribution sheet (exponential as rate λ), with the 02402 differences called out
+- [x] KaTeX rendering, keyboard search, cheat-sheet table; SymPy-verified means and variances
+- [ ] Pitman page numbers and lecture-slide links (sections only for now; needs the book to check)
 
 ## Phase 4: problem solver
 - Sections A-G from the spec: recognise the problem type, list the method with references,

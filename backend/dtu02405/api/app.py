@@ -15,6 +15,8 @@ from ..config import Settings
 from ..db import connect
 from ..ingest import store
 from ..ingest.importer import import_paths
+from ..reference import ensure_loaded as ensure_reference
+from ..reference.api import make_router as reference_router
 from ..search.fts import Filters, official_answers, query_terms, search_pages, search_questions
 
 # Origins of the Tauri webview (Windows/macOS/Linux) and the Vite dev server.
@@ -33,7 +35,9 @@ class ImportRequest(BaseModel):
 
 def create_app(settings: Settings | None = None) -> FastAPI:
     settings = settings or Settings.load()
-    connect(settings.db_path).close()  # create/migrate once at startup
+    startup = connect(settings.db_path)  # create/migrate once at startup
+    ensure_reference(startup)  # formula/distribution reference, reseeded when the bundled JSON changes
+    startup.close()
 
     app = FastAPI(title="DTU 02405 study app", version=__version__)
     app.add_middleware(CORSMiddleware, allow_origins=ALLOWED_ORIGINS, allow_methods=["*"], allow_headers=["*"])
@@ -211,5 +215,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     @app.get("/topics")
     def topics(conn: sqlite3.Connection = Depends(db)) -> list[dict]:
         return [dict(r) for r in conn.execute("SELECT id, parent_id, level, code, name_en, name_da FROM topic ORDER BY id")]
+
+    app.include_router(reference_router(db))
 
     return app
