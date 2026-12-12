@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+
+# Node / Vite
+node_modules/
+app/dist/
+
+# Tauri
+app/src-tauri/target/
+app/src-tauri/gen/schemas/
+
+# Course material is copyrighted: never commit PDFs or the local library.
+*.pdf
+*.ps
+*.sqlite3
+*.sqlite3-*
+sources/
+data/
+app/tsconfig.tsbuildinfo
