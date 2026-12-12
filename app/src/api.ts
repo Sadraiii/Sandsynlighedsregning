@@ -200,3 +200,90 @@ export const PROVENANCE_LABEL: Record<OfficialAnswer["provenance"], string> = {
   official_answer_key: "Official answer key",
   official_exam_solution: "Official worked solution",
 };
+
+// --- Import manager (backend/dtu02405/api/imports.py) ---
+
+export interface PreviewFile {
+  path: string;
+  filename: string;
+  size: number;
+  supported: boolean;
+  already_imported: boolean;
+  document_id: number | null;
+  kind: string;
+  category: string;
+  language: string | null;
+  exam_key: string | null;
+  identifier: string | null;
+  pitman_ref: string | null;
+  priority: number;
+}
+
+export interface ImportPreview {
+  files: PreviewFile[];
+  totals: { files: number; supported: number; unsupported: number; already_imported: number; new: number; bytes: number };
+}
+
+export type FileStatus = "imported" | "duplicate" | "unsupported" | "failed";
+
+export interface JobFileResult {
+  filename: string;
+  path: string;
+  status: FileStatus;
+  document_id: number | null;
+  questions: number;
+  answers: number;
+  issues: string[];
+}
+
+export interface JobSummary {
+  imported: number;
+  duplicates: number;
+  unsupported: number;
+  failed: number;
+  questions: number;
+  answers: number;
+}
+
+export interface ImportJob {
+  id: string;
+  state: "running" | "done" | "failed";
+  total: number;
+  done: number;
+  current_file: string | null;
+  files: JobFileResult[];
+  summary: JobSummary | null;
+  disagreements: string[];
+  error: string | null;
+}
+
+export interface ImportSummary {
+  documents: number;
+  questions: number;
+  answers: number;
+  needs_ocr: number;
+  failed: number;
+  open_issues: Record<ImportIssue["severity"], number>;
+  disagreements: string[];
+  last_job: JobSummary | null;
+}
+
+const postJson = (body: unknown): RequestInit => ({
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify(body),
+});
+
+export const importApi = {
+  preview: (paths: string[]) => getJson<ImportPreview>("/import/preview", postJson({ paths })),
+  startJob: (paths: string[]) => getJson<ImportJob>("/import/jobs", postJson({ paths })),
+  job: (id: string) => getJson<ImportJob>(`/import/jobs/${encodeURIComponent(id)}`),
+  latestJob: () => getJson<ImportJob | null>("/import/jobs/latest"),
+  summary: () => getJson<ImportSummary>("/import/summary"),
+  resolveIssue: (id: number) => getJson<{ id: number; resolved: boolean }>(`/import/issues/${id}/resolve`, { method: "POST" }),
+  reportCsv: async (): Promise<Blob> => {
+    const res = await fetch(API_BASE + "/import/report.csv");
+    if (!res.ok) throw new Error(`${res.status}: ${res.statusText}`);
+    return res.blob();
+  },
+};

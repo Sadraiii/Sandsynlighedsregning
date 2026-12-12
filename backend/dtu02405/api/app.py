@@ -15,6 +15,7 @@ from ..config import Settings
 from ..db import connect
 from ..ingest import store
 from ..ingest.importer import import_paths
+from .imports import make_imports_router
 from ..search.fts import Filters, official_answers, query_terms, search_pages, search_questions
 
 # Origins of the Tauri webview (Windows/macOS/Linux) and the Vite dev server.
@@ -37,6 +38,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     app = FastAPI(title="DTU 02405 study app", version=__version__)
     app.add_middleware(CORSMiddleware, allow_origins=ALLOWED_ORIGINS, allow_methods=["*"], allow_headers=["*"])
+    app.include_router(make_imports_router(settings))
 
     def db() -> Iterator[sqlite3.Connection]:
         conn = connect(settings.db_path)

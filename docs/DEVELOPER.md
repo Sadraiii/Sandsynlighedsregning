@@ -78,7 +78,24 @@ Phase 2), `import_issue`. The FTS tables are contentless; their rowids are
 | GET | `/documents/{id}/file` | the original file |
 | POST | `/import` `{"paths": [...]}` | import files/folders |
 | GET | `/import/issues` | indexing report |
+| POST | `/import/preview` `{"paths": [...]}` | dry run: per file size, supported, already imported (sha256), classification |
+| POST | `/import/jobs` `{"paths": [...]}` | start a background import (202; 409 if one is running) |
+| GET | `/import/jobs/{id}`, `/import/jobs/latest` | job progress: state, total, done, current file, results, summary, disagreements |
+| GET | `/import/summary` | library totals, files needing OCR, open issues by severity, disagreements, last job |
+| POST | `/import/issues/{id}/resolve` | mark an import issue resolved |
+| GET | `/import/report.csv?include_resolved=` | open issues as CSV (UTF-8 with BOM for Excel) |
 | GET | `/topics` | Pitman taxonomy |
+
+## Import manager (`api/imports.py`, `app/src/components/import/`)
+
+The Import page stages paths (Tauri drag and drop via `getCurrentWebview().onDragDropEvent`,
+`@tauri-apps/plugin-dialog` folder/file pickers, or a typed path; in a plain browser
+only the typed path works, because HTML5 drops carry no file paths), previews them with
+`/import/preview`, then runs `/import/jobs`. The job thread has its own SQLite connection,
+calls `importer.import_file` per file and `find_disagreements` at the end; the UI polls
+every 500 ms. Only the latest job is kept in memory. Pure UI helpers (path dedupe, issue
+grouping, status filtering) live in `src/importHelpers.ts` and are unit tested.
+The dialog plugin needs the Rust plugin and the `dialog:default` capability in `src-tauri`.
 
 ## Tests
 
