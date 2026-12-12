@@ -207,6 +207,69 @@ resource, NSIS) and both GitHub workflows are described in
 - CI's `packaging` job builds the frozen backend on Linux and runs `check` and
   `/health`, so a missing module shows up on every push.
 
+## Performance tests and `bench`
+
+Perf tests are opt-in (`addopts = -m "not perf"` in `pyproject.toml`, so a plain
+`pytest` skips them). They build a deterministic synthetic collection shaped like
+the real one (`tests/perf/corpus.py`: 21 sittings x da/en with 30 questions each,
+answer keys, worked solutions, 280 `pit*.pdf`, 30 slide decks, lessons, HTML
+guides; 460 documents, 5,205 pages, ~13 s to generate), import it once per session
+and check the budgets in `tests/perf/test_perf.py`:
+
+| Budget | Limit |
+| --- | --- |
+| full import | < 60 s |
+| keyword search p95 (direct and via `/search`) | < 100 ms |
+| pasted / filtered search p95 | < 300 ms |
+| `/questions/{id}` p95 | < 50 ms |
+| `/self-check` (and `/readiness` if present) | < 2 s |
+| pasting a question finds it in the top 3 | >= 95 % |
+
+```bash
+cd backend && pytest -m perf -s     # -s prints the full report; ~45 s
+DTU02405_PERF_CACHE=/tmp/perfcache pytest -m perf   # keep the generated PDFs between runs
+```
+
+`python -m dtu02405 bench` runs the same measurements against any library.
+Query sets are drawn from the library itself: 60 short keyword queries (1-4
+words), 60 pasted questions (problem + stem + options run through `paste_ify`:
+`p˚a`, `ﬁ` ligatures, `1 5` fractions, hard line breaks, cut to 300-1500 chars)
+and 60 filtered queries (kinds / language / year range).
+
+On Windows against the real library (PowerShell, from `backend\`):
+
+```powershell
+# Read-only: benchmarks the library the app uses (default data dir) or the one given.
+python -m dtu02405 bench --data-dir "$env:APPDATA\dtu02405" --json bench.json
+# Import a folder into a fresh temporary data dir (never the real one), then benchmark it.
+python -m dtu02405 bench --import C:\path\to\02405-download --json bench-import.json
+```
+
+`--data-dir` only reads (the bench opens SQLite in read-only mode where possible;
+the API it drives only runs SELECTs). Peak RSS is read with `resource` on
+Linux/macOS and `GetProcessMemoryInfo` on Windows. Self-retrieval reports rank 1,
+top 3 and top 10 for the exact question, and also counts the same exam and
+question number in the other language as a hit.
+
+Numbers on the synthetic collection (Linux container, 4 cores, Python 3.13):
+
+| Measure | Result |
+| --- | --- |
+| cold import / re-import (all duplicates) | 7.3 s / 0.02 s |
+| `create_app` / fresh process to app | 10 ms / 0.37 s |
+| `/self-check` | 163 ms (first call 224 ms) |
+| keyword search p50 / p95 (API) | 14.9 / 19.9 ms |
+| pasted search p50 / p95 (API) | 69.5 / 114 ms |
+| filtered search p50 / p95 (API) | 17.4 / 73 ms |
+| `/questions/{id}` p95 | 5.0 ms |
+| `/documents` p95 | 14 ms |
+| self-retrieval rank 1 / top 3 | 98.3 % / 100 % |
+| DB / file store / peak RSS | 16.8 MiB / 6.3 MiB / 108 MiB |
+
+Pasted-query time is dominated by the page search (`search_pages` ~52 ms p50,
+~89 ms p95 versus ~8 / 12 ms for `search_questions`): a long paste becomes an OR
+of up to 64 terms and FTS5 scores every page that matches any of them.
+
 ## Conventions
 
 - Python: type hints everywhere, standard library + the pinned dependencies only.

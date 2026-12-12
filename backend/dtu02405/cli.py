@@ -29,9 +29,18 @@ def main(argv: list[str] | None = None) -> int:
     ocr.add_argument("--all-missing", action="store_true", help="every document whose text status is not full")
     ocr.add_argument("--doc", type=int, nargs="+", default=[], metavar="ID", help="document ids")
     ocr.add_argument("--force", action="store_true", help="re-OCR pages that were OCR'd before")
+    bench = sub.add_parser("bench", help="benchmark import, search latency and retrieval accuracy (read-only)")
+    bench.add_argument("--data-dir", dest="bench_data_dir", type=Path, help="library to benchmark")
+    bench.add_argument("--import", dest="bench_import", type=Path, help="import this folder into a temp dir first")
+    bench.add_argument("--json", dest="bench_json", type=Path, help="also write the results as JSON")
+    bench.add_argument("--queries", type=int, default=60, help="queries per query set (default 60)")
     args = parser.parse_args(argv)
 
     offline.install()
+    if args.cmd == "bench":
+        from .bench import main as bench_main
+
+        return bench_main(args.bench_data_dir or args.data_dir, args.bench_import, args.bench_json, args.queries)
     settings = Settings.load(args.data_dir)
 
     if args.cmd == "import":
