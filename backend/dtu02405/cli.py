@@ -1,4 +1,4 @@
-"""Command line entry point: ``python -m dtu02405 import|serve|check``."""
+"""Command line entry point: ``python -m dtu02405 import|serve|check|classify|stats``."""
 from __future__ import annotations
 
 import argparse
@@ -21,6 +21,11 @@ def main(argv: list[str] | None = None) -> int:
     srv = sub.add_parser("serve", help="run the local API for the desktop UI")
     srv.add_argument("--port", type=int, default=8765)
     sub.add_parser("check", help="run the offline self-check and print it as JSON")
+    sub.add_parser("classify", help="run the rule classifier over all questions and print the report as JSON")
+    st = sub.add_parser("stats", help="print topic counts per exam year (descriptive only)")
+    st.add_argument("--level", choices=["section", "chapter"], default="section")
+    st.add_argument("--csv", type=Path, help="also write the table to this CSV file")
+    st.add_argument("--exclude-review", action="store_true", help="leave out questions flagged for review")
     args = parser.parse_args(argv)
 
     offline.install()
@@ -39,7 +44,25 @@ def main(argv: list[str] | None = None) -> int:
             print(f"DISAGREEMENT {d}")
         print(f"imported={report.count('imported')} duplicates={report.count('duplicate')} "
               f"unsupported={report.count('unsupported')} failed={report.count('failed')}")
+        from .classify.store import classify_all
+
+        run = classify_all(connect(settings.db_path))
+        print(f"classified={run.classified} needs_review={run.needs_review} unmatched={run.unmatched} "
+              f"(manual labels kept: {run.skipped_manual})")
         return 0
+
+    if args.cmd == "classify":
+        from .classify.store import classify_all
+
+        conn = connect(settings.db_path)
+        try:
+            print(json.dumps(classify_all(conn).to_dict(), indent=2, ensure_ascii=False))
+        finally:
+            conn.close()
+        return 0
+
+    if args.cmd == "stats":
+        return _stats(settings, args)
 
     from .api.app import create_app
 
@@ -54,6 +77,32 @@ def main(argv: list[str] | None = None) -> int:
     import uvicorn
 
     uvicorn.run(app, host="127.0.0.1", port=args.port, log_level="warning")
+    return 0
+
+
+def _stats(settings: Settings, args: argparse.Namespace) -> int:
+    import csv
+
+    from .classify.stats import stats_table, topic_frequency
+
+    conn = connect(settings.db_path)
+    try:
+        data = topic_frequency(conn, level=args.level, include_review=not args.exclude_review)
+    finally:
+        conn.close()
+    header, rows = stats_table(data)
+    cells = [[str(c) if c is not None else "" for c in row] for row in [header, *rows]]
+    widths = [max(len(r[i]) for r in cells) for i in range(len(header))]
+    widths[1] = min(widths[1], 40)
+    for n, row in enumerate(cells):
+        print("  ".join(c[:widths[i]].ljust(widths[i]) if i < 2 else c.rjust(widths[i]) for i, c in enumerate(row)))
+        if n == 0 or n == len(cells) - 4:
+            print("  ".join("-" * w for w in widths))
+    print(data["note"])
+    if args.csv:
+        with open(args.csv, "w", newline="", encoding="utf-8") as fh:
+            csv.writer(fh).writerows([header, *rows])
+        print(f"wrote {args.csv}")
     return 0
 
 

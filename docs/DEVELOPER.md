@@ -56,6 +56,26 @@ distinctive words (common Danish/English words and single digits dropped).
 Question ranking weights the question stem above shared problem text and
 options.
 
+## Classification (`backend/dtu02405/classify/`)
+
+- `seed/taxonomy.json` holds the Pitman tree (6 chapters, 33 sections incl. 1.A counting,
+  72 problem types) and the tag vocabulary (distribution, method, answer_form, trap). It is
+  upserted by code on every start, so ids stay stable. The exponential and gamma tags note
+  that the course uses rate λ.
+- `engine.py` scores weighted regexes from `rules.json` over the normalised stem (weight 1.0),
+  problem text (0.6), options (0.25) and the official worked solution (0.6). Rules with
+  `"scope": "all"` match problem and stem joined, for set-ups that need both. Solution
+  citations of sections, exercises ("opgave 4.3.4") and pages (`pitman_pages.json`) add strong
+  votes. Every score keeps the phrases that produced it.
+- `store.py` writes `classification` (primary, secondary, problem_type), `question_tag` and
+  `classification_run` (confidence, `needs_review`, reason). Manual or reviewed labels are
+  never replaced; `set_manual` records one.
+- `stats.py` builds the exam statistics: one count per question (DA and EN together), per
+  year, with flagged and unclassified rows. Descriptive only.
+- CLI: `python -m dtu02405 classify`, `python -m dtu02405 stats --level chapter --csv out.csv`.
+  `import` also reclassifies at the end.
+- Validation numbers and method: `docs/research/classifier_validation.md`.
+
 ## Database
 
 `backend/dtu02405/db/schema.sql`. Key tables: `source_document`, `page`,
@@ -65,6 +85,10 @@ Phase 2), `import_issue`. The FTS tables are contentless; their rowids are
 `page.id` and `question.id`.
 
 ## API
+
+Classification endpoints: `GET /classify/stats`, `GET /classify/review-queue`, `GET /classify/tags`,
+`POST /classify/run`, `GET`/`POST /questions/{id}/classification`.
+
 
 | Method | Path | Purpose |
 | --- | --- | --- |

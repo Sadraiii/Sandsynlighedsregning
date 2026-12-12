@@ -13,9 +13,10 @@ from collections import Counter
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 
-from .engine import Classification, Rules, classify_text, default_rules
+from . import engine
+from .engine import Classification, Rules, classify_text
 
-_LABEL = r"(?:spørgsmål|sporgsmal|question|opgave)"
+_LABEL = r"(?:spørgsmål|sporgsmal|question|opgave|problem)"
 
 
 @dataclass
@@ -55,13 +56,21 @@ def solution_segment(page_text: str, question_no: int) -> str:
     return ""
 
 
-def _solution_text(conn: sqlite3.Connection, exam_id: int, question_no: int) -> str:
-    rows = conn.execute(
-        """SELECT p.text FROM official_answer a
-           JOIN page p ON p.document_id = a.document_id AND p.page_no IN (a.page_no, a.page_no - 1)
-           WHERE a.exam_id = ? AND a.question_no = ? AND a.provenance = 'official_exam_solution'
-           ORDER BY p.page_no""", (exam_id, question_no)).fetchall()
-    return " ".join(solution_segment(r["text"], question_no) for r in rows)
+def solution_text(conn: sqlite3.Connection, exam_id: int, question_no: int) -> str:
+    """The official worked-solution text for one question ('' when there is none).
+
+    The answer row points at the page where the question's solution starts; the
+    solution may run onto the next page, so both are joined before cutting.
+    """
+    out = []
+    for a in conn.execute(
+            """SELECT document_id, page_no FROM official_answer
+               WHERE exam_id = ? AND question_no = ? AND provenance = 'official_exam_solution'""",
+            (exam_id, question_no)).fetchall():
+        pages = conn.execute("SELECT text FROM page WHERE document_id = ? AND page_no IN (?, ?) ORDER BY page_no",
+                             (a["document_id"], a["page_no"], a["page_no"] + 1)).fetchall()
+        out.append(solution_segment("\n".join(r["text"] for r in pages), question_no))
+    return " ".join(out)
 
 
 def _topic_ids(conn: sqlite3.Connection) -> dict[str, int]:
@@ -75,8 +84,15 @@ def _tag_ids(conn: sqlite3.Connection) -> dict[str, int]:
 def classify_question_row(conn: sqlite3.Connection, q: sqlite3.Row, rules: Rules | None = None) -> Classification:
     options = " ".join(r["text"] for r in conn.execute(
         "SELECT text FROM answer_option WHERE question_id = ? AND option_no < 6 ORDER BY option_no", (q["id"],)))
-    result = classify_text(q["problem_text"], q["stem_text"], options,
-                           _solution_text(conn, q["exam_id"], q["question_no"]), rules)
+    problem = q["problem_text"]
+    if not problem.strip():
+        # Some English papers parse without the shared problem text; the Danish
+        # version of the same question carries it, and the rules are bilingual.
+        row = conn.execute("""SELECT problem_text FROM question WHERE exam_id = ? AND question_no = ? AND id != ?
+                              AND TRIM(problem_text) != '' LIMIT 1""", (q["exam_id"], q["question_no"], q["id"])).fetchone()
+        problem = row["problem_text"] if row else ""
+    result = classify_text(problem, q["stem_text"], options,
+                           solution_text(conn, q["exam_id"], q["question_no"]), rules or engine.default_rules())
     if not q["parse_ok"]:
         result.needs_review = True
         result.review_reason = "; ".join(filter(None, ["question text did not parse cleanly", result.review_reason]))
@@ -94,6 +110,11 @@ def save(conn: sqlite3.Connection, qid: int, result: Classification,
     conn.execute("DELETE FROM classification WHERE target_type = 'question' AND target_id = ? "
                  "AND method = 'rule' AND reviewed = 0", (qid,))
     conn.execute("DELETE FROM question_tag WHERE question_id = ? AND method = 'rule' AND reviewed = 0", (qid,))
+    if result.section and result.section not in topic_ids:
+        # A rules file that names a section missing from the taxonomy: store nothing
+        # rather than secondary rows without a primary.
+        result.needs_review, result.review_reason = True, f"unknown section {result.section}"
+        result.section, result.problem_type, result.secondary = None, None, []
     by_code = {s.code: s for s in result.sections}
     rows: list[tuple[str, str, float, list[str]]] = []
     if result.section:
@@ -128,7 +149,7 @@ def save(conn: sqlite3.Connection, qid: int, result: Classification,
 
 
 def classify_all(conn: sqlite3.Connection, rules: Rules | None = None) -> RunReport:
-    rules = rules or default_rules()
+    rules = rules or engine.default_rules()
     report = RunReport(version=rules.version)
     topic_ids, tag_ids = _topic_ids(conn), _tag_ids(conn)
     questions = conn.execute("SELECT id, exam_id, question_no, problem_text, stem_text, parse_ok FROM question "
@@ -151,8 +172,12 @@ def classify_all(conn: sqlite3.Connection, rules: Rules | None = None) -> RunRep
 def set_manual(conn: sqlite3.Connection, question_id: int, section: str, problem_type: str | None = None) -> None:
     """Record a reviewed, manual classification that later rule runs will keep."""
     topic_ids = _topic_ids(conn)
-    if section not in topic_ids or (problem_type and problem_type not in topic_ids):
-        raise KeyError(section if section not in topic_ids else problem_type)
+    if not conn.execute("SELECT 1 FROM question WHERE id = ?", (question_id,)).fetchone():
+        raise KeyError(f"question {question_id}")
+    if section not in topic_ids or section.count(".") != 1:
+        raise KeyError(section)
+    if problem_type and (problem_type not in topic_ids or engine.section_of(problem_type) != section):
+        raise KeyError(problem_type)
     with conn:
         conn.execute("DELETE FROM classification WHERE target_type = 'question' AND target_id = ? "
                      "AND role IN ('primary', 'problem_type')", (question_id,))

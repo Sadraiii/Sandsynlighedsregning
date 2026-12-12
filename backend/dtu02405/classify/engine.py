@@ -9,10 +9,14 @@ Scoring
   options and (when available) the matching part of the official worked solution.
   A pattern that matches counts once, multiplied by the weight of the strongest
   field it matched in (stem 1.0, problem 0.6, solution 0.6, options 0.25).
+  A pattern with "scope": "all" is matched once against problem and stem joined,
+  at full weight; it describes the whole set-up (for example "uniform" in the
+  problem and "meet" in the stem) and usually combines lookaheads.
 - Problem-type patterns score their problem type and add half their weight to the
   parent section, so a specific match also supports the broader topic.
 - A worked solution that cites "Afsnit 4.2" or "Section 4.2" adds a strong vote
-  for that Pitman section.
+  for that Pitman section; a cited exercise ("opgave 4.3.4") or textbook page
+  ("side 286", mapped with pitman_pages.json) adds a smaller vote.
 - Confidence for the primary section combines strength and margin:
   (1 - exp(-top / 4)) * top / (top + runner_up).
 """
@@ -28,16 +32,56 @@ from pathlib import Path
 
 from ..textnorm import for_search
 
-FIELD_WEIGHTS = {"stem": 1.0, "problem": 0.6, "solution": 0.6, "options": 0.25}
+FIELD_WEIGHTS = {"stem": 1.0, "problem": 0.6, "solution": 0.6, "options": 0.25, "all": 1.0}
 PROBLEM_TYPE_TO_SECTION = 0.5
 SECTION_REF_WEIGHT = 5.0
+EXERCISE_REF_WEIGHT = 3.5
+PAGE_REF_WEIGHT = 3.0
 SECONDARY_RATIO = 0.6
 SECONDARY_MIN = 2.0
-REVIEW_CONFIDENCE = 0.45
+REVIEW_CONFIDENCE = 0.35  # calibrated on 330 solution-labelled real questions: ~85% precision unflagged
 REVIEW_MARGIN = 1.0
 TAG_MIN_SCORE = 1.5
+# Tags describe the whole question, so the shared problem text counts in full.
+TAG_FIELD_WEIGHTS = {"stem": 1.0, "problem": 1.0, "solution": 0.6, "options": 0.5, "all": 1.0}
 
+_CONTROL = re.compile(r"[\x00-\x08\x0b-\x1f\x7f]")  # PDF bracket glyphs come out as control bytes
+_COMMA_AT = re.compile(r",\s+(at|der|som|hvor)\b")
 _SECTION_REF = re.compile(r"\b(?:afsnit|section|sektion|sec\.|kapitel\s+\d+\s*,?\s*afsnit)\s*(\d\.\d)\b", re.I)
+_EXERCISE_REF = re.compile(r"\b(?:opgave|opgaverne|exercise|exercises|eksempel)\s*(\d)\.(\d)\.\d{1,2}\b", re.I)
+_PAGE_REF = re.compile(r"\b(?:side|siderne|sid|page|pages|pp?\.)\s*(\d{1,3})\b(?:\s*(?:-|–|og|and)\s*(\d{1,3}))?", re.I)
+
+
+@lru_cache(maxsize=1)
+def _page_starts() -> tuple[list[tuple[int, str]], int]:
+    data = json.loads(resources.files(__package__).joinpath("pitman_pages.json").read_text(encoding="utf-8"))
+    return sorted((p, s) for s, p in data["starts"].items()), int(data["end"])
+
+
+def section_for_page(page: int) -> str | None:
+    """Pitman section containing a page, or None outside chapters 1-6."""
+    starts, end = _page_starts()
+    if page < 1 or page >= end:
+        return None
+    best = None
+    for first, sec in starts:
+        if first <= page:
+            best = sec
+    return best
+
+
+def solution_refs(text: str) -> list[tuple[str, str, str]]:
+    """Section references in worked-solution text: (section, kind, matched text), in order."""
+    out: list[tuple[int, str, str, str]] = []
+    for m in _SECTION_REF.finditer(text):
+        out.append((m.start(), m.group(1), "section", m.group(0)))
+    for m in _EXERCISE_REF.finditer(text):
+        out.append((m.start(), f"{m.group(1)}.{m.group(2)}", "exercise", m.group(0)))
+    for m in _PAGE_REF.finditer(text):
+        sec = section_for_page(int(m.group(1)))
+        if sec:
+            out.append((m.start(), sec, "page", m.group(0)))
+    return [(s, k, t) for _, s, k, t in sorted(out)]
 
 
 @dataclass(frozen=True)
@@ -45,6 +89,8 @@ class Pattern:
     regex: re.Pattern[str]
     weight: float
     source: str
+    scope: str | None = None   # None: per field; "all": problem + stem joined
+    label: str = "set-up rule"  # evidence text when the match itself is empty (lookahead rules)
 
 
 @dataclass(frozen=True)
@@ -100,7 +146,9 @@ class Classification:
 
 def normalise(text: str) -> str:
     """Lowercase single-line text with PDF artefacts repaired (same as search)."""
-    return for_search(text or "").lower()
+    text = _CONTROL.sub(" ", text or "")
+    # Danish puts a comma before "at" ("givet, at"); drop it so rules see one phrase.
+    return _COMMA_AT.sub(r" \1", for_search(text).lower())
 
 
 def _compile(entries: list[dict], where: str) -> tuple[Pattern, ...]:
@@ -110,7 +158,10 @@ def _compile(entries: list[dict], where: str) -> tuple[Pattern, ...]:
             rx = re.compile(e["re"], re.IGNORECASE)
         except re.error as exc:  # a broken rule must fail loudly, not silently match nothing
             raise ValueError(f"bad regex in {where}: {e['re']!r}: {exc}") from exc
-        out.append(Pattern(rx, float(e.get("w", 1.0)), e["re"]))
+        scope = e.get("scope")
+        if scope not in (None, "all"):
+            raise ValueError(f"bad scope in {where}: {scope!r}")
+        out.append(Pattern(rx, float(e.get("w", 1.0)), e["re"], scope, e.get("label") or f"set-up rule for {where}"))
     return tuple(out)
 
 
@@ -141,17 +192,18 @@ def section_of(code: str) -> str:
     return ".".join(parts[:2])
 
 
-def _match(patterns: tuple[Pattern, ...], fields: dict[str, str]) -> list[tuple[float, str]]:
+def _match(patterns: tuple[Pattern, ...], fields: dict[str, str],
+           weights: dict[str, float] = FIELD_WEIGHTS) -> list[tuple[float, str]]:
     hits = []
     for p in patterns:
         best = 0.0
         phrase = ""
         for name, text in fields.items():
-            if not text:
+            if not text or (name == "all") != (p.scope == "all"):
                 continue
             m = p.regex.search(text)
-            if m and FIELD_WEIGHTS[name] > best:
-                best, phrase = FIELD_WEIGHTS[name], m.group(0)
+            if m and weights[name] > best:
+                best, phrase = weights[name], m.group(0) or p.label
         if best:
             hits.append((p.weight * best, phrase.strip()))
     return hits
@@ -166,6 +218,7 @@ def classify_text(problem_text: str = "", stem_text: str = "", options_text: str
         "options": normalise(options_text),
         "solution": normalise(solution_text),
     }
+    fields["all"] = f"{fields['problem']} {fields['stem']}".strip()
     sections: dict[str, Score] = {}
     ptypes: dict[str, Score] = {}
 
@@ -182,12 +235,14 @@ def classify_text(problem_text: str = "", stem_text: str = "", options_text: str
             else:
                 sections.setdefault(sec, Score(sec)).add(w, phrase)
 
-    for m in _SECTION_REF.finditer(fields["solution"]):
-        sec = m.group(1)
-        if sec in rules.sections or not rules.sections:
-            s = sections.setdefault(sec, Score(sec))
-            if f"solution cites {sec}" not in s.evidence:
-                s.add(SECTION_REF_WEIGHT, f"solution cites {sec}")
+    ref_weight = {"section": SECTION_REF_WEIGHT, "exercise": EXERCISE_REF_WEIGHT, "page": PAGE_REF_WEIGHT}
+    for sec, kind, phrase in solution_refs(fields["solution"]):
+        if rules.sections and sec not in rules.sections:
+            continue
+        s = sections.setdefault(sec, Score(sec))
+        label = f"solution cites {phrase.strip()} ({sec})"
+        if label not in s.evidence:
+            s.add(ref_weight[kind], label)
 
     ranked = sorted((s for s in sections.values() if s.score > 0), key=lambda s: (-s.score, s.code))
     top = ranked[0] if ranked else None
@@ -195,7 +250,7 @@ def classify_text(problem_text: str = "", stem_text: str = "", options_text: str
 
     tags = []
     for tag, patterns in rules.tags.items():
-        hits = _match(patterns, fields)
+        hits = _match(patterns, fields, TAG_FIELD_WEIGHTS)
         score = sum(w for w, _ in hits)
         if score >= TAG_MIN_SCORE:
             tags.append((tag, 1 - math.exp(-score / 2), [p for _, p in hits]))
