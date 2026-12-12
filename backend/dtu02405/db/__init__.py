@@ -6,7 +6,10 @@ import sqlite3
 from importlib import resources
 from pathlib import Path
 
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2
+
+# Incremental migrations, applied in order after the base schema (version 1).
+MIGRATIONS = {2: "migrations/002_taxonomy.sql"}
 
 
 def connect(path: Path | str) -> sqlite3.Connection:
@@ -27,27 +30,57 @@ def migrate(conn: sqlite3.Connection) -> None:
     if has_table:
         row = conn.execute("SELECT MAX(version) FROM schema_version").fetchone()
         current = row[0] or 0
-    if current >= SCHEMA_VERSION:
-        return
-    sql = resources.files(__package__).joinpath("schema.sql").read_text(encoding="utf-8")
-    with conn:
-        conn.executescript(sql)
-        conn.execute("DELETE FROM schema_version")
-        conn.execute("INSERT INTO schema_version(version) VALUES (?)", (SCHEMA_VERSION,))
+    if current < SCHEMA_VERSION:
+        pkg = resources.files(__package__)
+        with conn:
+            if current < 1:
+                conn.executescript(pkg.joinpath("schema.sql").read_text(encoding="utf-8"))
+                current = 1
+            for version in sorted(v for v in MIGRATIONS if v > current):
+                conn.executescript(pkg.joinpath(MIGRATIONS[version]).read_text(encoding="utf-8"))
+                current = version
+            conn.execute("DELETE FROM schema_version")
+            conn.execute("INSERT INTO schema_version(version) VALUES (?)", (current,))
     seed_taxonomy(conn)
 
 
+def load_taxonomy() -> dict:
+    return json.loads(resources.files("dtu02405.seed").joinpath("taxonomy.json").read_text(encoding="utf-8"))
+
+
 def seed_taxonomy(conn: sqlite3.Connection) -> int:
-    """Load the Pitman chapter/section tree once. Returns the number of rows added."""
-    if conn.execute("SELECT 1 FROM topic LIMIT 1").fetchone():
+    """Upsert the Pitman topic tree and the tag vocabulary by code.
+
+    Runs on every open so a newer taxonomy.json reaches existing libraries. Rows are
+    matched by code, so ids (and classifications pointing at them) stay stable.
+    Returns the number of topic rows added.
+    """
+    data = load_taxonomy()
+    stamp = f"taxonomy:{data.get('version', 1)}:{len(data['topics'])}:{len(data.get('tags', []))}"
+    conn.execute("CREATE TABLE IF NOT EXISTS app_meta (key TEXT PRIMARY KEY, value TEXT NOT NULL)")
+    row = conn.execute("SELECT value FROM app_meta WHERE key = 'taxonomy'").fetchone()
+    if row and row[0] == stamp:
         return 0
-    data = json.loads(resources.files("dtu02405.seed").joinpath("taxonomy.json").read_text(encoding="utf-8"))
-    ids: dict[str, int] = {}
+    added = 0
     with conn:
+        ids = {r["code"]: r["id"] for r in conn.execute("SELECT id, code FROM topic")}
         for t in data["topics"]:
-            cur = conn.execute(
-                "INSERT INTO topic(parent_id, level, code, name_en, name_da) VALUES (?,?,?,?,?)",
-                (ids.get(t["parent"]) if t["parent"] else None, t["level"], t["code"], t["name_en"], t["name_da"]),
-            )
-            ids[t["code"]] = int(cur.lastrowid)
-    return len(ids)
+            parent = ids.get(t["parent"]) if t["parent"] else None
+            vals = (parent, t["level"], t["name_en"], t.get("name_da"), t.get("pitman_pages"))
+            if t["code"] in ids:
+                conn.execute("UPDATE topic SET parent_id=?, level=?, name_en=?, name_da=?, pitman_pages=? WHERE id=?",
+                             (*vals, ids[t["code"]]))
+            else:
+                cur = conn.execute(
+                    "INSERT INTO topic(parent_id, level, name_en, name_da, pitman_pages, code) VALUES (?,?,?,?,?,?)",
+                    (*vals, t["code"]))
+                ids[t["code"]] = int(cur.lastrowid)
+                added += 1
+        for g in data.get("tags", []):
+            conn.execute(
+                """INSERT INTO tag(kind, code, name_en, name_da, note) VALUES (?,?,?,?,?)
+                   ON CONFLICT(kind, code) DO UPDATE SET name_en=excluded.name_en, name_da=excluded.name_da,
+                   note=excluded.note""",
+                (g["kind"], g["code"], g["name_en"], g.get("name_da"), g.get("note")))
+        conn.execute("INSERT OR REPLACE INTO app_meta(key, value) VALUES ('taxonomy', ?)", (stamp,))
+    return added

@@ -1,271 +1,1146 @@
 {
- "source": "Pitman, Probability (1993), chapters 1-6 as taught in DTU 02405 autumn 2026",
+ "source": "Pitman, Probability (1993), chapters 1-6 and Appendix 1 as taught in DTU 02405 autumn 2026. Validated taxonomy from the approved architecture (2026-12-12).",
+ "version": 2,
  "topics": [
   {
    "code": "1",
    "level": "chapter",
    "parent": null,
    "name_en": "Introduction",
-   "name_da": "Introduktion"
+   "name_da": "Introduktion",
+   "pitman_pages": null
   },
   {
    "code": "2",
    "level": "chapter",
    "parent": null,
    "name_en": "Repeated trials and sampling",
-   "name_da": "Gentagne forsøg og stikprøver"
+   "name_da": "Gentagne forsøg og stikprøver",
+   "pitman_pages": null
   },
   {
    "code": "3",
    "level": "chapter",
    "parent": null,
    "name_en": "Random variables",
-   "name_da": "Stokastiske variable"
+   "name_da": "Stokastiske variable",
+   "pitman_pages": null
   },
   {
    "code": "4",
    "level": "chapter",
    "parent": null,
    "name_en": "Continuous distributions",
-   "name_da": "Kontinuerte fordelinger"
+   "name_da": "Kontinuerte fordelinger",
+   "pitman_pages": null
   },
   {
    "code": "5",
    "level": "chapter",
    "parent": null,
    "name_en": "Continuous joint distributions",
-   "name_da": "Kontinuerte simultane fordelinger"
+   "name_da": "Kontinuerte simultane fordelinger",
+   "pitman_pages": null
   },
   {
    "code": "6",
    "level": "chapter",
    "parent": null,
    "name_en": "Dependence",
-   "name_da": "Afhængighed"
+   "name_da": "Afhængighed",
+   "pitman_pages": null
   },
   {
    "code": "1.1",
    "level": "section",
    "parent": "1",
-   "name_en": "Equally likely outcomes",
-   "name_da": null
+   "name_en": "Equally likely outcomes, odds",
+   "name_da": "Lige sandsynlige udfald, odds",
+   "pitman_pages": null
   },
   {
    "code": "1.2",
    "level": "section",
    "parent": "1",
    "name_en": "Interpretations of probability",
-   "name_da": null
+   "name_da": "Fortolkninger af sandsynlighed",
+   "pitman_pages": null
   },
   {
    "code": "1.3",
    "level": "section",
    "parent": "1",
-   "name_en": "Distributions: axioms, inclusion-exclusion",
-   "name_da": null
+   "name_en": "Events, axioms, inclusion-exclusion",
+   "name_da": "Hændelser, aksiomer, inklusion-eksklusion",
+   "pitman_pages": null
   },
   {
    "code": "1.4",
    "level": "section",
    "parent": "1",
    "name_en": "Conditional probability and independence",
-   "name_da": null
+   "name_da": "Betinget sandsynlighed og uafhængighed",
+   "pitman_pages": null
   },
   {
    "code": "1.5",
    "level": "section",
    "parent": "1",
    "name_en": "Bayes' rule",
-   "name_da": null
+   "name_da": "Bayes' formel",
+   "pitman_pages": null
   },
   {
    "code": "1.6",
    "level": "section",
    "parent": "1",
    "name_en": "Sequences of events",
-   "name_da": null
+   "name_da": "Følger af hændelser",
+   "pitman_pages": null
+  },
+  {
+   "code": "1.A",
+   "level": "section",
+   "parent": "1",
+   "name_en": "Counting (Appendix 1)",
+   "name_da": "Kombinatorik (Appendiks 1)",
+   "pitman_pages": null
   },
   {
    "code": "2.1",
    "level": "section",
    "parent": "2",
    "name_en": "Binomial distribution",
-   "name_da": null
+   "name_da": "Binomialfordelingen",
+   "pitman_pages": null
   },
   {
    "code": "2.2",
    "level": "section",
    "parent": "2",
    "name_en": "Normal approximation to the binomial",
-   "name_da": null
+   "name_da": "Normalapproksimation til binomialfordelingen",
+   "pitman_pages": null
   },
   {
    "code": "2.3",
    "level": "section",
    "parent": "2",
    "name_en": "Normal approximation: derivation",
-   "name_da": null
+   "name_da": "Normalapproksimation: udledning",
+   "pitman_pages": null
   },
   {
    "code": "2.4",
    "level": "section",
    "parent": "2",
    "name_en": "Poisson approximation",
-   "name_da": null
+   "name_da": "Poissonapproksimation",
+   "pitman_pages": null
   },
   {
    "code": "2.5",
    "level": "section",
    "parent": "2",
-   "name_en": "Random sampling, hypergeometric",
-   "name_da": null
+   "name_en": "Random sampling",
+   "name_da": "Stikprøveudtagning",
+   "pitman_pages": null
   },
   {
    "code": "3.1",
    "level": "section",
    "parent": "3",
-   "name_en": "Random variables, joint and marginal distributions",
-   "name_da": null
+   "name_en": "Random variables and joint discrete distributions",
+   "name_da": "Stokastiske variable og simultane diskrete fordelinger",
+   "pitman_pages": null
   },
   {
    "code": "3.2",
    "level": "section",
    "parent": "3",
    "name_en": "Expectation, indicators, Markov inequality",
-   "name_da": null
+   "name_da": "Middelværdi, indikatorer, Markovs ulighed",
+   "pitman_pages": null
   },
   {
    "code": "3.3",
    "level": "section",
    "parent": "3",
-   "name_en": "Variance, SD, Chebyshev, LLN, CLT",
-   "name_da": null
+   "name_en": "Variance, SD, Chebyshev, CLT",
+   "name_da": "Varians, spredning, Chebyshev, CGS",
+   "pitman_pages": null
   },
   {
    "code": "3.4",
    "level": "section",
    "parent": "3",
-   "name_en": "Discrete distributions: geometric, negative binomial",
-   "name_da": null
+   "name_en": "Geometric and negative binomial",
+   "name_da": "Geometrisk og negativ binomial fordeling",
+   "pitman_pages": null
   },
   {
    "code": "3.5",
    "level": "section",
    "parent": "3",
    "name_en": "Poisson distribution",
-   "name_da": null
+   "name_da": "Poissonfordelingen",
+   "pitman_pages": null
   },
   {
    "code": "3.6",
    "level": "section",
    "parent": "3",
-   "name_en": "Symmetry",
-   "name_da": null
+   "name_en": "Symmetry, exchangeable variables",
+   "name_da": "Symmetri, ombyttelige variable",
+   "pitman_pages": null
   },
   {
    "code": "4.1",
    "level": "section",
    "parent": "4",
-   "name_en": "Densities, uniform and normal",
-   "name_da": null
+   "name_en": "Densities, uniform, normal",
+   "name_da": "Tætheder, ligefordeling, normalfordeling",
+   "pitman_pages": null
   },
   {
    "code": "4.2",
    "level": "section",
    "parent": "4",
    "name_en": "Exponential and gamma, Poisson process",
-   "name_da": null
+   "name_da": "Eksponential- og gammafordeling, Poissonproces",
+   "pitman_pages": null
   },
   {
    "code": "4.3",
    "level": "section",
    "parent": "4",
-   "name_en": "Hazard rates",
-   "name_da": null
+   "name_en": "Hazard rates, survival function",
+   "name_da": "Hasardrate, overlevelsesfunktion",
+   "pitman_pages": null
   },
   {
    "code": "4.4",
    "level": "section",
    "parent": "4",
    "name_en": "Change of variable",
-   "name_da": null
+   "name_da": "Transformation af variable",
+   "pitman_pages": null
   },
   {
    "code": "4.5",
    "level": "section",
    "parent": "4",
    "name_en": "CDFs, maxima and minima",
-   "name_da": null
+   "name_da": "Fordelingsfunktioner, maksimum og minimum",
+   "pitman_pages": null
   },
   {
    "code": "4.6",
    "level": "section",
    "parent": "4",
    "name_en": "Order statistics, beta distribution",
-   "name_da": null
+   "name_da": "Ordnede variable, betafordeling",
+   "pitman_pages": null
   },
   {
    "code": "5.1",
    "level": "section",
    "parent": "5",
    "name_en": "Uniform distributions in the plane",
-   "name_da": null
+   "name_da": "Ligefordeling i planen",
+   "pitman_pages": null
   },
   {
    "code": "5.2",
    "level": "section",
    "parent": "5",
    "name_en": "Joint densities",
-   "name_da": null
+   "name_da": "Simultane tætheder",
+   "pitman_pages": null
   },
   {
    "code": "5.3",
    "level": "section",
    "parent": "5",
    "name_en": "Independent normals, Rayleigh, chi-square",
-   "name_da": null
+   "name_da": "Uafhængige normalfordelte, Rayleigh, chi-i-anden",
+   "pitman_pages": null
   },
   {
    "code": "5.4",
    "level": "section",
    "parent": "5",
    "name_en": "Sums and ratios, convolution",
-   "name_da": null
+   "name_da": "Summer og kvotienter, foldning",
+   "pitman_pages": null
   },
   {
    "code": "6.1",
    "level": "section",
    "parent": "6",
    "name_en": "Conditional distributions: discrete",
-   "name_da": null
+   "name_da": "Betingede fordelinger: diskret",
+   "pitman_pages": null
   },
   {
    "code": "6.2",
    "level": "section",
    "parent": "6",
    "name_en": "Conditional expectation: discrete",
-   "name_da": null
+   "name_da": "Betinget middelværdi: diskret",
+   "pitman_pages": null
   },
   {
    "code": "6.3",
    "level": "section",
    "parent": "6",
    "name_en": "Conditioning: density case",
-   "name_da": null
+   "name_da": "Betingning: tæthedstilfældet",
+   "pitman_pages": null
   },
   {
    "code": "6.4",
    "level": "section",
    "parent": "6",
    "name_en": "Covariance and correlation",
-   "name_da": null
+   "name_da": "Kovarians og korrelation",
+   "pitman_pages": null
   },
   {
    "code": "6.5",
    "level": "section",
    "parent": "6",
    "name_en": "Bivariate normal",
-   "name_da": null
+   "name_da": "Todimensional normalfordeling",
+   "pitman_pages": null
+  },
+  {
+   "code": "1.1.count_ratio",
+   "level": "problem_type",
+   "parent": "1.1",
+   "name_en": "Count favourable over total",
+   "name_da": "Gunstige over mulige udfald",
+   "pitman_pages": null
+  },
+  {
+   "code": "1.1.odds",
+   "level": "problem_type",
+   "parent": "1.1",
+   "name_en": "Odds and payoffs",
+   "name_da": "Odds",
+   "pitman_pages": null
+  },
+  {
+   "code": "1.2.relative_frequency",
+   "level": "problem_type",
+   "parent": "1.2",
+   "name_en": "Long-run relative frequency",
+   "name_da": "Relativ hyppighed",
+   "pitman_pages": null
+  },
+  {
+   "code": "1.3.union_from_parts",
+   "level": "problem_type",
+   "parent": "1.3",
+   "name_en": "P(A ∪ B) from parts",
+   "name_da": "P(A ∪ B) ud fra delene",
+   "pitman_pages": null
+  },
+  {
+   "code": "1.3.complement_at_least_one",
+   "level": "problem_type",
+   "parent": "1.3",
+   "name_en": "'At least one' via complement",
+   "name_da": "'Mindst én' via komplement",
+   "pitman_pages": null
+  },
+  {
+   "code": "1.4.tree_diagram",
+   "level": "problem_type",
+   "parent": "1.4",
+   "name_en": "Tree diagram, multiplication rule",
+   "name_da": "Træ-diagram, multiplikationsregel",
+   "pitman_pages": null
+  },
+  {
+   "code": "1.4.total_probability",
+   "level": "problem_type",
+   "parent": "1.4",
+   "name_en": "Law of total probability",
+   "name_da": "Loven om total sandsynlighed",
+   "pitman_pages": null
+  },
+  {
+   "code": "1.4.independence_check",
+   "level": "problem_type",
+   "parent": "1.4",
+   "name_en": "Check independence of events",
+   "name_da": "Undersøg uafhængighed af hændelser",
+   "pitman_pages": null
+  },
+  {
+   "code": "1.5.posterior",
+   "level": "problem_type",
+   "parent": "1.5",
+   "name_en": "Posterior from prior and likelihoods",
+   "name_da": "A posteriori ud fra a priori og likelihood",
+   "pitman_pages": null
+  },
+  {
+   "code": "1.5.screening_test",
+   "level": "problem_type",
+   "parent": "1.5",
+   "name_en": "Screening / diagnostic test",
+   "name_da": "Screeningstest",
+   "pitman_pages": null
+  },
+  {
+   "code": "1.6.birthday_product",
+   "level": "problem_type",
+   "parent": "1.6",
+   "name_en": "Birthday-type products",
+   "name_da": "Fødselsdagsproblemet",
+   "pitman_pages": null
+  },
+  {
+   "code": "1.6.n_independent_events",
+   "level": "problem_type",
+   "parent": "1.6",
+   "name_en": "Independence of n events",
+   "name_da": "Uafhængighed af n hændelser",
+   "pitman_pages": null
+  },
+  {
+   "code": "1.A.permutations",
+   "level": "problem_type",
+   "parent": "1.A",
+   "name_en": "Permutations, ordered selections",
+   "name_da": "Permutationer",
+   "pitman_pages": null
+  },
+  {
+   "code": "1.A.combinations",
+   "level": "problem_type",
+   "parent": "1.A",
+   "name_en": "Combinations, binomial coefficients",
+   "name_da": "Kombinationer, binomialkoefficienter",
+   "pitman_pages": null
+  },
+  {
+   "code": "1.A.multinomial_coefficient",
+   "level": "problem_type",
+   "parent": "1.A",
+   "name_en": "Multinomial coefficients",
+   "name_da": "Multinomialkoefficienter",
+   "pitman_pages": null
+  },
+  {
+   "code": "2.1.binomial_pk",
+   "level": "problem_type",
+   "parent": "2.1",
+   "name_en": "P(k successes in n trials)",
+   "name_da": "P(k succeser i n forsøg)",
+   "pitman_pages": null
+  },
+  {
+   "code": "2.1.binomial_mode",
+   "level": "problem_type",
+   "parent": "2.1",
+   "name_en": "Most likely number of successes",
+   "name_da": "Mest sandsynlige antal succeser",
+   "pitman_pages": null
+  },
+  {
+   "code": "2.1.binomial_parameters",
+   "level": "problem_type",
+   "parent": "2.1",
+   "name_en": "Identify n and p",
+   "name_da": "Bestem n og p",
+   "pitman_pages": null
+  },
+  {
+   "code": "2.2.continuity_correction",
+   "level": "problem_type",
+   "parent": "2.2",
+   "name_en": "Continuity correction, Φ lookup",
+   "name_da": "Kontinuitetskorrektion, Φ-opslag",
+   "pitman_pages": null
+  },
+  {
+   "code": "2.2.square_root_law",
+   "level": "problem_type",
+   "parent": "2.2",
+   "name_en": "Square-root law, LLN for proportions",
+   "name_da": "Kvadratrodsloven, store tals lov",
+   "pitman_pages": null
+  },
+  {
+   "code": "2.4.rare_events",
+   "level": "problem_type",
+   "parent": "2.4",
+   "name_en": "Rare events, np small",
+   "name_da": "Sjældne hændelser, np lille",
+   "pitman_pages": null
+  },
+  {
+   "code": "2.5.hypergeometric",
+   "level": "problem_type",
+   "parent": "2.5",
+   "name_en": "Sampling without replacement",
+   "name_da": "Udtagning uden tilbagelægning",
+   "pitman_pages": null
+  },
+  {
+   "code": "2.5.with_replacement",
+   "level": "problem_type",
+   "parent": "2.5",
+   "name_en": "Sampling with replacement",
+   "name_da": "Udtagning med tilbagelægning",
+   "pitman_pages": null
+  },
+  {
+   "code": "2.5.multinomial",
+   "level": "problem_type",
+   "parent": "2.5",
+   "name_en": "Multinomial counts",
+   "name_da": "Multinomialfordelte antal",
+   "pitman_pages": null
+  },
+  {
+   "code": "3.1.function_of_xy",
+   "level": "problem_type",
+   "parent": "3.1",
+   "name_en": "Distribution of a function of (X, Y)",
+   "name_da": "Fordelingen af en funktion af (X, Y)",
+   "pitman_pages": null
+  },
+  {
+   "code": "3.1.marginal_from_joint",
+   "level": "problem_type",
+   "parent": "3.1",
+   "name_en": "Marginal from a joint table",
+   "name_da": "Marginal fra simultan tabel",
+   "pitman_pages": null
+  },
+  {
+   "code": "3.2.indicator_method",
+   "level": "problem_type",
+   "parent": "3.2",
+   "name_en": "Expected count via indicators",
+   "name_da": "Forventet antal via indikatorer",
+   "pitman_pages": null
+  },
+  {
+   "code": "3.2.markov_bound",
+   "level": "problem_type",
+   "parent": "3.2",
+   "name_en": "Tail bound from the mean (Markov)",
+   "name_da": "Halesandsynlighed fra middelværdi (Markov)",
+   "pitman_pages": null
+  },
+  {
+   "code": "3.2.expectation_of_function",
+   "level": "problem_type",
+   "parent": "3.2",
+   "name_en": "E(g(X)) from the distribution",
+   "name_da": "E(g(X)) ud fra fordelingen",
+   "pitman_pages": null
+  },
+  {
+   "code": "3.3.variance_linear_combination",
+   "level": "problem_type",
+   "parent": "3.3",
+   "name_en": "Var(aX + bY)",
+   "name_da": "Var(aX + bY)",
+   "pitman_pages": null
+  },
+  {
+   "code": "3.3.chebyshev_bound",
+   "level": "problem_type",
+   "parent": "3.3",
+   "name_en": "Chebyshev bound",
+   "name_da": "Chebyshevs ulighed",
+   "pitman_pages": null
+  },
+  {
+   "code": "3.3.clt_sum",
+   "level": "problem_type",
+   "parent": "3.3",
+   "name_en": "Normal approximation of a sum (CLT)",
+   "name_da": "Normalapproksimation af en sum (CGS)",
+   "pitman_pages": null
+  },
+  {
+   "code": "3.4.first_success",
+   "level": "problem_type",
+   "parent": "3.4",
+   "name_en": "Waiting time to first success",
+   "name_da": "Ventetid til første succes",
+   "pitman_pages": null
+  },
+  {
+   "code": "3.4.rth_success",
+   "level": "problem_type",
+   "parent": "3.4",
+   "name_en": "Waiting time to r-th success",
+   "name_da": "Ventetid til r'te succes",
+   "pitman_pages": null
+  },
+  {
+   "code": "3.5.poisson_count",
+   "level": "problem_type",
+   "parent": "3.5",
+   "name_en": "Poisson counts",
+   "name_da": "Poissonfordelte antal",
+   "pitman_pages": null
+  },
+  {
+   "code": "3.5.poisson_sum",
+   "level": "problem_type",
+   "parent": "3.5",
+   "name_en": "Sums of independent Poissons",
+   "name_da": "Summer af uafhængige Poissonvariable",
+   "pitman_pages": null
+  },
+  {
+   "code": "3.5.poisson_scatter",
+   "level": "problem_type",
+   "parent": "3.5",
+   "name_en": "Poisson scatter, thinning",
+   "name_da": "Poisson-spredning, udtynding",
+   "pitman_pages": null
+  },
+  {
+   "code": "3.6.exchangeable",
+   "level": "problem_type",
+   "parent": "3.6",
+   "name_en": "Symmetry between draws or positions",
+   "name_da": "Symmetri mellem udtrækninger eller pladser",
+   "pitman_pages": null
+  },
+  {
+   "code": "4.1.density_interval",
+   "level": "problem_type",
+   "parent": "4.1",
+   "name_en": "P(X in interval) from a density",
+   "name_da": "P(X i interval) fra tæthed",
+   "pitman_pages": null
+  },
+  {
+   "code": "4.1.density_moments",
+   "level": "problem_type",
+   "parent": "4.1",
+   "name_en": "E and Var by integrals",
+   "name_da": "E og Var ved integration",
+   "pitman_pages": null
+  },
+  {
+   "code": "4.1.normal_standardise",
+   "level": "problem_type",
+   "parent": "4.1",
+   "name_en": "Standardise a normal",
+   "name_da": "Standardisér en normalfordeling",
+   "pitman_pages": null
+  },
+  {
+   "code": "4.2.memoryless",
+   "level": "problem_type",
+   "parent": "4.2",
+   "name_en": "Memorylessness",
+   "name_da": "Hukommelsesløshed",
+   "pitman_pages": null
+  },
+  {
+   "code": "4.2.poisson_process_arrivals",
+   "level": "problem_type",
+   "parent": "4.2",
+   "name_en": "Arrival times in a Poisson process",
+   "name_da": "Ankomsttider i en Poissonproces",
+   "pitman_pages": null
+  },
+  {
+   "code": "4.2.gamma_waiting_time",
+   "level": "problem_type",
+   "parent": "4.2",
+   "name_en": "Gamma waiting time to r-th arrival",
+   "name_da": "Gamma-ventetid til r'te ankomst",
+   "pitman_pages": null
+  },
+  {
+   "code": "4.3.hazard_from_density",
+   "level": "problem_type",
+   "parent": "4.3",
+   "name_en": "λ(t) = f(t)/G(t)",
+   "name_da": "λ(t) = f(t)/G(t)",
+   "pitman_pages": null
+  },
+  {
+   "code": "4.3.expectation_from_survival",
+   "level": "problem_type",
+   "parent": "4.3",
+   "name_en": "E(T) from the survival function",
+   "name_da": "E(T) fra overlevelsesfunktionen",
+   "pitman_pages": null
+  },
+  {
+   "code": "4.4.density_of_function",
+   "level": "problem_type",
+   "parent": "4.4",
+   "name_en": "Density of g(X)",
+   "name_da": "Tætheden af g(X)",
+   "pitman_pages": null
+  },
+  {
+   "code": "4.5.cdf_max_min",
+   "level": "problem_type",
+   "parent": "4.5",
+   "name_en": "CDF of max or min",
+   "name_da": "Fordelingsfunktion for max eller min",
+   "pitman_pages": null
+  },
+  {
+   "code": "4.5.quantile",
+   "level": "problem_type",
+   "parent": "4.5",
+   "name_en": "Quantiles and medians",
+   "name_da": "Fraktiler og median",
+   "pitman_pages": null
+  },
+  {
+   "code": "4.5.cdf_to_density",
+   "level": "problem_type",
+   "parent": "4.5",
+   "name_en": "Density from a CDF",
+   "name_da": "Tæthed fra fordelingsfunktion",
+   "pitman_pages": null
+  },
+  {
+   "code": "4.6.kth_order_statistic",
+   "level": "problem_type",
+   "parent": "4.6",
+   "name_en": "k-th smallest of n",
+   "name_da": "k'te mindste af n",
+   "pitman_pages": null
+  },
+  {
+   "code": "5.1.area_ratio",
+   "level": "problem_type",
+   "parent": "5.1",
+   "name_en": "Probability as an area ratio",
+   "name_da": "Sandsynlighed som arealforhold",
+   "pitman_pages": null
+  },
+  {
+   "code": "5.2.integrate_region",
+   "level": "problem_type",
+   "parent": "5.2",
+   "name_en": "Integrate f(x, y) over a region",
+   "name_da": "Integrér f(x, y) over et område",
+   "pitman_pages": null
+  },
+  {
+   "code": "5.2.marginal_density",
+   "level": "problem_type",
+   "parent": "5.2",
+   "name_en": "Marginal densities, independence",
+   "name_da": "Marginale tætheder, uafhængighed",
+   "pitman_pages": null
+  },
+  {
+   "code": "5.3.distance_from_origin",
+   "level": "problem_type",
+   "parent": "5.3",
+   "name_en": "Distance from origin (Rayleigh)",
+   "name_da": "Afstand fra origo (Rayleigh)",
+   "pitman_pages": null
+  },
+  {
+   "code": "5.3.sum_of_squares",
+   "level": "problem_type",
+   "parent": "5.3",
+   "name_en": "Sum of squared normals (chi-square)",
+   "name_da": "Sum af kvadrerede normalfordelte (chi-i-anden)",
+   "pitman_pages": null
+  },
+  {
+   "code": "5.3.linear_combination_normals",
+   "level": "problem_type",
+   "parent": "5.3",
+   "name_en": "Linear combinations of normals",
+   "name_da": "Linearkombinationer af normalfordelte",
+   "pitman_pages": null
+  },
+  {
+   "code": "5.4.convolution",
+   "level": "problem_type",
+   "parent": "5.4",
+   "name_en": "Density of X + Y",
+   "name_da": "Tætheden af X + Y",
+   "pitman_pages": null
+  },
+  {
+   "code": "5.4.ratio_density",
+   "level": "problem_type",
+   "parent": "5.4",
+   "name_en": "Density of X / Y",
+   "name_da": "Tætheden af X / Y",
+   "pitman_pages": null
+  },
+  {
+   "code": "6.1.conditional_given_sum",
+   "level": "problem_type",
+   "parent": "6.1",
+   "name_en": "Distribution given a sum",
+   "name_da": "Fordeling givet en sum",
+   "pitman_pages": null
+  },
+  {
+   "code": "6.1.marginal_by_conditioning",
+   "level": "problem_type",
+   "parent": "6.1",
+   "name_en": "Marginal via conditioning",
+   "name_da": "Marginal via betingning",
+   "pitman_pages": null
+  },
+  {
+   "code": "6.2.tower_rule",
+   "level": "problem_type",
+   "parent": "6.2",
+   "name_en": "E(Y) = E(E(Y | X))",
+   "name_da": "E(Y) = E(E(Y | X))",
+   "pitman_pages": null
+  },
+  {
+   "code": "6.2.random_sum",
+   "level": "problem_type",
+   "parent": "6.2",
+   "name_en": "Random sums",
+   "name_da": "Stokastiske summer",
+   "pitman_pages": null
+  },
+  {
+   "code": "6.3.conditional_density",
+   "level": "problem_type",
+   "parent": "6.3",
+   "name_en": "Conditional density",
+   "name_da": "Betinget tæthed",
+   "pitman_pages": null
+  },
+  {
+   "code": "6.3.integral_total_probability",
+   "level": "problem_type",
+   "parent": "6.3",
+   "name_en": "Integral law of total probability",
+   "name_da": "Integralversion af loven om total sandsynlighed",
+   "pitman_pages": null
+  },
+  {
+   "code": "6.4.variance_with_covariance",
+   "level": "problem_type",
+   "parent": "6.4",
+   "name_en": "Var of a sum with covariance",
+   "name_da": "Varians af sum med kovarians",
+   "pitman_pages": null
+  },
+  {
+   "code": "6.4.correlation",
+   "level": "problem_type",
+   "parent": "6.4",
+   "name_en": "Correlation coefficient",
+   "name_da": "Korrelationskoefficient",
+   "pitman_pages": null
+  },
+  {
+   "code": "6.5.conditional_normal",
+   "level": "problem_type",
+   "parent": "6.5",
+   "name_en": "Conditional distribution of Y given X",
+   "name_da": "Betinget fordeling af Y givet X",
+   "pitman_pages": null
+  },
+  {
+   "code": "6.5.linear_combination_bivariate",
+   "level": "problem_type",
+   "parent": "6.5",
+   "name_en": "P(aX + bY ≤ c)",
+   "name_da": "P(aX + bY ≤ c)",
+   "pitman_pages": null
+  },
+  {
+   "code": "6.5.independence_rho",
+   "level": "problem_type",
+   "parent": "6.5",
+   "name_en": "Independence iff ρ = 0",
+   "name_da": "Uafhængighed hvis og kun hvis ρ = 0",
+   "pitman_pages": null
+  }
+ ],
+ "tags": [
+  {
+   "kind": "distribution",
+   "code": "discrete_uniform",
+   "name_en": "Discrete uniform",
+   "name_da": "Diskret ligefordeling",
+   "note": null
+  },
+  {
+   "kind": "distribution",
+   "code": "bernoulli",
+   "name_en": "Bernoulli(p)",
+   "name_da": "Bernoulli(p)",
+   "note": null
+  },
+  {
+   "kind": "distribution",
+   "code": "binomial",
+   "name_en": "Binomial(n, p)",
+   "name_da": "Binomial(n, p)",
+   "note": null
+  },
+  {
+   "kind": "distribution",
+   "code": "hypergeometric",
+   "name_en": "Hypergeometric",
+   "name_da": "Hypergeometrisk",
+   "note": null
+  },
+  {
+   "kind": "distribution",
+   "code": "multinomial",
+   "name_en": "Multinomial",
+   "name_da": "Multinomial",
+   "note": null
+  },
+  {
+   "kind": "distribution",
+   "code": "geometric",
+   "name_en": "Geometric(p)",
+   "name_da": "Geometrisk(p)",
+   "note": "Pitman counts trials until the first success, on {1, 2, ...}; some sources count failures on {0, 1, ...}"
+  },
+  {
+   "kind": "distribution",
+   "code": "negative_binomial",
+   "name_en": "Negative binomial(r, p)",
+   "name_da": "Negativ binomial(r, p)",
+   "note": null
+  },
+  {
+   "kind": "distribution",
+   "code": "poisson",
+   "name_en": "Poisson(μ)",
+   "name_da": "Poisson(μ)",
+   "note": null
+  },
+  {
+   "kind": "distribution",
+   "code": "uniform",
+   "name_en": "Uniform(a, b)",
+   "name_da": "Ligefordeling(a, b)",
+   "note": null
+  },
+  {
+   "kind": "distribution",
+   "code": "normal",
+   "name_en": "Normal(μ, σ²)",
+   "name_da": "Normal(μ, σ²)",
+   "note": "Pitman writes N(μ, σ²) with variance σ²; check whether a question gives σ or σ²"
+  },
+  {
+   "kind": "distribution",
+   "code": "exponential",
+   "name_en": "Exponential(λ), rate λ",
+   "name_da": "Eksponential(λ), rate λ",
+   "note": "Pitman and the course use rate λ: mean 1/λ, density λe^(−λt). The 02402 sheet uses the mean β = 1/λ"
+  },
+  {
+   "kind": "distribution",
+   "code": "gamma",
+   "name_en": "Gamma(r, λ), rate λ",
+   "name_da": "Gamma(r, λ), rate λ",
+   "note": "Shape r, rate λ: mean r/λ, variance r/λ²"
+  },
+  {
+   "kind": "distribution",
+   "code": "beta",
+   "name_en": "Beta(r, s)",
+   "name_da": "Beta(r, s)",
+   "note": null
+  },
+  {
+   "kind": "distribution",
+   "code": "chi_square",
+   "name_en": "Chi-square(n)",
+   "name_da": "Chi-i-anden(n)",
+   "note": null
+  },
+  {
+   "kind": "distribution",
+   "code": "rayleigh",
+   "name_en": "Rayleigh",
+   "name_da": "Rayleigh",
+   "note": null
+  },
+  {
+   "kind": "distribution",
+   "code": "bivariate_normal",
+   "name_en": "Bivariate normal",
+   "name_da": "Todimensional normal",
+   "note": null
+  },
+  {
+   "kind": "distribution",
+   "code": "cauchy",
+   "name_en": "Cauchy",
+   "name_da": "Cauchy",
+   "note": null
+  },
+  {
+   "kind": "method",
+   "code": "complement",
+   "name_en": "Complement",
+   "name_da": "Komplement",
+   "note": null
+  },
+  {
+   "kind": "method",
+   "code": "conditioning",
+   "name_en": "Conditioning / total probability",
+   "name_da": "Betingning / total sandsynlighed",
+   "note": null
+  },
+  {
+   "kind": "method",
+   "code": "indicators",
+   "name_en": "Indicators",
+   "name_da": "Indikatorer",
+   "note": null
+  },
+  {
+   "kind": "method",
+   "code": "change_of_variable",
+   "name_en": "Change of variable",
+   "name_da": "Variabelskift",
+   "note": null
+  },
+  {
+   "kind": "method",
+   "code": "convolution",
+   "name_en": "Convolution",
+   "name_da": "Foldning",
+   "note": null
+  },
+  {
+   "kind": "method",
+   "code": "symmetry",
+   "name_en": "Symmetry",
+   "name_da": "Symmetri",
+   "note": null
+  },
+  {
+   "kind": "method",
+   "code": "counting",
+   "name_en": "Counting",
+   "name_da": "Kombinatorik",
+   "note": null
+  },
+  {
+   "kind": "method",
+   "code": "integration",
+   "name_en": "Integration over a region",
+   "name_da": "Integration over et område",
+   "note": null
+  },
+  {
+   "kind": "method",
+   "code": "standardise",
+   "name_en": "Standardise and use Φ",
+   "name_da": "Standardisér og brug Φ",
+   "note": null
+  },
+  {
+   "kind": "method",
+   "code": "linearity",
+   "name_en": "Linearity of expectation and variance rules",
+   "name_da": "Linearitet af middelværdi og regneregler for varians",
+   "note": null
+  },
+  {
+   "kind": "method",
+   "code": "inequality_bound",
+   "name_en": "Inequality bound",
+   "name_da": "Ulighed / grænse",
+   "note": null
+  },
+  {
+   "kind": "method",
+   "code": "bayes",
+   "name_en": "Bayes' rule",
+   "name_da": "Bayes' formel",
+   "note": null
+  },
+  {
+   "kind": "answer_form",
+   "code": "number",
+   "name_en": "Number",
+   "name_da": "Tal",
+   "note": null
+  },
+  {
+   "kind": "answer_form",
+   "code": "closed_form",
+   "name_en": "Closed-form expression",
+   "name_da": "Lukket udtryk",
+   "note": null
+  },
+  {
+   "kind": "answer_form",
+   "code": "phi_expression",
+   "name_en": "Φ expression",
+   "name_da": "Udtryk med Φ",
+   "note": null
+  },
+  {
+   "kind": "answer_form",
+   "code": "cannot_determine",
+   "name_en": "Cannot be determined",
+   "name_da": "Kan ikke bestemmes",
+   "note": null
+  },
+  {
+   "kind": "trap",
+   "code": "rate_vs_mean",
+   "name_en": "Rate vs mean (exponential, Poisson)",
+   "name_da": "Rate vs middelværdi",
+   "note": null
+  },
+  {
+   "kind": "trap",
+   "code": "variance_vs_sd",
+   "name_en": "Variance vs SD",
+   "name_da": "Varians vs spredning",
+   "note": null
+  },
+  {
+   "kind": "trap",
+   "code": "independence_not_given",
+   "name_en": "Independence assumed but not given",
+   "name_da": "Uafhængighed antaget uden at være givet",
+   "note": null
+  },
+  {
+   "kind": "trap",
+   "code": "continuity_correction",
+   "name_en": "Continuity correction forgotten",
+   "name_da": "Glemt kontinuitetskorrektion",
+   "note": null
+  },
+  {
+   "kind": "trap",
+   "code": "geometric_support",
+   "name_en": "Geometric support {0,..} vs {1,..}",
+   "name_da": "Geometrisk: start i 0 eller 1",
+   "note": null
   }
  ]
 }
