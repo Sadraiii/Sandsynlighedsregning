@@ -21,9 +21,18 @@ def main(argv: list[str] | None = None) -> int:
     srv = sub.add_parser("serve", help="run the local API for the desktop UI")
     srv.add_argument("--port", type=int, default=8765)
     sub.add_parser("check", help="run the offline self-check and print it as JSON")
+    bench = sub.add_parser("bench", help="benchmark import, search latency and retrieval accuracy (read-only)")
+    bench.add_argument("--data-dir", dest="bench_data_dir", type=Path, help="library to benchmark")
+    bench.add_argument("--import", dest="bench_import", type=Path, help="import this folder into a temp dir first")
+    bench.add_argument("--json", dest="bench_json", type=Path, help="also write the results as JSON")
+    bench.add_argument("--queries", type=int, default=60, help="queries per query set (default 60)")
     args = parser.parse_args(argv)
 
     offline.install()
+    if args.cmd == "bench":
+        from .bench import main as bench_main
+
+        return bench_main(args.bench_data_dir or args.data_dir, args.bench_import, args.bench_json, args.queries)
     settings = Settings.load(args.data_dir)
 
     if args.cmd == "import":
