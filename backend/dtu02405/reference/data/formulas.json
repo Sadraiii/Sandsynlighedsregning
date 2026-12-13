@@ -1,0 +1,2198 @@
+{
+ "kind": "formula",
+ "entries": [
+  {
+   "slug": "complement-rule",
+   "name_en": "Complement rule",
+   "name_da": "Komplementærhændelse",
+   "aliases": [
+    "complement",
+    "komplement",
+    "mindst en",
+    "at least one",
+    "1 minus"
+   ],
+   "family": "probability-rules",
+   "latex": "P(A^c) = 1 - P(A)",
+   "variables": [
+    {
+     "symbol": "A",
+     "meaning": "an event"
+    },
+    {
+     "symbol": "A^c",
+     "meaning": "the event that A does not happen"
+    }
+   ],
+   "conditions": [
+    "Always valid for any event A."
+   ],
+   "uses": [
+    "'At least one' questions: P(at least one) = 1 − P(none).",
+    "When the complement is a single simple case while the event itself has many cases."
+   ],
+   "example": {
+    "problem": "A fair die is rolled 4 times. Find P(at least one six).",
+    "steps": [
+     "'At least one' has many cases (1, 2, 3 or 4 sixes); its complement 'no sixes' is a single case.",
+     "Rolls are independent, so $P(\\text{no six}) = (5/6)^4$.",
+     "Complement rule: $P(\\text{at least one six}) = 1 - (5/6)^4 = 1 - 625/1296$."
+    ],
+    "answer": "671/1296 ≈ 0.518"
+   },
+   "mistakes": [
+    "Adding P(six on roll i) over the rolls (4/6): that double counts overlaps and can exceed 1.",
+    "Using the complement of 'at least one' as 'exactly one' instead of 'none'."
+   ],
+   "related": [
+    "inclusion-exclusion",
+    "independence",
+    "binomial"
+   ],
+   "pitman": [
+    {
+     "section": "1.3",
+     "note": "rules of probability, complement rule"
+    }
+   ]
+  },
+  {
+   "slug": "inclusion-exclusion",
+   "name_en": "Inclusion-exclusion",
+   "name_da": "Inklusion-eksklusion",
+   "aliases": [
+    "union",
+    "foreningsmængde",
+    "eller",
+    "or",
+    "addition rule",
+    "additionsreglen"
+   ],
+   "family": "probability-rules",
+   "latex": "P(A\\cup B) = P(A) + P(B) - P(AB)",
+   "extra_latex": [
+    {
+     "label": "Three events",
+     "latex": "P(A\\cup B\\cup C) = \\sum P(A) - \\sum P(AB) + P(ABC)"
+    },
+    {
+     "label": "General",
+     "latex": "P\\Big(\\bigcup_{i=1}^n A_i\\Big) = \\sum_i P(A_i) - \\sum_{i<j} P(A_iA_j) + \\sum_{i<j<k} P(A_iA_jA_k) - \\cdots + (-1)^{n+1}P(A_1\\cdots A_n)"
+    }
+   ],
+   "variables": [
+    {
+     "symbol": "AB",
+     "meaning": "intersection A ∩ B (both happen)"
+    },
+    {
+     "symbol": "A\\cup B",
+     "meaning": "A or B or both"
+    }
+   ],
+   "conditions": [
+    "Always valid. If the events are mutually exclusive the intersection terms are 0 (addition rule)."
+   ],
+   "uses": [
+    "P(A or B) when A and B can happen together.",
+    "Matching / 'no fixed point' problems, P(at least one of n events) with symmetric intersections."
+   ],
+   "example": {
+    "problem": "A card is drawn from a 52-card deck. Find P(heart or ace).",
+    "steps": [
+     "Let $H$ = heart, $A$ = ace. They overlap (ace of hearts), so use inclusion-exclusion.",
+     "$P(H) = 13/52$, $P(A) = 4/52$, $P(HA) = 1/52$.",
+     "$P(H\\cup A) = 13/52 + 4/52 - 1/52 = 16/52$."
+    ],
+    "answer": "16/52 = 4/13"
+   },
+   "mistakes": [
+    "Forgetting to subtract the intersection (double counting).",
+    "Using P(AB) = P(A)P(B) without independence."
+   ],
+   "related": [
+    "complement-rule",
+    "independence",
+    "indicator-method"
+   ],
+   "pitman": [
+    {
+     "section": "1.3",
+     "note": "inclusion-exclusion for two events"
+    },
+    {
+     "section": "3.2",
+     "note": "general inclusion-exclusion via indicators (exercises)"
+    }
+   ]
+  },
+  {
+   "slug": "conditional-probability",
+   "name_en": "Conditional probability",
+   "name_da": "Betinget sandsynlighed",
+   "aliases": [
+    "given",
+    "givet",
+    "betinget",
+    "conditional"
+   ],
+   "family": "probability-rules",
+   "latex": "P(A\\mid B) = \\frac{P(AB)}{P(B)}",
+   "variables": [
+    {
+     "symbol": "P(A\\mid B)",
+     "meaning": "probability of A given that B happened"
+    }
+   ],
+   "conditions": [
+    "P(B) > 0."
+   ],
+   "uses": [
+    "Any question phrased 'given that…', 'if we know that…', 'hvis det oplyses at…'.",
+    "Restricting the outcome space to B and recounting (equally likely outcomes)."
+   ],
+   "example": {
+    "problem": "Two fair dice are rolled. Given the sum is 8, find P(both dice show the same number).",
+    "steps": [
+     "Condition: sum = 8 has outcomes (2,6),(3,5),(4,4),(5,3),(6,2): 5 equally likely outcomes, so $P(B)=5/36$.",
+     "$AB$ = doubles and sum 8 = {(4,4)}, so $P(AB) = 1/36$.",
+     "$P(A\\mid B) = (1/36)/(5/36) = 1/5$."
+    ],
+    "answer": "1/5"
+   },
+   "mistakes": [
+    "Confusing P(A|B) with P(B|A) (use Bayes to switch).",
+    "Dividing by P(A) instead of P(B)."
+   ],
+   "related": [
+    "multiplication-rule",
+    "bayes-rule",
+    "total-probability",
+    "independence"
+   ],
+   "pitman": [
+    {
+     "section": "1.4",
+     "note": "definition of conditional probability"
+    }
+   ]
+  },
+  {
+   "slug": "multiplication-rule",
+   "name_en": "Multiplication rule",
+   "name_da": "Multiplikationsreglen",
+   "aliases": [
+    "product rule",
+    "chain rule",
+    "kæderegel",
+    "produktregel",
+    "sequential draws",
+    "træk uden tilbagelægning"
+   ],
+   "family": "probability-rules",
+   "latex": "P(AB) = P(A)\\,P(B\\mid A)",
+   "extra_latex": [
+    {
+     "label": "Chain of events",
+     "latex": "P(A_1A_2\\cdots A_n) = P(A_1)P(A_2\\mid A_1)\\cdots P(A_n\\mid A_1\\cdots A_{n-1})"
+    }
+   ],
+   "variables": [
+    {
+     "symbol": "P(B\\mid A)",
+     "meaning": "probability of B given A"
+    }
+   ],
+   "conditions": [
+    "P(A) > 0 (for the conditional to be defined)."
+   ],
+   "uses": [
+    "Sequential experiments: draws without replacement, tree diagrams.",
+    "Probability that several things happen in a given order."
+   ],
+   "example": {
+    "problem": "Two cards are drawn without replacement from a 52-card deck. Find P(both are aces).",
+    "steps": [
+     "Let $A_1$ = first is an ace, $A_2$ = second is an ace.",
+     "$P(A_1) = 4/52$. Given the first was an ace, 3 aces remain among 51 cards: $P(A_2\\mid A_1) = 3/51$.",
+     "$P(A_1A_2) = \\frac{4}{52}\\cdot\\frac{3}{51} = \\frac{12}{2652}$."
+    ],
+    "answer": "1/221 ≈ 0.0045"
+   },
+   "mistakes": [
+    "Multiplying unconditional probabilities (4/52 · 4/52) when draws are without replacement."
+   ],
+   "related": [
+    "conditional-probability",
+    "total-probability",
+    "hypergeometric",
+    "independence"
+   ],
+   "pitman": [
+    {
+     "section": "1.4",
+     "note": "multiplication rule"
+    }
+   ]
+  },
+  {
+   "slug": "total-probability",
+   "name_en": "Law of total probability",
+   "name_da": "Loven om total sandsynlighed",
+   "aliases": [
+    "total probability",
+    "partition",
+    "opdeling",
+    "rule of average conditional probabilities",
+    "tree diagram",
+    "træ"
+   ],
+   "family": "probability-rules",
+   "latex": "P(A) = \\sum_{i} P(A\\mid B_i)\\,P(B_i)",
+   "extra_latex": [
+    {
+     "label": "Continuous version",
+     "latex": "P(A) = \\int_{-\\infty}^{\\infty} P(A\\mid X=x)\\,f_X(x)\\,dx"
+    }
+   ],
+   "variables": [
+    {
+     "symbol": "B_1,B_2,\\dots",
+     "meaning": "a partition: mutually exclusive events whose union is everything"
+    }
+   ],
+   "conditions": [
+    "The B_i are disjoint and cover the whole outcome space.",
+    "Continuous version: X has density f_X."
+   ],
+   "uses": [
+    "The probability of A depends on which 'case' or 'type' you are in (which urn, which machine, which coin).",
+    "First step of every Bayes problem (the denominator)."
+   ],
+   "example": {
+    "problem": "Machine 1 makes 60% of items with 2% defective, machine 2 makes 40% with 5% defective. Find P(an item is defective).",
+    "steps": [
+     "Partition by machine: $B_1$ (prob. 0.6), $B_2$ (prob. 0.4).",
+     "$P(D\\mid B_1) = 0.02$, $P(D\\mid B_2) = 0.05$.",
+     "$P(D) = 0.02\\cdot 0.6 + 0.05\\cdot 0.4 = 0.012 + 0.020$."
+    ],
+    "answer": "0.032"
+   },
+   "mistakes": [
+    "Averaging the conditional probabilities without weights (0.035).",
+    "Using events that overlap or do not cover all cases."
+   ],
+   "related": [
+    "bayes-rule",
+    "conditional-probability",
+    "conditional-expectation-iterated"
+   ],
+   "pitman": [
+    {
+     "section": "1.4",
+     "note": "rule of average conditional probabilities"
+    },
+    {
+     "section": "6.3",
+     "note": "integral version (density case)"
+    }
+   ]
+  },
+  {
+   "slug": "bayes-rule",
+   "name_en": "Bayes' rule",
+   "name_da": "Bayes' formel",
+   "aliases": [
+    "bayes",
+    "bayes sætning",
+    "posterior",
+    "inverse probability",
+    "omvendt betinget"
+   ],
+   "family": "probability-rules",
+   "latex": "P(B_i\\mid A) = \\frac{P(A\\mid B_i)\\,P(B_i)}{\\sum_j P(A\\mid B_j)\\,P(B_j)}",
+   "variables": [
+    {
+     "symbol": "P(B_i)",
+     "meaning": "prior probability of case i"
+    },
+    {
+     "symbol": "P(A\\mid B_i)",
+     "meaning": "likelihood of the observation in case i"
+    },
+    {
+     "symbol": "P(B_i\\mid A)",
+     "meaning": "posterior: probability of case i after observing A"
+    }
+   ],
+   "conditions": [
+    "B_1, B_2, … form a partition and P(A) > 0."
+   ],
+   "uses": [
+    "You know P(observation | cause) but are asked P(cause | observation).",
+    "Medical tests, defective items: 'given the item is defective, what is the probability it came from machine 2?'"
+   ],
+   "example": {
+    "problem": "Same factory as in total probability (60%/2%, 40%/5%). An item is defective. Find P(it came from machine 2).",
+    "steps": [
+     "Identify what is asked: $P(B_2\\mid D)$, the reverse of the given $P(D\\mid B_2)$, so use Bayes.",
+     "Numerator: $P(D\\mid B_2)P(B_2) = 0.05\\cdot 0.4 = 0.020$.",
+     "Denominator by total probability: $P(D) = 0.012 + 0.020 = 0.032$.",
+     "$P(B_2\\mid D) = 0.020/0.032$."
+    ],
+    "answer": "0.625 = 5/8"
+   },
+   "mistakes": [
+    "Reporting P(D|B₂) = 0.05 instead of P(B₂|D).",
+    "Forgetting the prior P(B_i) in the numerator (base-rate fallacy)."
+   ],
+   "related": [
+    "total-probability",
+    "conditional-probability"
+   ],
+   "pitman": [
+    {
+     "section": "1.5",
+     "note": "Bayes' rule"
+    }
+   ]
+  },
+  {
+   "slug": "independence",
+   "name_en": "Independence",
+   "name_da": "Uafhængighed",
+   "aliases": [
+    "independent",
+    "uafhængig",
+    "product",
+    "produkt"
+   ],
+   "family": "probability-rules",
+   "latex": "P(AB) = P(A)\\,P(B)",
+   "extra_latex": [
+    {
+     "label": "Random variables",
+     "latex": "P(X\\in A, Y\\in B) = P(X\\in A)P(Y\\in B) \\iff f(x,y)=f_X(x)f_Y(y)"
+    },
+    {
+     "label": "Consequence",
+     "latex": "E(XY) = E(X)E(Y),\\quad \\operatorname{Var}(X+Y)=\\operatorname{Var}X+\\operatorname{Var}Y"
+    }
+   ],
+   "variables": [
+    {
+     "symbol": "A,B",
+     "meaning": "events (or events defined by X and Y)"
+    }
+   ],
+   "conditions": [
+    "Definition, not a rule: must be given in the problem or checked. Several events: the product rule must hold for every subcollection (pairwise is not enough)."
+   ],
+   "uses": [
+    "Repeated independent trials, components that fail independently, joint density that factorises."
+   ],
+   "example": {
+    "problem": "Two components work independently with probabilities 0.9 and 0.8. A system works if both work (series). Find P(system works) and P(at least one works).",
+    "steps": [
+     "Series: both must work, by independence $0.9\\cdot 0.8 = 0.72$.",
+     "At least one (parallel): complement of 'both fail', $1 - (0.1)(0.2) = 0.98$."
+    ],
+    "answer": "0.72 and 0.98"
+   },
+   "mistakes": [
+    "Treating disjoint events as independent (disjoint events with positive probability are dependent).",
+    "Assuming independence of draws without replacement.",
+    "Concluding independence from zero correlation (only valid for bivariate normal)."
+   ],
+   "related": [
+    "multiplication-rule",
+    "complement-rule",
+    "covariance",
+    "variance-of-sum"
+   ],
+   "pitman": [
+    {
+     "section": "1.4",
+     "note": "independence of events"
+    },
+    {
+     "section": "3.1",
+     "note": "independent random variables"
+    },
+    {
+     "section": "5.2",
+     "note": "independence for densities"
+    }
+   ]
+  },
+  {
+   "slug": "counting",
+   "name_en": "Counting: permutations and combinations",
+   "name_da": "Kombinatorik: permutationer og kombinationer",
+   "aliases": [
+    "binomial coefficient",
+    "binomialkoefficient",
+    "n choose k",
+    "ordered",
+    "unordered",
+    "ordnet",
+    "uordnet",
+    "factorial",
+    "fakultet",
+    "equally likely"
+   ],
+   "family": "probability-rules",
+   "latex": "\\binom{n}{k} = \\frac{n!}{k!\\,(n-k)!}",
+   "extra_latex": [
+    {
+     "label": "Ordered without replacement",
+     "latex": "(n)_k = n(n-1)\\cdots(n-k+1) = \\frac{n!}{(n-k)!}"
+    },
+    {
+     "label": "Ordered with replacement",
+     "latex": "n^k"
+    },
+    {
+     "label": "Equally likely outcomes",
+     "latex": "P(A) = \\frac{\\#A}{\\#\\Omega}"
+    }
+   ],
+   "variables": [
+    {
+     "symbol": "n",
+     "meaning": "number of objects"
+    },
+    {
+     "symbol": "k",
+     "meaning": "number chosen"
+    }
+   ],
+   "conditions": [
+    "P(A) = #A/#Ω only when all outcomes are equally likely.",
+    "Count numerator and denominator the same way (both ordered or both unordered)."
+   ],
+   "uses": [
+    "Card hands, lotteries, committees: unordered → binomial coefficients.",
+    "Arrangements, rankings → permutations."
+   ],
+   "example": {
+    "problem": "A 5-card hand is dealt from a 52-card deck. Find P(exactly 2 aces).",
+    "steps": [
+     "Unordered hands, all equally likely: $\\#\\Omega = \\binom{52}{5}$.",
+     "Choose 2 of the 4 aces and 3 of the 48 non-aces: $\\#A = \\binom{4}{2}\\binom{48}{3}$.",
+     "$P = \\binom{4}{2}\\binom{48}{3}/\\binom{52}{5} = 6\\cdot 17296/2598960$."
+    ],
+    "answer": "≈ 0.0399"
+   },
+   "mistakes": [
+    "Mixing ordered counts in the numerator with unordered in the denominator.",
+    "Using equally likely counting when outcomes are not equally likely (e.g. sums of dice)."
+   ],
+   "related": [
+    "hypergeometric",
+    "binomial",
+    "multiplication-rule"
+   ],
+   "pitman": [
+    {
+     "section": "1.1",
+     "note": "equally likely outcomes"
+    },
+    {
+     "section": "2.1",
+     "note": "binomial coefficients"
+    },
+    {
+     "section": "2.5",
+     "note": "sampling, ordered and unordered"
+    }
+   ]
+  },
+  {
+   "slug": "expectation-function",
+   "name_en": "Expectation of a function of X",
+   "name_da": "Middelværdi af en funktion af X",
+   "aliases": [
+    "expectation",
+    "middelværdi",
+    "forventet værdi",
+    "E g(X)",
+    "LOTUS",
+    "mean"
+   ],
+   "family": "expectation-variance",
+   "latex": "E[g(X)] = \\sum_x g(x)\\,P(X=x) \\qquad E[g(X)] = \\int_{-\\infty}^{\\infty} g(x)\\,f_X(x)\\,dx",
+   "extra_latex": [
+    {
+     "label": "Two variables",
+     "latex": "E[g(X,Y)] = \\iint g(x,y)\\,f(x,y)\\,dx\\,dy"
+    }
+   ],
+   "variables": [
+    {
+     "symbol": "g",
+     "meaning": "any function"
+    },
+    {
+     "symbol": "f_X",
+     "meaning": "density of X"
+    }
+   ],
+   "conditions": [
+    "The sum/integral converges absolutely.",
+    "No need to find the distribution of g(X) first."
+   ],
+   "uses": [
+    "E(X²) for a variance, E(1/X), E(e^X), expected cost/payoff g(X)."
+   ],
+   "example": {
+    "problem": "X ~ uniform(0, 2). Find E(X²) and E(1/(1+X)).",
+    "steps": [
+     "Density $f(x) = 1/2$ on $(0,2)$.",
+     "$E(X^2) = \\int_0^2 x^2\\cdot\\tfrac12\\,dx = \\tfrac12\\cdot\\tfrac83 = \\tfrac43$.",
+     "$E\\big(\\tfrac1{1+X}\\big) = \\int_0^2 \\tfrac{1}{1+x}\\cdot\\tfrac12\\,dx = \\tfrac12\\ln 3$."
+    ],
+    "answer": "E(X²) = 4/3, E(1/(1+X)) = ln(3)/2 ≈ 0.549"
+   },
+   "mistakes": [
+    "Computing g(E X) instead of E g(X): in general E(X²) ≠ (E X)², E(1/X) ≠ 1/E X."
+   ],
+   "related": [
+    "linearity-expectation",
+    "variance-def",
+    "uniform"
+   ],
+   "pitman": [
+    {
+     "section": "3.2",
+     "note": "expectation, discrete case"
+    },
+    {
+     "section": "4.1",
+     "note": "expectation for densities"
+    },
+    {
+     "section": "5.2",
+     "note": "expectation of g(X,Y)"
+    }
+   ]
+  },
+  {
+   "slug": "linearity-expectation",
+   "name_en": "Linearity of expectation",
+   "name_da": "Linearitet af middelværdi",
+   "aliases": [
+    "addition rule for expectation",
+    "sum of expectations",
+    "E(aX+b)",
+    "middelværdi af sum"
+   ],
+   "family": "expectation-variance",
+   "latex": "E(aX + bY + c) = a\\,E(X) + b\\,E(Y) + c",
+   "extra_latex": [
+    {
+     "label": "Sum",
+     "latex": "E\\Big(\\sum_{i=1}^n X_i\\Big) = \\sum_{i=1}^n E(X_i)"
+    }
+   ],
+   "variables": [
+    {
+     "symbol": "a,b,c",
+     "meaning": "constants"
+    }
+   ],
+   "conditions": [
+    "Always valid, independence NOT required (only that the expectations exist)."
+   ],
+   "uses": [
+    "Expected number of successes/matches/empty boxes: write as sum of indicators.",
+    "Mean of a sum or average."
+   ],
+   "example": {
+    "problem": "X has mean 3 and Y has mean −1 (dependence unknown). Find E(2X − 5Y + 4).",
+    "steps": [
+     "Linearity needs no independence.",
+     "$E(2X - 5Y + 4) = 2\\cdot 3 - 5\\cdot(-1) + 4$."
+    ],
+    "answer": "15"
+   },
+   "mistakes": [
+    "Thinking independence is needed (it is needed for variance of a sum and E(XY), not here).",
+    "Applying linearity to nonlinear functions: E(XY) ≠ E(X)E(Y) in general."
+   ],
+   "related": [
+    "indicator-method",
+    "variance-of-sum",
+    "expectation-function"
+   ],
+   "pitman": [
+    {
+     "section": "3.2",
+     "note": "addition rule for expectation"
+    }
+   ]
+  },
+  {
+   "slug": "indicator-method",
+   "name_en": "Method of indicators",
+   "name_da": "Indikatormetoden",
+   "aliases": [
+    "indicator",
+    "indikator",
+    "counting variable",
+    "expected number",
+    "forventet antal",
+    "matching"
+   ],
+   "family": "expectation-variance",
+   "latex": "X = \\sum_{i=1}^n I_{A_i} \\;\\Rightarrow\\; E(X) = \\sum_{i=1}^n P(A_i)",
+   "extra_latex": [
+    {
+     "label": "Variance",
+     "latex": "\\operatorname{Var}(X) = \\sum_i P(A_i)(1-P(A_i)) + 2\\sum_{i<j}\\big(P(A_iA_j) - P(A_i)P(A_j)\\big)"
+    }
+   ],
+   "variables": [
+    {
+     "symbol": "I_{A}",
+     "meaning": "indicator: 1 if A happens, 0 otherwise; E(I_A) = P(A)"
+    }
+   ],
+   "conditions": [
+    "Always valid for the mean. The variance needs the pairwise probabilities P(A_iA_j)."
+   ],
+   "uses": [
+    "Expected number of something (matches, empty boxes, distinct values, runs) where the exact distribution is hard."
+   ],
+   "example": {
+    "problem": "10 balls are thrown independently into 5 boxes, each box equally likely. Find the expected number of empty boxes.",
+    "steps": [
+     "Write $X = I_1 + \\dots + I_5$ with $I_j$ = 1 if box $j$ is empty.",
+     "$P(\\text{box } j \\text{ empty}) = (4/5)^{10}$ (all 10 balls miss it).",
+     "By linearity: $E(X) = 5\\cdot(4/5)^{10}$."
+    ],
+    "answer": "≈ 0.537"
+   },
+   "mistakes": [
+    "Trying to find the full distribution of X first.",
+    "Using Var = sum of Var(I_i) when the indicators are dependent (covariance terms are missing)."
+   ],
+   "related": [
+    "linearity-expectation",
+    "bernoulli",
+    "variance-of-sum",
+    "inclusion-exclusion"
+   ],
+   "pitman": [
+    {
+     "section": "3.2",
+     "note": "indicators and the method of indicators"
+    },
+    {
+     "section": "6.4",
+     "note": "variance of sums of indicators"
+    }
+   ]
+  },
+  {
+   "slug": "variance-def",
+   "name_en": "Variance and standard deviation",
+   "name_da": "Varians og spredning",
+   "aliases": [
+    "variance",
+    "varians",
+    "SD",
+    "standard deviation",
+    "spredning",
+    "standardafvigelse",
+    "second moment"
+   ],
+   "family": "expectation-variance",
+   "latex": "\\operatorname{Var}(X) = E\\big[(X-\\mu)^2\\big] = E(X^2) - \\big(E X\\big)^2,\\qquad \\operatorname{SD}(X)=\\sqrt{\\operatorname{Var}(X)}",
+   "variables": [
+    {
+     "symbol": "\\mu",
+     "meaning": "E(X)"
+    }
+   ],
+   "conditions": [
+    "E(X²) finite."
+   ],
+   "uses": [
+    "Compute E(X) and E(X²) from the pmf/density, then subtract."
+   ],
+   "example": {
+    "problem": "X takes values 0, 1, 2 with probabilities 0.2, 0.5, 0.3. Find Var(X) and SD(X).",
+    "steps": [
+     "$E(X) = 0\\cdot0.2 + 1\\cdot0.5 + 2\\cdot0.3 = 1.1$.",
+     "$E(X^2) = 0 + 1\\cdot0.5 + 4\\cdot0.3 = 1.7$.",
+     "$\\operatorname{Var}(X) = 1.7 - 1.1^2 = 0.49$, $\\operatorname{SD} = 0.7$."
+    ],
+    "answer": "Var = 0.49, SD = 0.7"
+   },
+   "mistakes": [
+    "Reporting the variance when the SD is asked (or vice versa).",
+    "Computing (E X)² − E(X²) (negative result is a red flag)."
+   ],
+   "related": [
+    "var-linear",
+    "variance-of-sum",
+    "expectation-function",
+    "chebyshev-inequality"
+   ],
+   "pitman": [
+    {
+     "section": "3.3",
+     "note": "variance and standard deviation"
+    }
+   ]
+  },
+  {
+   "slug": "var-linear",
+   "name_en": "Variance of a linear function",
+   "name_da": "Varians af lineær transformation",
+   "aliases": [
+    "Var(aX+b)",
+    "scaling",
+    "skalering",
+    "SD(aX+b)"
+   ],
+   "family": "expectation-variance",
+   "latex": "\\operatorname{Var}(aX + b) = a^2\\operatorname{Var}(X),\\qquad \\operatorname{SD}(aX+b) = |a|\\operatorname{SD}(X)",
+   "variables": [
+    {
+     "symbol": "a,b",
+     "meaning": "constants"
+    }
+   ],
+   "conditions": [
+    "Always valid."
+   ],
+   "uses": [
+    "Change of units (°C→°F), profit = price·X − cost, standardising Z = (X−μ)/σ."
+   ],
+   "example": {
+    "problem": "SD(X) = 3. Find Var(5 − 2X).",
+    "steps": [
+     "The shift 5 does not change spread.",
+     "$\\operatorname{Var}(5-2X) = (-2)^2\\cdot 3^2 = 4\\cdot 9$."
+    ],
+    "answer": "36"
+   },
+   "mistakes": [
+    "Writing a·Var(X) instead of a²·Var(X).",
+    "Letting a negative a make the variance negative or adding the constant b."
+   ],
+   "related": [
+    "variance-def",
+    "variance-of-sum",
+    "normal"
+   ],
+   "pitman": [
+    {
+     "section": "3.3",
+     "note": "scaling and shifting"
+    }
+   ]
+  },
+  {
+   "slug": "variance-of-sum",
+   "name_en": "Variance of a sum",
+   "name_da": "Varians af en sum",
+   "aliases": [
+    "Var(X+Y)",
+    "sum of variances",
+    "sum",
+    "sum af stokastiske variable",
+    "average",
+    "gennemsnit",
+    "square root law"
+   ],
+   "family": "expectation-variance",
+   "latex": "\\operatorname{Var}(X+Y) = \\operatorname{Var}X + \\operatorname{Var}Y + 2\\operatorname{Cov}(X,Y)",
+   "extra_latex": [
+    {
+     "label": "General",
+     "latex": "\\operatorname{Var}\\Big(\\sum_i a_iX_i\\Big) = \\sum_i a_i^2\\operatorname{Var}X_i + 2\\sum_{i<j}a_ia_j\\operatorname{Cov}(X_i,X_j)"
+    },
+    {
+     "label": "Independent, identically distributed",
+     "latex": "\\operatorname{Var}(S_n) = n\\sigma^2,\\quad \\operatorname{SD}(S_n)=\\sigma\\sqrt n,\\quad \\operatorname{SD}(\\bar X_n) = \\sigma/\\sqrt n"
+    }
+   ],
+   "variables": [
+    {
+     "symbol": "S_n",
+     "meaning": "X_1+…+X_n"
+    },
+    {
+     "symbol": "\\bar X_n",
+     "meaning": "S_n/n"
+    }
+   ],
+   "conditions": [
+    "Covariance terms vanish when the variables are independent (or just uncorrelated)."
+   ],
+   "uses": [
+    "Sum or difference of measurements, totals of n items, averages."
+   ],
+   "example": {
+    "problem": "X and Y are independent with SD 3 and 4. Find SD(X − Y).",
+    "steps": [
+     "Independence: covariance is 0.",
+     "$\\operatorname{Var}(X-Y) = 1^2\\cdot 9 + (-1)^2\\cdot 16 = 25$ (the minus sign is squared).",
+     "$\\operatorname{SD} = \\sqrt{25}$."
+    ],
+    "answer": "5"
+   },
+   "mistakes": [
+    "Subtracting variances for X − Y.",
+    "Adding SDs instead of variances.",
+    "Forgetting 2Cov when the variables are dependent.",
+    "Var(X₁+X₂) for i.i.d. is 2σ², but Var(2X₁) is 4σ²."
+   ],
+   "related": [
+    "covariance",
+    "var-linear",
+    "clt",
+    "indicator-method"
+   ],
+   "pitman": [
+    {
+     "section": "3.3",
+     "note": "variance of a sum of independent variables, square root law"
+    },
+    {
+     "section": "6.4",
+     "note": "general case with covariances"
+    }
+   ]
+  },
+  {
+   "slug": "covariance",
+   "name_en": "Covariance",
+   "name_da": "Kovarians",
+   "aliases": [
+    "cov",
+    "kovarians",
+    "E(XY)",
+    "bilinearity"
+   ],
+   "family": "expectation-variance",
+   "latex": "\\operatorname{Cov}(X,Y) = E\\big[(X-\\mu_X)(Y-\\mu_Y)\\big] = E(XY) - E(X)E(Y)",
+   "extra_latex": [
+    {
+     "label": "Bilinearity",
+     "latex": "\\operatorname{Cov}\\Big(\\sum_i a_iX_i, \\sum_j b_jY_j\\Big) = \\sum_i\\sum_j a_ib_j\\operatorname{Cov}(X_i,Y_j)"
+    },
+    {
+     "label": "Facts",
+     "latex": "\\operatorname{Cov}(X,X)=\\operatorname{Var}X,\\quad \\operatorname{Cov}(X,c)=0,\\quad X\\perp Y \\Rightarrow \\operatorname{Cov}(X,Y)=0"
+    }
+   ],
+   "variables": [
+    {
+     "symbol": "\\mu_X,\\mu_Y",
+     "meaning": "means of X and Y"
+    }
+   ],
+   "conditions": [
+    "Second moments finite. Cov = 0 does NOT imply independence (except bivariate normal)."
+   ],
+   "uses": [
+    "Variance of sums of dependent variables, correlation, Cov(X+Y, X−Y) style questions."
+   ],
+   "example": {
+    "problem": "Var X = 4, Var Y = 9, Cov(X,Y) = 2. Find Cov(X+Y, X−2Y).",
+    "steps": [
+     "Expand bilinearly: $\\operatorname{Cov}(X,X) - 2\\operatorname{Cov}(X,Y) + \\operatorname{Cov}(Y,X) - 2\\operatorname{Cov}(Y,Y)$.",
+     "$= 4 - 2\\cdot2 + 2 - 2\\cdot 9$."
+    ],
+    "answer": "−16"
+   },
+   "mistakes": [
+    "Concluding independence from zero covariance.",
+    "Forgetting the cross terms when expanding."
+   ],
+   "related": [
+    "correlation",
+    "variance-of-sum",
+    "bivariate-normal",
+    "independence"
+   ],
+   "pitman": [
+    {
+     "section": "6.4",
+     "note": "covariance and its properties"
+    }
+   ]
+  },
+  {
+   "slug": "correlation",
+   "name_en": "Correlation",
+   "name_da": "Korrelation",
+   "aliases": [
+    "correlation coefficient",
+    "korrelationskoefficient",
+    "rho",
+    "ρ",
+    "corr"
+   ],
+   "family": "expectation-variance",
+   "latex": "\\rho = \\operatorname{Corr}(X,Y) = \\frac{\\operatorname{Cov}(X,Y)}{\\operatorname{SD}(X)\\operatorname{SD}(Y)},\\qquad -1\\le\\rho\\le 1",
+   "extra_latex": [
+    {
+     "label": "Linear change",
+     "latex": "\\operatorname{Corr}(aX+b, cY+d) = \\operatorname{sign}(ac)\\operatorname{Corr}(X,Y)"
+    }
+   ],
+   "variables": [
+    {
+     "symbol": "\\rho",
+     "meaning": "correlation"
+    }
+   ],
+   "conditions": [
+    "SD(X), SD(Y) > 0. |ρ| = 1 iff Y is a linear function of X."
+   ],
+   "uses": [
+    "Bivariate normal problems, strength of linear dependence, correlation of sums with shared terms."
+   ],
+   "example": {
+    "problem": "X, Y, Z independent, each with variance 1. Let U = X + Y and V = Y + Z. Find Corr(U, V).",
+    "steps": [
+     "$\\operatorname{Cov}(U,V) = \\operatorname{Cov}(Y,Y) = 1$ (all other pairs independent).",
+     "$\\operatorname{Var}U = \\operatorname{Var}V = 2$.",
+     "$\\rho = 1/(\\sqrt2\\sqrt2) = 1/2$."
+    ],
+    "answer": "1/2"
+   },
+   "mistakes": [
+    "Dividing by the variances instead of the SDs.",
+    "Thinking correlation changes under positive rescaling."
+   ],
+   "related": [
+    "covariance",
+    "bivariate-normal",
+    "variance-of-sum"
+   ],
+   "pitman": [
+    {
+     "section": "6.4",
+     "note": "correlation"
+    },
+    {
+     "section": "6.5",
+     "note": "correlation in the bivariate normal"
+    }
+   ]
+  },
+  {
+   "slug": "markov-inequality",
+   "name_en": "Markov's inequality",
+   "name_da": "Markovs ulighed",
+   "aliases": [
+    "markov",
+    "ulighed",
+    "bound",
+    "upper bound",
+    "øvre grænse"
+   ],
+   "family": "expectation-variance",
+   "latex": "P(X \\ge a) \\le \\frac{E(X)}{a}",
+   "variables": [
+    {
+     "symbol": "a",
+     "meaning": "a positive number"
+    }
+   ],
+   "conditions": [
+    "X ≥ 0 and a > 0."
+   ],
+   "uses": [
+    "Only the mean of a nonnegative variable is known and a bound on a tail probability is asked."
+   ],
+   "example": {
+    "problem": "The average income is 300 (thousand kr.) and incomes are nonnegative. Bound the fraction with income ≥ 1500.",
+    "steps": [
+     "Income X ≥ 0, so Markov applies.",
+     "$P(X\\ge 1500) \\le 300/1500$."
+    ],
+    "answer": "at most 1/5"
+   },
+   "mistakes": [
+    "Using it for variables that can be negative.",
+    "Treating the bound as the exact probability."
+   ],
+   "related": [
+    "chebyshev-inequality",
+    "expectation-function"
+   ],
+   "pitman": [
+    {
+     "section": "3.2",
+     "note": "Markov's inequality"
+    }
+   ]
+  },
+  {
+   "slug": "chebyshev-inequality",
+   "name_en": "Chebyshev's inequality",
+   "name_da": "Chebyshevs ulighed",
+   "aliases": [
+    "chebyshev",
+    "tjebysjev",
+    "ulighed",
+    "k standard deviations"
+   ],
+   "family": "expectation-variance",
+   "latex": "P\\big(|X-\\mu| \\ge k\\sigma\\big) \\le \\frac{1}{k^2}",
+   "extra_latex": [
+    {
+     "label": "Equivalent",
+     "latex": "P\\big(|X-\\mu|\\ge c\\big)\\le \\frac{\\sigma^2}{c^2}"
+    }
+   ],
+   "variables": [
+    {
+     "symbol": "\\mu,\\sigma",
+     "meaning": "mean and SD of X"
+    },
+    {
+     "symbol": "k",
+     "meaning": "number of SDs, k > 0"
+    }
+   ],
+   "conditions": [
+    "Any distribution with finite variance."
+   ],
+   "uses": [
+    "Bound probability of deviating from the mean when only mean and SD are known; 'at least what fraction lies within …'."
+   ],
+   "example": {
+    "problem": "X has mean 50 and SD 5. Give a lower bound for P(40 < X < 60).",
+    "steps": [
+     "40 and 60 are $k = 10/5 = 2$ SDs from the mean.",
+     "$P(|X-50|\\ge 10)\\le 1/4$.",
+     "So $P(40<X<60) \\ge 1 - 1/4$."
+    ],
+    "answer": "at least 3/4"
+   },
+   "mistakes": [
+    "Using σ instead of σ² in the second form.",
+    "Using it when the distribution is known (then compute exactly)."
+   ],
+   "related": [
+    "markov-inequality",
+    "variance-def",
+    "law-large-numbers"
+   ],
+   "pitman": [
+    {
+     "section": "3.3",
+     "note": "Chebyshev's inequality"
+    }
+   ]
+  },
+  {
+   "slug": "law-large-numbers",
+   "name_en": "Law of large numbers",
+   "name_da": "De store tals lov",
+   "aliases": [
+    "LLN",
+    "store tals lov",
+    "long run average",
+    "gennemsnit",
+    "convergence"
+   ],
+   "family": "limit-theorems",
+   "latex": "P\\big(|\\bar X_n - \\mu| < \\varepsilon\\big) \\to 1 \\quad (n\\to\\infty)",
+   "extra_latex": [
+    {
+     "label": "Via Chebyshev",
+     "latex": "P\\big(|\\bar X_n-\\mu|\\ge\\varepsilon\\big)\\le \\frac{\\sigma^2}{n\\varepsilon^2}"
+    }
+   ],
+   "variables": [
+    {
+     "symbol": "\\bar X_n",
+     "meaning": "average of n i.i.d. variables"
+    },
+    {
+     "symbol": "\\varepsilon",
+     "meaning": "any positive tolerance"
+    }
+   ],
+   "conditions": [
+    "X_1, X_2, … independent, identically distributed with finite variance (for this proof)."
+   ],
+   "uses": [
+    "Long-run frequencies, 'how large n guarantees the average is within ε with probability ≥ …' (Chebyshev bound)."
+   ],
+   "example": {
+    "problem": "A fair coin is tossed n times. How large n guarantees (by Chebyshev) that the fraction of heads is within 0.05 of 1/2 with probability at least 0.95?",
+    "steps": [
+     "Fraction of heads = $\\bar X_n$ with $\\sigma^2 = 1/4$.",
+     "Need $\\sigma^2/(n\\varepsilon^2) = \\frac{1/4}{n\\cdot 0.0025} \\le 0.05$.",
+     "$n \\ge \\frac{0.25}{0.0025\\cdot 0.05} = 2000$."
+    ],
+    "answer": "n ≥ 2000 (the normal approximation would give about 385)"
+   },
+   "mistakes": [
+    "Thinking the sum S_n stays close to nμ (its SD grows like √n; only the average converges)."
+   ],
+   "related": [
+    "chebyshev-inequality",
+    "clt",
+    "variance-of-sum"
+   ],
+   "pitman": [
+    {
+     "section": "3.3",
+     "note": "law of averages / weak law of large numbers"
+    }
+   ]
+  },
+  {
+   "slug": "clt",
+   "name_en": "Central limit theorem",
+   "name_da": "Den centrale grænseværdisætning",
+   "aliases": [
+    "CLT",
+    "central limit",
+    "normal approximation",
+    "normalapproksimation",
+    "sum",
+    "gennemsnit",
+    "CGS"
+   ],
+   "family": "limit-theorems",
+   "latex": "P\\Big(a \\le \\frac{S_n - n\\mu}{\\sigma\\sqrt n} \\le b\\Big) \\approx \\Phi(b) - \\Phi(a)",
+   "extra_latex": [
+    {
+     "label": "Average",
+     "latex": "\\bar X_n \\approx \\operatorname{Normal}\\big(\\mu, \\sigma^2/n\\big)"
+    }
+   ],
+   "variables": [
+    {
+     "symbol": "S_n",
+     "meaning": "X_1+…+X_n"
+    },
+    {
+     "symbol": "\\mu,\\sigma",
+     "meaning": "mean and SD of ONE X_i"
+    },
+    {
+     "symbol": "\\Phi",
+     "meaning": "standard normal CDF"
+    }
+   ],
+   "conditions": [
+    "X_i independent and identically distributed with finite variance; n large (rule of thumb n ≥ 30, sooner if X_i is near-symmetric)."
+   ],
+   "uses": [
+    "Probability about a sum or average of many i.i.d. terms when the exact distribution is messy (sum of dice, total waiting time, total weight)."
+   ],
+   "example": {
+    "problem": "A fair die is rolled 100 times. Approximate P(sum ≥ 370).",
+    "steps": [
+     "One roll: $\\mu = 3.5$, $\\sigma^2 = 35/12$.",
+     "Sum: $E S = 350$, $\\operatorname{SD} S = \\sqrt{100\\cdot 35/12} \\approx 17.08$.",
+     "Sum is integer valued: continuity correction, use 369.5.",
+     "$P(S \\ge 370) \\approx 1 - \\Phi\\big(\\tfrac{369.5-350}{17.08}\\big) = 1-\\Phi(1.14)$."
+    ],
+    "answer": "≈ 0.127"
+   },
+   "mistakes": [
+    "Using σ of one term instead of σ√n for the sum (or σ/√n for the average).",
+    "Using variance instead of SD in the standardisation.",
+    "Forgetting the continuity correction for integer-valued sums."
+   ],
+   "related": [
+    "normal",
+    "normal-approximation-binomial",
+    "variance-of-sum",
+    "law-large-numbers"
+   ],
+   "pitman": [
+    {
+     "section": "3.3",
+     "note": "central limit theorem for sums of i.i.d. variables"
+    },
+    {
+     "section": "2.2",
+     "note": "special case: binomial"
+    }
+   ]
+  },
+  {
+   "slug": "normal-approximation-binomial",
+   "name_en": "Normal approximation to the binomial",
+   "name_da": "Normalapproksimation til binomialfordelingen",
+   "aliases": [
+    "continuity correction",
+    "kontinuitetskorrektion",
+    "de Moivre Laplace",
+    "halv korrektion",
+    "normal approximation"
+   ],
+   "family": "limit-theorems",
+   "latex": "P(a \\le X \\le b) \\approx \\Phi\\Big(\\frac{b + \\tfrac12 - np}{\\sqrt{npq}}\\Big) - \\Phi\\Big(\\frac{a - \\tfrac12 - np}{\\sqrt{npq}}\\Big)",
+   "variables": [
+    {
+     "symbol": "X",
+     "meaning": "binomial(n, p), a ≤ b integers"
+    },
+    {
+     "symbol": "q",
+     "meaning": "1 − p"
+    },
+    {
+     "symbol": "\\Phi",
+     "meaning": "standard normal CDF"
+    }
+   ],
+   "conditions": [
+    "npq large enough: rule of thumb √(npq) ≥ 3 (Pitman), i.e. npq ≥ 9.",
+    "If npq is small and p is small, use the Poisson approximation instead."
+   ],
+   "uses": [
+    "Binomial probabilities with large n where the exact sum is impractical."
+   ],
+   "example": {
+    "problem": "A fair coin is tossed 100 times. Approximate P(45 ≤ heads ≤ 55).",
+    "steps": [
+     "$np = 50$, $\\sqrt{npq} = 5$.",
+     "Continuity correction: the interval of integers 45..55 becomes 44.5..55.5.",
+     "$\\Phi\\big(\\tfrac{55.5-50}{5}\\big) - \\Phi\\big(\\tfrac{44.5-50}{5}\\big) = \\Phi(1.1)-\\Phi(-1.1) = 2\\Phi(1.1)-1$."
+    ],
+    "answer": "≈ 0.729 (exact 0.7287)"
+   },
+   "mistakes": [
+    "Forgetting the ±1/2 correction, or applying it in the wrong direction (P(X < 55) = P(X ≤ 54) → 54.5).",
+    "Using npq instead of √(npq) as the SD."
+   ],
+   "related": [
+    "binomial",
+    "normal",
+    "clt",
+    "poisson-approximation-binomial"
+   ],
+   "pitman": [
+    {
+     "section": "2.2",
+     "note": "normal approximation with continuity correction"
+    },
+    {
+     "section": "2.3",
+     "note": "derivation"
+    }
+   ]
+  },
+  {
+   "slug": "poisson-approximation-binomial",
+   "name_en": "Poisson approximation to the binomial",
+   "name_da": "Poissonapproksimation til binomialfordelingen",
+   "aliases": [
+    "rare events",
+    "sjældne hændelser",
+    "law of small numbers",
+    "poisson approximation"
+   ],
+   "family": "limit-theorems",
+   "latex": "P(X = k) \\approx e^{-\\mu}\\frac{\\mu^k}{k!},\\qquad \\mu = np",
+   "variables": [
+    {
+     "symbol": "X",
+     "meaning": "binomial(n, p)"
+    },
+    {
+     "symbol": "\\mu",
+     "meaning": "np, the expected number of successes"
+    }
+   ],
+   "conditions": [
+    "n large, p small, np moderate (rule of thumb: p ≤ 0.1). The approximation is good when np² is small."
+   ],
+   "uses": [
+    "Many independent trials each with a small success probability: misprints, defects, rare accidents."
+   ],
+   "example": {
+    "problem": "A batch has 500 items, each defective with probability 0.004 independently. Approximate P(at most 1 defective).",
+    "steps": [
+     "$X\\sim\\text{binomial}(500, 0.004)$; p small, so approximate with Poisson$(\\mu)$, $\\mu = 500\\cdot0.004 = 2$.",
+     "$P(X\\le1) \\approx e^{-2}(1 + 2) = 3e^{-2}$."
+    ],
+    "answer": "≈ 0.406"
+   },
+   "mistakes": [
+    "Using it when p is not small (use the normal approximation).",
+    "Using μ = n or μ = p instead of np."
+   ],
+   "related": [
+    "binomial",
+    "poisson",
+    "normal-approximation-binomial"
+   ],
+   "pitman": [
+    {
+     "section": "2.4",
+     "note": "Poisson approximation"
+    },
+    {
+     "section": "3.5",
+     "note": "Poisson distribution"
+    }
+   ]
+  },
+  {
+   "slug": "linear-combination-normal",
+   "name_en": "Sums of independent normals",
+   "name_da": "Sum af uafhængige normalfordelte",
+   "aliases": [
+    "linear combination",
+    "linearkombination",
+    "normal sum",
+    "difference of normals",
+    "forskel"
+   ],
+   "family": "limit-theorems",
+   "latex": "X_i \\sim \\operatorname{Normal}(\\mu_i,\\sigma_i^2) \\text{ indep.} \\;\\Rightarrow\\; \\sum_i a_iX_i + b \\sim \\operatorname{Normal}\\Big(\\sum_i a_i\\mu_i + b,\\; \\sum_i a_i^2\\sigma_i^2\\Big)",
+   "variables": [
+    {
+     "symbol": "a_i,b",
+     "meaning": "constants"
+    }
+   ],
+   "conditions": [
+    "The X_i are independent (or jointly/bivariate normal, then add the covariance terms). This is exact, not an approximation."
+   ],
+   "uses": [
+    "P(X > Y) for independent normals: look at X − Y.",
+    "Total of n normal items, average of normals."
+   ],
+   "example": {
+    "problem": "X ~ Normal(10, 4) and Y ~ Normal(8, 5) independent. Find P(X > Y).",
+    "steps": [
+     "Rewrite: $P(X>Y) = P(X - Y > 0)$.",
+     "$X - Y \\sim \\operatorname{Normal}(10-8,\\; 4+5) = \\operatorname{Normal}(2, 9)$, SD 3.",
+     "$P(X-Y>0) = 1 - \\Phi\\big(\\tfrac{0-2}{3}\\big) = \\Phi(2/3)$."
+    ],
+    "answer": "≈ 0.748"
+   },
+   "mistakes": [
+    "Subtracting variances for X − Y.",
+    "Using a_i instead of a_i² for the variance."
+   ],
+   "related": [
+    "normal",
+    "variance-of-sum",
+    "bivariate-normal",
+    "clt"
+   ],
+   "pitman": [
+    {
+     "section": "5.3",
+     "note": "sums of independent normal variables"
+    },
+    {
+     "section": "4.1",
+     "note": "normal distribution, standardising"
+    }
+   ]
+  },
+  {
+   "slug": "change-of-variable",
+   "name_en": "Change of variable (density of Y = g(X))",
+   "name_da": "Transformation af tæthed",
+   "aliases": [
+    "transformation",
+    "density of function",
+    "Y=g(X)",
+    "jacobian",
+    "tæthed",
+    "one-to-one",
+    "substitution"
+   ],
+   "family": "transformations",
+   "latex": "f_Y(y) = \\frac{f_X(x)}{\\left|\\dfrac{dy}{dx}\\right|}\\quad\\text{where } y = g(x)",
+   "extra_latex": [
+    {
+     "label": "Not one-to-one",
+     "latex": "f_Y(y) = \\sum_{x:\\,g(x)=y} \\frac{f_X(x)}{|g'(x)|}"
+    },
+    {
+     "label": "Linear",
+     "latex": "Y=aX+b:\\quad f_Y(y) = \\frac{1}{|a|}f_X\\Big(\\frac{y-b}{a}\\Big)"
+    }
+   ],
+   "variables": [
+    {
+     "symbol": "g",
+     "meaning": "differentiable function, y = g(x)"
+    },
+    {
+     "symbol": "x",
+     "meaning": "the solution(s) of g(x) = y, written in terms of y"
+    }
+   ],
+   "conditions": [
+    "g is differentiable and strictly monotone on the range of X (otherwise sum over all solutions x).",
+    "Remember to state the new range of Y."
+   ],
+   "uses": [
+    "'Find the density of Y = X², e^X, 1/X, −ln U, aX + b'."
+   ],
+   "example": {
+    "problem": "U ~ uniform(0,1). Find the density of Y = −ln(U)/λ.",
+    "steps": [
+     "$y = -\\ln(u)/\\lambda$ is decreasing on $(0,1)$; range of $Y$ is $(0,\\infty)$.",
+     "Solve for u: $u = e^{-\\lambda y}$.",
+     "$|dy/du| = 1/(\\lambda u) = e^{\\lambda y}/\\lambda$.",
+     "$f_Y(y) = f_U(u)/|dy/du| = 1\\cdot \\lambda e^{-\\lambda y}$ for $y>0$."
+    ],
+    "answer": "Y ~ exponential(λ)"
+   },
+   "mistakes": [
+    "Multiplying by |dy/dx| instead of dividing (or use |dx/dy| and multiply).",
+    "Leaving the answer in terms of x instead of y.",
+    "Forgetting the second branch for non-monotone g like y = x²."
+   ],
+   "related": [
+    "cdf-method",
+    "uniform",
+    "exponential",
+    "normal"
+   ],
+   "pitman": [
+    {
+     "section": "4.4",
+     "note": "change of variable formula for densities"
+    }
+   ]
+  },
+  {
+   "slug": "cdf-method",
+   "name_en": "CDF method",
+   "name_da": "Fordelingsfunktionsmetoden",
+   "aliases": [
+    "distribution function",
+    "fordelingsfunktion",
+    "cdf",
+    "cumulative",
+    "P(Y<=y)",
+    "differentiate"
+   ],
+   "family": "transformations",
+   "latex": "F_Y(y) = P(Y\\le y) = P(g(X)\\le y),\\qquad f_Y(y) = F_Y'(y)",
+   "extra_latex": [
+    {
+     "label": "Probability from a CDF",
+     "latex": "P(a < X \\le b) = F(b) - F(a)"
+    },
+    {
+     "label": "Inverse transform",
+     "latex": "U\\sim\\text{uniform}(0,1)\\Rightarrow F^{-1}(U)\\text{ has CDF } F"
+    }
+   ],
+   "variables": [
+    {
+     "symbol": "F_Y",
+     "meaning": "CDF of Y"
+    }
+   ],
+   "conditions": [
+    "Always valid; differentiate only where F_Y is differentiable."
+   ],
+   "uses": [
+    "Functions that are not one-to-one, max/min, functions of two variables (e.g. P(X/Y ≤ t)).",
+    "Simulation from a uniform variable."
+   ],
+   "example": {
+    "problem": "X ~ uniform(−1, 1). Find the density of Y = X².",
+    "steps": [
+     "Range of Y: $[0,1]$. For $0\\le y\\le 1$: $F_Y(y) = P(X^2\\le y) = P(-\\sqrt y\\le X\\le\\sqrt y)$.",
+     "$= \\frac{2\\sqrt y}{2} = \\sqrt y$.",
+     "Differentiate: $f_Y(y) = \\frac{1}{2\\sqrt y}$ on $(0,1)$."
+    ],
+    "answer": "f_Y(y) = 1/(2√y), 0 < y < 1 (beta(1/2, 1))"
+   },
+   "mistakes": [
+    "Forgetting to handle both tails of a non-monotone g.",
+    "Forgetting F_Y = 0 below and = 1 above the range."
+   ],
+   "related": [
+    "change-of-variable",
+    "max-min-independent",
+    "beta"
+   ],
+   "pitman": [
+    {
+     "section": "4.5",
+     "note": "cumulative distribution functions"
+    },
+    {
+     "section": "4.4",
+     "note": "change of variable"
+    }
+   ]
+  },
+  {
+   "slug": "max-min-independent",
+   "name_en": "Maximum and minimum of independent variables",
+   "name_da": "Maksimum og minimum af uafhængige variable",
+   "aliases": [
+    "max",
+    "min",
+    "maksimum",
+    "minimum",
+    "largest",
+    "smallest",
+    "største",
+    "mindste",
+    "series system",
+    "parallel system"
+   ],
+   "family": "transformations",
+   "latex": "P(\\max_i X_i \\le x) = \\prod_i F_i(x),\\qquad P(\\min_i X_i > x) = \\prod_i \\big(1-F_i(x)\\big)",
+   "extra_latex": [
+    {
+     "label": "Exponential minimum",
+     "latex": "X_i\\sim\\text{exponential}(\\lambda_i)\\text{ indep.}\\Rightarrow \\min_i X_i\\sim\\text{exponential}\\Big(\\sum_i\\lambda_i\\Big)"
+    }
+   ],
+   "variables": [
+    {
+     "symbol": "F_i",
+     "meaning": "CDF of X_i"
+    }
+   ],
+   "conditions": [
+    "X_1, …, X_n independent."
+   ],
+   "uses": [
+    "Lifetime of a series system (min) or parallel system (max), first arrival among several, largest of n rolls."
+   ],
+   "example": {
+    "problem": "Two components have independent lifetimes, exponential with rates 1 and 2 per year. Find the expected time until the first failure.",
+    "steps": [
+     "First failure = $\\min(X_1, X_2)$.",
+     "$P(\\min > t) = e^{-t}e^{-2t} = e^{-3t}$, so $\\min\\sim$ exponential(3).",
+     "Mean = $1/3$ year."
+    ],
+    "answer": "1/3 year"
+   },
+   "mistakes": [
+    "Writing P(max ≤ x) = F(x) instead of F(x)ⁿ.",
+    "Using P(min ≤ x) = ∏F_i(x) (wrong; use the survival functions)."
+   ],
+   "related": [
+    "order-statistics",
+    "exponential",
+    "cdf-method",
+    "independence"
+   ],
+   "pitman": [
+    {
+     "section": "4.5",
+     "note": "maxima and minima"
+    }
+   ]
+  },
+  {
+   "slug": "order-statistics",
+   "name_en": "Order statistics",
+   "name_da": "Ordensstatistikker",
+   "aliases": [
+    "k-th smallest",
+    "k'te mindste",
+    "median",
+    "order statistic",
+    "ordnede",
+    "beta"
+   ],
+   "family": "transformations",
+   "latex": "f_{(k)}(x) = n\\binom{n-1}{k-1} F(x)^{k-1}\\,f(x)\\,\\big(1-F(x)\\big)^{n-k}",
+   "extra_latex": [
+    {
+     "label": "Uniform(0,1) sample",
+     "latex": "U_{(k)} \\sim \\text{beta}(k,\\, n-k+1),\\qquad E\\,U_{(k)} = \\frac{k}{n+1}"
+    },
+    {
+     "label": "CDF",
+     "latex": "P(X_{(k)}\\le x) = \\sum_{j=k}^{n}\\binom{n}{j}F(x)^j(1-F(x))^{n-j}"
+    }
+   ],
+   "variables": [
+    {
+     "symbol": "X_{(k)}",
+     "meaning": "k-th smallest of n i.i.d. variables with density f and CDF F"
+    }
+   ],
+   "conditions": [
+    "X_1, …, X_n i.i.d. with a density."
+   ],
+   "uses": [
+    "Distribution or mean of the median, second largest, k-th arrival among uniforms."
+   ],
+   "example": {
+    "problem": "5 independent uniform(0,1) variables. Find the density and mean of the second smallest.",
+    "steps": [
+     "$n = 5$, $k = 2$, $F(x) = x$, $f(x) = 1$.",
+     "Idea: one value below $x$, one at $x$, three above: $f_{(2)}(x) = 5\\binom{4}{1}x(1-x)^3 = 20x(1-x)^3$.",
+     "This is beta(2, 4), mean $2/(2+4)$."
+    ],
+    "answer": "f(x) = 20x(1−x)³ on (0,1), mean 1/3"
+   },
+   "mistakes": [
+    "Forgetting the factor n·C(n−1,k−1) (count of which variable is at x and which are below).",
+    "Mixing k-th smallest and k-th largest."
+   ],
+   "related": [
+    "beta",
+    "max-min-independent",
+    "uniform"
+   ],
+   "pitman": [
+    {
+     "section": "4.6",
+     "note": "order statistics and the beta distribution"
+    }
+   ]
+  },
+  {
+   "slug": "convolution",
+   "name_en": "Convolution (density of a sum)",
+   "name_da": "Foldning (tæthed af en sum)",
+   "aliases": [
+    "sum",
+    "sum of independent",
+    "foldning",
+    "X+Y",
+    "density of sum",
+    "tæthed af sum"
+   ],
+   "family": "transformations",
+   "latex": "f_{X+Y}(z) = \\int_{-\\infty}^{\\infty} f_X(x)\\,f_Y(z-x)\\,dx",
+   "extra_latex": [
+    {
+     "label": "Discrete",
+     "latex": "P(X+Y=n) = \\sum_k P(X=k)\\,P(Y=n-k)"
+    },
+    {
+     "label": "Known results",
+     "latex": "\\text{Poisson}(\\mu)+\\text{Poisson}(\\nu)=\\text{Poisson}(\\mu+\\nu),\\quad \\text{gamma}(r,\\lambda)+\\text{gamma}(s,\\lambda)=\\text{gamma}(r+s,\\lambda)"
+    }
+   ],
+   "variables": [
+    {
+     "symbol": "z",
+     "meaning": "value of the sum"
+    }
+   ],
+   "conditions": [
+    "X and Y independent. The integration limits come from where BOTH densities are positive."
+   ],
+   "uses": [
+    "Density of a sum of two independent continuous variables (two uniforms → triangle, two exponentials → gamma)."
+   ],
+   "example": {
+    "problem": "X, Y independent exponential(λ). Find the density of Z = X + Y.",
+    "steps": [
+     "Both densities positive needs $x>0$ and $z-x>0$, so $0<x<z$.",
+     "$f_Z(z) = \\int_0^z \\lambda e^{-\\lambda x}\\lambda e^{-\\lambda(z-x)}dx = \\lambda^2e^{-\\lambda z}\\int_0^z dx$.",
+     "$= \\lambda^2 z e^{-\\lambda z}$ for $z>0$."
+    ],
+    "answer": "gamma(2, λ)"
+   },
+   "mistakes": [
+    "Integrating over the whole line instead of where both densities are nonzero (uniform sums need two cases).",
+    "Using convolution for dependent variables."
+   ],
+   "related": [
+    "gamma",
+    "exponential",
+    "poisson",
+    "linear-combination-normal",
+    "ratio-sum-density"
+   ],
+   "pitman": [
+    {
+     "section": "5.4",
+     "note": "density of a sum, convolution formula"
+    }
+   ]
+  },
+  {
+   "slug": "ratio-sum-density",
+   "name_en": "Density of a function of two variables",
+   "name_da": "Tæthed af funktion af to variable",
+   "aliases": [
+    "ratio",
+    "kvotient",
+    "X/Y",
+    "product",
+    "XY",
+    "joint density",
+    "double integral",
+    "dobbeltintegral"
+   ],
+   "family": "transformations",
+   "latex": "P\\big(g(X,Y)\\in B\\big) = \\iint_{\\{(x,y):\\,g(x,y)\\in B\\}} f(x,y)\\,dx\\,dy",
+   "extra_latex": [
+    {
+     "label": "Ratio, Y > 0",
+     "latex": "f_{X/Y}(z) = \\int_0^\\infty y\\,f(zy, y)\\,dy"
+    }
+   ],
+   "variables": [
+    {
+     "symbol": "f(x,y)",
+     "meaning": "joint density of (X, Y)"
+    }
+   ],
+   "conditions": [
+    "(X, Y) has a joint density. Draw the region before integrating."
+   ],
+   "uses": [
+    "P(X < Y), P(X + Y ≤ 1), P(X/Y ≤ t) for a given joint density."
+   ],
+   "example": {
+    "problem": "X ~ exponential(λ) and Y ~ exponential(μ) independent. Find P(X < Y).",
+    "steps": [
+     "Region $\\{x<y\\}$. Integrate the joint density $\\lambda e^{-\\lambda x}\\mu e^{-\\mu y}$ over it.",
+     "Inner integral over $y>x$: $\\int_x^\\infty \\mu e^{-\\mu y}dy = e^{-\\mu x}$.",
+     "$\\int_0^\\infty \\lambda e^{-\\lambda x}e^{-\\mu x}dx = \\frac{\\lambda}{\\lambda+\\mu}$."
+    ],
+    "answer": "λ/(λ+μ)"
+   },
+   "mistakes": [
+    "Wrong integration limits: always sketch the region and the support.",
+    "Forgetting the factor y (Jacobian) in the ratio formula."
+   ],
+   "related": [
+    "convolution",
+    "conditional-density",
+    "exponential"
+   ],
+   "pitman": [
+    {
+     "section": "5.2",
+     "note": "probabilities from joint densities"
+    },
+    {
+     "section": "5.4",
+     "note": "sums and ratios"
+    }
+   ]
+  },
+  {
+   "slug": "conditional-density",
+   "name_en": "Conditional density and marginals",
+   "name_da": "Betinget tæthed og marginaler",
+   "aliases": [
+    "marginal",
+    "marginalfordeling",
+    "betinget tæthed",
+    "joint density",
+    "simultan tæthed",
+    "given X=x"
+   ],
+   "family": "joint-conditional",
+   "latex": "f_{Y\\mid X}(y\\mid x) = \\frac{f(x,y)}{f_X(x)},\\qquad f_X(x) = \\int_{-\\infty}^{\\infty} f(x,y)\\,dy",
+   "extra_latex": [
+    {
+     "label": "Multiplication rule",
+     "latex": "f(x,y) = f_X(x)\\,f_{Y\\mid X}(y\\mid x)"
+    },
+    {
+     "label": "Discrete",
+     "latex": "P(Y=y\\mid X=x) = \\frac{P(X=x,Y=y)}{P(X=x)}"
+    }
+   ],
+   "variables": [
+    {
+     "symbol": "f(x,y)",
+     "meaning": "joint density"
+    },
+    {
+     "symbol": "f_X",
+     "meaning": "marginal density of X"
+    }
+   ],
+   "conditions": [
+    "f_X(x) > 0. Integration limits for the marginal depend on x when the support is not a rectangle."
+   ],
+   "uses": [
+    "'Given X = x, find the distribution/mean of Y', hierarchical models (X uniform, then Y uniform on (0, X))."
+   ],
+   "example": {
+    "problem": "f(x,y) = 2 on 0 < y < x < 1. Find f_X, the conditional density of Y given X = x, and E(Y | X = x).",
+    "steps": [
+     "Marginal: $f_X(x) = \\int_0^x 2\\,dy = 2x$ on $(0,1)$.",
+     "Conditional: $f_{Y\\mid X}(y\\mid x) = 2/(2x) = 1/x$ on $(0,x)$, i.e. uniform(0, x).",
+     "$E(Y\\mid X=x) = x/2$."
+    ],
+    "answer": "f_X(x) = 2x; Y | X=x ~ uniform(0, x); E(Y|X=x) = x/2"
+   },
+   "mistakes": [
+    "Using constant limits when the support is triangular.",
+    "Forgetting that the conditional density is a function of y with x fixed (must integrate to 1 in y)."
+   ],
+   "related": [
+    "conditional-expectation-iterated",
+    "total-probability",
+    "bivariate-normal",
+    "ratio-sum-density"
+   ],
+   "pitman": [
+    {
+     "section": "5.2",
+     "note": "joint and marginal densities"
+    },
+    {
+     "section": "6.1",
+     "note": "conditional distributions, discrete"
+    },
+    {
+     "section": "6.3",
+     "note": "conditional densities"
+    }
+   ]
+  },
+  {
+   "slug": "conditional-expectation-iterated",
+   "name_en": "Iterated expectation",
+   "name_da": "Itereret middelværdi (betinget middelværdi)",
+   "aliases": [
+    "conditional expectation",
+    "betinget middelværdi",
+    "tower rule",
+    "E(E(Y|X))",
+    "law of total expectation",
+    "random sum"
+   ],
+   "family": "joint-conditional",
+   "latex": "E(Y) = E\\big[E(Y\\mid X)\\big] = \\sum_x E(Y\\mid X=x)\\,P(X=x)",
+   "extra_latex": [
+    {
+     "label": "Density case",
+     "latex": "E(Y) = \\int E(Y\\mid X=x)\\,f_X(x)\\,dx"
+    },
+    {
+     "label": "Random sum",
+     "latex": "S=\\sum_{i=1}^N X_i:\\quad E(S) = E(N)\\,E(X)"
+    }
+   ],
+   "variables": [
+    {
+     "symbol": "E(Y\\mid X)",
+     "meaning": "the function x ↦ E(Y | X = x) evaluated at X; a random variable"
+    }
+   ],
+   "conditions": [
+    "E|Y| finite. Random sum: N independent of the i.i.d. X_i."
+   ],
+   "uses": [
+    "Two-stage experiments: first X, then Y depends on X. Random number of terms."
+   ],
+   "example": {
+    "problem": "N ~ Poisson(4) customers arrive; each spends an amount with mean 50, independent of N. Find the expected total.",
+    "steps": [
+     "Condition on $N = n$: $E(S\\mid N=n) = 50n$.",
+     "So $E(S\\mid N) = 50N$ and $E(S) = E(50N) = 50\\cdot 4$."
+    ],
+    "answer": "200"
+   },
+   "mistakes": [
+    "Forgetting to average over X (answering E(Y|X=x) when E(Y) is asked)."
+   ],
+   "related": [
+    "conditional-variance",
+    "total-probability",
+    "conditional-density"
+   ],
+   "pitman": [
+    {
+     "section": "6.2",
+     "note": "conditional expectation, discrete case"
+    },
+    {
+     "section": "6.3",
+     "note": "density case"
+    }
+   ]
+  },
+  {
+   "slug": "conditional-variance",
+   "name_en": "Conditional variance formula",
+   "name_da": "Varians ved betingning",
+   "aliases": [
+    "variance decomposition",
+    "total variance",
+    "Var(E(Y|X))",
+    "E(Var(Y|X))",
+    "random sum variance"
+   ],
+   "family": "joint-conditional",
+   "latex": "\\operatorname{Var}(Y) = E\\big[\\operatorname{Var}(Y\\mid X)\\big] + \\operatorname{Var}\\big[E(Y\\mid X)\\big]",
+   "extra_latex": [
+    {
+     "label": "Random sum",
+     "latex": "S=\\sum_{i=1}^N X_i:\\quad \\operatorname{Var}(S) = E(N)\\operatorname{Var}(X) + \\operatorname{Var}(N)\\,(E X)^2"
+    }
+   ],
+   "variables": [
+    {
+     "symbol": "\\operatorname{Var}(Y\\mid X)",
+     "meaning": "variance of Y in the conditional distribution given X"
+    }
+   ],
+   "conditions": [
+    "Second moments finite. Random sum: N independent of i.i.d. X_i."
+   ],
+   "uses": [
+    "Variance in two-stage experiments; variance of a random sum."
+   ],
+   "example": {
+    "problem": "X ~ uniform(0,1) and given X = x, Y ~ binomial(10, x). Find Var(Y).",
+    "steps": [
+     "$E(Y\\mid X) = 10X$, $\\operatorname{Var}(Y\\mid X) = 10X(1-X)$.",
+     "$E[10X(1-X)] = 10(1/2 - 1/3) = 10/6$.",
+     "$\\operatorname{Var}(10X) = 100/12$.",
+     "$\\operatorname{Var}(Y) = 10/6 + 100/12 = 120/12$."
+    ],
+    "answer": "10"
+   },
+   "mistakes": [
+    "Keeping only one of the two terms.",
+    "Using E(Y|X)² instead of its variance."
+   ],
+   "related": [
+    "conditional-expectation-iterated",
+    "variance-def",
+    "binomial"
+   ],
+   "pitman": [
+    {
+     "section": "6.2",
+     "note": "conditional expectation and variance (exercises)"
+    },
+    {
+     "section": "6.4",
+     "note": "variance computations"
+    }
+   ]
+  },
+  {
+   "slug": "poisson-process",
+   "name_en": "Poisson process",
+   "name_da": "Poissonproces",
+   "aliases": [
+    "arrivals",
+    "ankomster",
+    "rate",
+    "intensitet",
+    "waiting time",
+    "ventetid",
+    "interarrival",
+    "process"
+   ],
+   "family": "poisson-process",
+   "latex": "N(t)\\sim\\text{Poisson}(\\lambda t),\\qquad W_1, W_2,\\dots \\text{ i.i.d. exponential}(\\lambda),\\qquad T_r \\sim \\text{gamma}(r,\\lambda)",
+   "extra_latex": [
+    {
+     "label": "r-th arrival time",
+     "latex": "P(T_r > t) = P(N(t) < r) = \\sum_{k=0}^{r-1} e^{-\\lambda t}\\frac{(\\lambda t)^k}{k!}"
+    },
+    {
+     "label": "Disjoint intervals",
+     "latex": "N(s,t] \\sim \\text{Poisson}(\\lambda(t-s)),\\text{ independent over disjoint intervals}"
+    }
+   ],
+   "variables": [
+    {
+     "symbol": "\\lambda",
+     "meaning": "rate: expected number of arrivals per unit time"
+    },
+    {
+     "symbol": "N(t)",
+     "meaning": "number of arrivals in (0, t]"
+    },
+    {
+     "symbol": "W_i",
+     "meaning": "time between arrivals i−1 and i"
+    },
+    {
+     "symbol": "T_r",
+     "meaning": "time of the r-th arrival"
+    }
+   ],
+   "conditions": [
+    "Arrivals one at a time, independent increments, constant rate λ. Units: λ and t must use the same time unit."
+   ],
+   "uses": [
+    "Calls, customers, decays 'at rate λ per hour'. Counting → Poisson; waiting → exponential/gamma. Switching between counts and times: {T_r > t} = {N(t) < r}."
+   ],
+   "example": {
+    "problem": "Calls arrive as a Poisson process with rate 3 per hour. Find P(the 2nd call comes after 1 hour) and the expected time of the 2nd call.",
+    "steps": [
+     "$T_2 > 1$ means at most 1 call in the first hour: $\\{T_2>1\\} = \\{N(1)\\le 1\\}$, $N(1)\\sim$ Poisson(3).",
+     "$P = e^{-3}(1 + 3) = 4e^{-3}$.",
+     "$T_2\\sim$ gamma(2, 3), mean $r/\\lambda = 2/3$ hour."
+    ],
+    "answer": "4e⁻³ ≈ 0.199; 2/3 hour (40 minutes)"
+   },
+   "mistakes": [
+    "Mixing units (rate per hour with t in minutes).",
+    "Using mean 1/λ as the exponential parameter (that is the 02402 β convention; Pitman's parameter is the rate).",
+    "Forgetting the k = 0 term."
+   ],
+   "related": [
+    "poisson",
+    "exponential",
+    "gamma",
+    "memoryless"
+   ],
+   "pitman": [
+    {
+     "section": "4.2",
+     "note": "Poisson arrival process, exponential and gamma waiting times"
+    },
+    {
+     "section": "3.5",
+     "note": "Poisson scatter / counts"
+    }
+   ],
+   "other_conventions": [
+    {
+     "source": "02402 distribution sheet (fordelinger02402.pdf)",
+     "text": "The 02402 sheet writes the exponential with β = mean = 1/λ. In 02405 (Pitman) the parameter is the rate λ: exponential(λ) has mean 1/λ."
+    }
+   ]
+  },
+  {
+   "slug": "memoryless",
+   "name_en": "Memoryless property",
+   "name_da": "Hukommelsesløshed",
+   "aliases": [
+    "memoryless",
+    "glemsomhed",
+    "hukommelsesløs",
+    "lack of memory",
+    "already waited",
+    "allerede ventet"
+   ],
+   "family": "poisson-process",
+   "latex": "P(T > s + t \\mid T > s) = P(T > t)",
+   "extra_latex": [
+    {
+     "label": "Geometric (discrete)",
+     "latex": "P(G > m + n\\mid G > m) = P(G > n)"
+    }
+   ],
+   "variables": [
+    {
+     "symbol": "T",
+     "meaning": "exponential(λ) lifetime/waiting time"
+    },
+    {
+     "symbol": "s",
+     "meaning": "time already waited"
+    }
+   ],
+   "conditions": [
+    "Holds exactly for the exponential (continuous) and the geometric (discrete); for no other distributions."
+   ],
+   "uses": [
+    "'Given the component has already worked s hours, find the probability it works t more hours' or the expected remaining time (= 1/λ)."
+   ],
+   "example": {
+    "problem": "A bulb has exponential lifetime with rate 0.001 per hour. It has worked 500 hours. Find P(it works at least 1000 more hours) and its expected remaining life.",
+    "steps": [
+     "Memoryless: the condition 'worked 500 hours' can be dropped.",
+     "$P(T > 1500\\mid T>500) = P(T>1000) = e^{-0.001\\cdot1000} = e^{-1}$.",
+     "Expected remaining life is $1/\\lambda = 1000$ hours."
+    ],
+    "answer": "e⁻¹ ≈ 0.368; 1000 hours"
+   },
+   "mistakes": [
+    "Computing P(T > 1500) instead of the conditional.",
+    "Applying memorylessness to gamma, uniform or normal lifetimes."
+   ],
+   "related": [
+    "exponential",
+    "geometric",
+    "poisson-process",
+    "hazard-rate"
+   ],
+   "pitman": [
+    {
+     "section": "4.2",
+     "note": "memoryless property of the exponential"
+    },
+    {
+     "section": "3.4",
+     "note": "geometric distribution"
+    }
+   ]
+  },
+  {
+   "slug": "hazard-rate",
+   "name_en": "Hazard rate",
+   "name_da": "Hazardrate (fejlrate)",
+   "aliases": [
+    "failure rate",
+    "fejlrate",
+    "hazard",
+    "intensity",
+    "survival function",
+    "overlevelsesfunktion",
+    "weibull"
+   ],
+   "family": "poisson-process",
+   "latex": "\\lambda(t) = \\frac{f(t)}{1-F(t)},\\qquad G(t) = P(T>t) = \\exp\\Big(-\\int_0^t \\lambda(u)\\,du\\Big)",
+   "variables": [
+    {
+     "symbol": "\\lambda(t)",
+     "meaning": "hazard rate at time t"
+    },
+    {
+     "symbol": "G(t)",
+     "meaning": "survival function 1 − F(t)"
+    }
+   ],
+   "conditions": [
+    "T ≥ 0 with a density. Constant hazard λ ⇔ exponential(λ)."
+   ],
+   "uses": [
+    "Lifetime given by its failure rate (e.g. λ(t) = 2t): find survival probability, density or median."
+   ],
+   "example": {
+    "problem": "A lifetime has hazard rate λ(t) = 2t. Find P(T > 1) and the density.",
+    "steps": [
+     "$\\int_0^t 2u\\,du = t^2$, so $G(t) = e^{-t^2}$.",
+     "$P(T>1) = e^{-1}$.",
+     "$f(t) = -G'(t) = 2t e^{-t^2}$ for $t>0$."
+    ],
+    "answer": "e⁻¹ ≈ 0.368; f(t) = 2t·e^(−t²)"
+   },
+   "mistakes": [
+    "Confusing the hazard rate with the density.",
+    "Forgetting the minus sign in the exponent."
+   ],
+   "related": [
+    "exponential",
+    "memoryless",
+    "cdf-method"
+   ],
+   "pitman": [
+    {
+     "section": "4.3",
+     "note": "hazard rates"
+    }
+   ]
+  }
+ ]
+}

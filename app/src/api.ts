@@ -477,3 +477,64 @@ export interface SolveRequest {
   question_id: number | null;
   template_id: string | null;
 }
+
+// ---- Formula and distribution reference (Phase 3) ----
+
+export interface PitmanCitation {
+  section: string;
+  note?: string;
+}
+
+export interface ConventionNote {
+  source: string;
+  text: string;
+  severity: "warning" | "info";
+}
+
+export interface WorkedExample {
+  problem: string;
+  steps: string[];
+  answer: string;
+}
+
+interface ReferenceBase {
+  slug: string;
+  name_en: string;
+  name_da: string | null;
+  aliases?: string[];
+  family: string;
+  conditions: string[];
+  uses: string[];
+  example: WorkedExample;
+  mistakes: string[];
+  related: string[];
+  pitman: PitmanCitation[];
+  other_conventions?: ConventionNote[];
+  related_entries?: { slug: string; name_en: string; kind: ReferenceKind }[];
+}
+
+export interface DistributionEntry extends ReferenceBase {
+  kind: "distribution";
+  notation: string;
+  parameters: { symbol: string; name: string; constraint: string }[];
+  support: string;
+  formulas: { label: string; latex: string }[];
+  mean: string;
+  variance: string;
+  sd?: string;
+}
+
+export interface FormulaEntry extends ReferenceBase {
+  kind: "formula";
+  latex: string;
+  extra_latex?: { label: string; latex: string }[];
+  variables: { symbol: string; meaning: string }[];
+}
+
+export type ReferenceEntry = DistributionEntry | FormulaEntry;
+export type ReferenceKind = ReferenceEntry["kind"];
+
+export const referenceApi = {
+  referenceAll: () => getJson<ReferenceEntry[]>("/reference?full=true"),
+  referenceEntry: (slug: string) => getJson<ReferenceEntry>(`/reference/${encodeURIComponent(slug)}`),
+};
