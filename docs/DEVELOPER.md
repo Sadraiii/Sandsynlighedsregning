@@ -227,7 +227,7 @@ Classification endpoints: `GET /classify/stats`, `GET /classify/review-queue`, `
   The deadline is enforced server side; unanswered questions count as "ved ikke".
 
 Schema version 2 adds `attempt`, `flashcard`, `flashcard_review`, `exam_session` and `exam_session_question`;
-v1 databases migrate in place.
+v1 databases migrate in place. Version 4 re-applies them for libraries that reached version 3 (classification) without them.
 | GET | `/readiness?full=false` | pre-exam readiness report (see below) |
 | GET | `/readiness/report.md?full=false` | the same report as printable Markdown (download) |
 | GET | `/offline` | offline guard state, env vars set, blocked network attempts |
