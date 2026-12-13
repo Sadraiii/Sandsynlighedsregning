@@ -194,6 +194,14 @@ export const api = {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ paths }),
     }),
+  // Problem Solver (types below, contract in docs/SOLVER.md)
+  solve: (body: SolveRequest) =>
+    getJson<SolveResponse>("/solve", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    }),
+  solverTemplates: () => getJson<SolverTemplateInfo[]>("/solver/templates"),
 };
 
 export const PROVENANCE_LABEL: Record<OfficialAnswer["provenance"], string> = {
@@ -333,4 +341,200 @@ export const importApi = {
     if (!res.ok) throw new Error(`${res.status}: ${res.statusText}`);
     return res.blob();
   },
+};
+
+// ---- Problem Solver (contract: docs/SOLVER.md) ----
+
+export type Origin =
+  | "official_solution"
+  | "official_answer"
+  | "course_source"
+  | "verified_derivation"
+  | "method_template"
+  | "generated";
+
+export interface SolverRef {
+  label: string;
+  kind: string;
+  pitman_page: number | null;
+  document_id: number | null;
+  page: number | null;
+}
+
+export interface SolverValue {
+  latex: string;
+  text: string;
+  float: number | null;
+}
+
+export interface SolverItem {
+  text: string;
+  origin: Origin;
+  latex: string | null;
+  refs: SolverRef[];
+}
+
+export interface SolverGiven {
+  symbol: string;
+  value: SolverValue | null;
+  meaning: string;
+  quote: string;
+  origin: Origin;
+}
+
+export interface SolverStep {
+  description: string;
+  latex: string;
+  substituted: string | null;
+  value: SolverValue | null;
+  origin: Origin;
+}
+
+export interface SolverFormula {
+  name: string;
+  latex: string;
+  refs: SolverRef[];
+  condition: string | null;
+}
+
+export interface SolverPageRef {
+  document_id: number;
+  filename: string;
+  page: number;
+}
+
+export interface SolverMatch {
+  question_id: number;
+  exam: ExamRef;
+  question_no: number;
+  problem_no: number | null;
+  language: string;
+  confidence: "exact" | "likely";
+  citation: Citation;
+  options: { option_no: number; text: string }[];
+}
+
+export interface SolverCandidate {
+  id: string;
+  name_en: string;
+  name_da: string;
+  topic_code: string;
+  score: number;
+  cues: string[];
+}
+
+export interface SolverTemplateInfo {
+  id: string;
+  name_en: string;
+  name_da: string;
+  topic_code: string;
+}
+
+export type Agreement = "agrees" | "disagrees" | "no_official" | "not_computed";
+
+export interface SolverSimilar {
+  question_id: number;
+  exam: ExamRef;
+  question_no: number;
+  snippet: string;
+  same_type: boolean;
+  reason: string;
+  official_answer: number | null;
+  solution: SolverPageRef | null;
+}
+
+export interface SolveResponse {
+  input: { text: string; normalised: string };
+  match: SolverMatch | null;
+  source_page: SolverPageRef | null;
+  candidates: SolverCandidate[];
+  template: (SolverTemplateInfo & { refs: SolverRef[] }) | null;
+  sections: {
+    A: { items: SolverItem[] };
+    B: {
+      givens: SolverGiven[];
+      asked: string | null;
+      asked_meaning: string | null;
+      complete: boolean;
+      notes: string[];
+    };
+    C: { items: SolverItem[] };
+    D: { formulas: SolverFormula[] };
+    E: { official: (SolverPageRef & { text: string; origin: Origin })[]; steps: SolverStep[] };
+    F: {
+      result: { value: SolverValue; origin: Origin; matched_option: number | null } | null;
+      official_answer: { option: number; sources: OfficialAnswer[] } | null;
+      agreement: Agreement;
+      traps: SolverItem[];
+    };
+    G: { similar: SolverSimilar[] };
+  };
+  warnings: string[];
+}
+
+export interface SolveRequest {
+  text: string;
+  question_id: number | null;
+  template_id: string | null;
+}
+
+// ---- Formula and distribution reference (Phase 3) ----
+
+export interface PitmanCitation {
+  section: string;
+  note?: string;
+}
+
+export interface ConventionNote {
+  source: string;
+  text: string;
+  severity: "warning" | "info";
+}
+
+export interface WorkedExample {
+  problem: string;
+  steps: string[];
+  answer: string;
+}
+
+interface ReferenceBase {
+  slug: string;
+  name_en: string;
+  name_da: string | null;
+  aliases?: string[];
+  family: string;
+  conditions: string[];
+  uses: string[];
+  example: WorkedExample;
+  mistakes: string[];
+  related: string[];
+  pitman: PitmanCitation[];
+  other_conventions?: ConventionNote[];
+  related_entries?: { slug: string; name_en: string; kind: ReferenceKind }[];
+}
+
+export interface DistributionEntry extends ReferenceBase {
+  kind: "distribution";
+  notation: string;
+  parameters: { symbol: string; name: string; constraint: string }[];
+  support: string;
+  formulas: { label: string; latex: string }[];
+  mean: string;
+  variance: string;
+  sd?: string;
+}
+
+export interface FormulaEntry extends ReferenceBase {
+  kind: "formula";
+  latex: string;
+  extra_latex?: { label: string; latex: string }[];
+  variables: { symbol: string; meaning: string }[];
+}
+
+export type ReferenceEntry = DistributionEntry | FormulaEntry;
+export type ReferenceKind = ReferenceEntry["kind"];
+
+export const referenceApi = {
+  referenceAll: () => getJson<ReferenceEntry[]>("/reference?full=true"),
+  referenceEntry: (slug: string) => getJson<ReferenceEntry>(`/reference/${encodeURIComponent(slug)}`),
 };

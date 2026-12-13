@@ -168,6 +168,20 @@ and hybrid with whichever embedder is installed.
 chapter/section tree from `seed/taxonomy.json`), `classification`, `import_issue`. The FTS tables are contentless; their rowids are
 `page.id` and `question.id`.
 
+## Formula and distribution reference (`backend/dtu02405/reference/`)
+
+`data/distributions.json` and `data/formulas.json` are the source of truth. On
+startup `ensure_loaded` hashes them and reseeds the `reference_*` tables
+(own `schema.sql`, no main-schema migration) when they change. The loader
+rejects entries missing a field, without a Pitman citation, or with a broken
+`related` link. Parameterisation follows Pitman (exponential rate λ,
+gamma(r, λ), Normal(μ, σ²), Poisson(μ)); entries that differ from the 02402
+sheet carry `other_conventions` warnings shown in the UI. Citations are Pitman
+sections only until page numbers are checked against the book.
+
+Each distribution has a `sympy` block (not served) from which
+`tests/test_reference_sympy.py` re-derives total mass, mean and variance.
+
 ## API
 
 Classification endpoints: `GET /classify/stats`, `GET /classify/review-queue`, `GET /classify/tags`,
@@ -209,6 +223,14 @@ Classification endpoints: `GET /classify/stats`, `GET /classify/review-queue`, `
 | POST/GET | `/exam-sim/sessions`, `/exam-sim/sessions/{id}` | start / resume a 30-question simulation (answers hidden while running) |
 | PUT | `/exam-sim/sessions/{id}/answers/{pos}` | save an answer or flag |
 | POST/GET | `/exam-sim/sessions/{id}/finish`, `/results` | submit, score and explanations |
+| GET | `/readiness?full=false` | pre-exam readiness report (see below) |
+| GET | `/readiness/report.md?full=false` | the same report as printable Markdown (download) |
+| GET | `/offline` | offline guard state, env vars set, blocked network attempts |
+| POST | `/solve` `{"text", "question_id"?, "template_id"?}` | Problem Solver, sections A to G (docs/SOLVER.md); 404 for unknown ids |
+| GET | `/solver/templates` | method templates for the manual type picker |
+| GET | `/reference?kind=&full=` | formula and distribution reference (full bodies for the UI cache) |
+| GET | `/reference/search?q=&kind=` | prefix FTS over the reference (names weigh 10x) |
+| GET | `/reference/{slug}` | one entry with resolved related entries |
 
 ## Learning mode (`backend/dtu02405/learning/`)
 
@@ -228,9 +250,6 @@ Classification endpoints: `GET /classify/stats`, `GET /classify/review-queue`, `
 
 Schema version 2 adds `attempt`, `flashcard`, `flashcard_review`, `exam_session` and `exam_session_question`;
 v1 databases migrate in place. Version 4 re-applies them for libraries that reached version 3 (classification) without them.
-| GET | `/readiness?full=false` | pre-exam readiness report (see below) |
-| GET | `/readiness/report.md?full=false` | the same report as printable Markdown (download) |
-| GET | `/offline` | offline guard state, env vars set, blocked network attempts |
 
 ## Offline guard and readiness (`offline.py`, `readiness.py`, `api/readiness.py`)
 
