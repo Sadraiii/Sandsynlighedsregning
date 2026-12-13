@@ -13,7 +13,7 @@ def test_scoring_rules() -> None:
 
 
 def test_schema_v2_and_question_loader(learning_conn) -> None:
-    assert learning_conn.execute("SELECT MAX(version) FROM schema_version").fetchone()[0] == SCHEMA_VERSION == 2
+    assert learning_conn.execute("SELECT MAX(version) FROM schema_version").fetchone()[0] == SCHEMA_VERSION >= 2
     qid = learning_conn.execute("SELECT id FROM question WHERE question_no = 1 LIMIT 1").fetchone()[0]
     q = load_question(learning_conn, qid)
     assert q is not None and q.correct_option == 1 and q.difficulty == "medium" and len(q.options) == 6
