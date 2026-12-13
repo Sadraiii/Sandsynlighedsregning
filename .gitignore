@@ -27,3 +27,9 @@ app/tsconfig.tsbuildinfo
 # Embedding model weights are downloaded at setup, never committed.
 *.onnx
 models/
+
+# Packaging output (PyInstaller build, staged Tesseract, downloads)
+packaging/build/
+packaging/dist/
+packaging/cache/
+backend/build/

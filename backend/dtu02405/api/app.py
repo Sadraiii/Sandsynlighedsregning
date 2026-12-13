@@ -18,6 +18,9 @@ from ..ingest.importer import import_paths
 from ..search.fts import official_answers
 from . import search_routes
 from . import exam_sim, flashcards, practice, progress
+from ..readiness import log_startup_readiness
+from .imports import make_imports_router
+from .readiness import make_readiness_router
 
 # Origins of the Tauri webview (Windows/macOS/Linux) and the Vite dev server.
 ALLOWED_ORIGINS = [
@@ -39,6 +42,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     app = FastAPI(title="DTU 02405 study app", version=__version__)
     app.add_middleware(CORSMiddleware, allow_origins=ALLOWED_ORIGINS, allow_methods=["*"], allow_headers=["*"])
+    app.include_router(make_readiness_router(settings))
+    app.state.startup_readiness = log_startup_readiness(settings)  # fast check, logs a warning summary
+    app.include_router(make_imports_router(settings))
 
     def db() -> Iterator[sqlite3.Connection]:
         conn = connect(settings.db_path)
@@ -76,7 +82,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         search_status = search_service.status(conn)
         checks["search_index_current"] = search_status["index"]["up_to_date"]
         return {"ok": all(checks.values()), "checks": checks, "counts": counts,
-                "search": search_status, "missing_files": missing, "open_issues": open_issues, "data_dir": str(settings.data_dir)}
+                "search": search_status, "missing_files": missing, "open_issues": open_issues, "data_dir": str(settings.data_dir),
+                "network_attempts_blocked": offline.blocked_attempts()["count"]}
 
     @app.get("/documents")
     def documents(kind: str | None = None, conn: sqlite3.Connection = Depends(db)) -> list[dict]:
