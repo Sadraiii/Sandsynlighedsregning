@@ -161,6 +161,9 @@ def make_imports_router(settings: Settings) -> APIRouter:
                 raise HTTPException(409, "an import is already running")
             files = expand_paths(paths)
             job = Job(id=uuid.uuid4().hex, paths=req.paths, total=len(files))
+            # Show the first file straight away: the worker thread may not have started yet
+            # when the UI (or a test) polls right after this returns.
+            job.current_file = files[0].name if files else None
             jobs.clear()  # keep only the latest job in memory
             jobs[job.id] = job
             latest[:] = [job.id]
