@@ -21,10 +21,23 @@ def main(argv: list[str] | None = None) -> int:
     srv = sub.add_parser("serve", help="run the local API for the desktop UI")
     srv.add_argument("--port", type=int, default=8765)
     sub.add_parser("check", help="run the offline self-check and print it as JSON")
+    sub.add_parser("index", help="build or update the search index (semantic vectors + math terms)")
+    mdl = sub.add_parser("model", help="install the embedding model for semantic search (setup time only)")
+    mdl.add_argument("action", choices=["status", "fetch", "import"])
+    mdl.add_argument("source", nargs="?", type=Path, help="for import: folder holding model.onnx + tokenizer.json")
     args = parser.parse_args(argv)
 
-    offline.install()
     settings = Settings.load(args.data_dir)
+    if args.cmd == "model":
+        from .search.cli import model_command
+
+        return model_command(settings, args.action, args.source)
+    offline.install()
+
+    if args.cmd == "index":
+        from .search.cli import index_command
+
+        return index_command(settings)
 
     if args.cmd == "import":
         report = import_paths(connect(settings.db_path), settings, args.paths)
@@ -39,7 +52,9 @@ def main(argv: list[str] | None = None) -> int:
             print(f"DISAGREEMENT {d}")
         print(f"imported={report.count('imported')} duplicates={report.count('duplicate')} "
               f"unsupported={report.count('unsupported')} failed={report.count('failed')}")
-        return 0
+        from .search.cli import index_command
+
+        return index_command(settings)
 
     from .api.app import create_app
 

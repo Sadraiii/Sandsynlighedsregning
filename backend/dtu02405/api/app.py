@@ -15,7 +15,8 @@ from ..config import Settings
 from ..db import connect
 from ..ingest import store
 from ..ingest.importer import import_paths
-from ..search.fts import Filters, official_answers, query_terms, search_pages, search_questions
+from ..search.fts import official_answers
+from . import search_routes
 
 # Origins of the Tauri webview (Windows/macOS/Linux) and the Vite dev server.
 ALLOWED_ORIGINS = [
@@ -45,6 +46,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         finally:
             conn.close()
 
+    search_service = search_routes.register(app, settings, db)
+
     @app.get("/health")
     def health() -> dict:
         return {"status": "ok", "version": __version__}
@@ -69,8 +72,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             "full_text_index": fts_ok,
             "original_files_present": not missing,
         }
+        search_status = search_service.status(conn)
+        checks["search_index_current"] = search_status["index"]["up_to_date"]
         return {"ok": all(checks.values()), "checks": checks, "counts": counts,
-                "missing_files": missing, "open_issues": open_issues, "data_dir": str(settings.data_dir)}
+                "search": search_status, "missing_files": missing, "open_issues": open_issues, "data_dir": str(settings.data_dir)}
 
     @app.get("/documents")
     def documents(kind: str | None = None, conn: sqlite3.Connection = Depends(db)) -> list[dict]:
@@ -115,20 +120,6 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         media = "application/pdf" if path.suffix == ".pdf" else None
         return FileResponse(path, media_type=media, filename=d["original_filename"],
                             content_disposition_type="inline")
-
-    @app.get("/search")
-    def search(
-        q: str = Query(min_length=1, max_length=5000),
-        kinds: list[str] = Query(default=[]),
-        language: str | None = None,
-        year_from: int | None = None,
-        year_to: int | None = None,
-        limit: int = Query(default=10, ge=1, le=50),
-        conn: sqlite3.Connection = Depends(db),
-    ) -> dict:
-        f = Filters(kinds=kinds, language=language, year_from=year_from, year_to=year_to)
-        questions = search_questions(conn, q, limit, f) if not kinds or "exam" in kinds else []
-        return {"terms": query_terms(q), "questions": questions, "pages": search_pages(conn, q, limit * 2, f)}
 
     @app.get("/exams")
     def exams(conn: sqlite3.Connection = Depends(db)) -> list[dict]:
@@ -193,12 +184,13 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             if not p.exists():
                 raise HTTPException(400, f"path does not exist: {p}")
         report = import_paths(conn, settings, paths)
+        index = search_service.build(conn)
         return {
             "imported": report.count("imported"), "duplicates": report.count("duplicate"),
             "unsupported": report.count("unsupported"), "failed": report.count("failed"),
             "questions": sum(f.questions for f in report.files), "answers": sum(f.answers for f in report.files),
             "files": [vars(f) for f in report.files if f.status != "duplicate"],
-            "disagreements": report.disagreements,
+            "disagreements": report.disagreements, "search_index": index,
         }
 
     @app.get("/import/issues")

@@ -22,3 +22,7 @@ app/src-tauri/gen/schemas/
 sources/
 data/
 app/tsconfig.tsbuildinfo
+
+# Embedding model weights are downloaded at setup, never committed.
+*.onnx
+models/
