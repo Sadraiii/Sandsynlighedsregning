@@ -23,6 +23,8 @@ from .imports import make_imports_router
 from .readiness import make_readiness_router
 from ..solver import engine as solver_engine
 from ..solver.official import question_detail
+from ..reference import ensure_loaded as ensure_reference
+from ..reference.api import make_router as reference_router
 
 # Origins of the Tauri webview (Windows/macOS/Linux) and the Vite dev server.
 ALLOWED_ORIGINS = [
@@ -46,7 +48,9 @@ class SolveRequest(BaseModel):
 
 def create_app(settings: Settings | None = None) -> FastAPI:
     settings = settings or Settings.load()
-    connect(settings.db_path).close()  # create/migrate once at startup
+    startup = connect(settings.db_path)  # create/migrate once at startup
+    ensure_reference(startup)  # formula/distribution reference, reseeded when the bundled JSON changes
+    startup.close()
 
     app = FastAPI(title="DTU 02405 study app", version=__version__)
     app.add_middleware(CORSMiddleware, allow_origins=ALLOWED_ORIGINS, allow_methods=["*"], allow_headers=["*"])
@@ -208,5 +212,6 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     # Learning mode (Phase 4): each feature owns its router module.
     for module in (practice, flashcards, progress, exam_sim):
         app.include_router(module.build_router(db))
+    app.include_router(reference_router(db))
 
     return app

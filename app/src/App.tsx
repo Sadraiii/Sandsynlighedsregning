@@ -11,6 +11,7 @@ import PracticePage from "./pages/PracticePage";
 import ProgressPage from "./pages/ProgressPage";
 import QuestionPage from "./pages/QuestionPage";
 import ReadinessPage from "./pages/ReadinessPage";
+import ReferencePage from "./pages/ReferencePage";
 import SearchPage from "./pages/SearchPage";
 
 // KaTeX is large; load the solver (and its fonts) only when opened.
@@ -25,6 +26,7 @@ const NAV = [
   { to: "/exam-sim", label: "Exam simulator" },
   { to: "/progress", label: "Progress" },
   { to: "/library", label: "Library" },
+  { to: "/reference", label: "Formulas" },
   { to: "/import", label: "Import" },
   { to: "/readiness", label: "Readiness" },
 ];
@@ -64,6 +66,8 @@ export default function App() {
           <Route path="/flashcards" element={<FlashcardsPage />} />
           <Route path="/exam-sim/*" element={<ExamSimPage />} />
           <Route path="/progress" element={<ProgressPage />} />
+          <Route path="/reference" element={<ReferencePage />} />
+          <Route path="/reference/:slug" element={<ReferencePage />} />
           <Route path="/readiness" element={<ReadinessPage />} />
           <Route
             path="/solve"

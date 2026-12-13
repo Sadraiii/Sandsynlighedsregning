@@ -13,6 +13,8 @@ from dtu02405.api.app import create_app
 from dtu02405.cli import main
 from dtu02405.ingest import store
 from dtu02405.ingest.importer import import_paths
+from dtu02405.search import vectors
+from dtu02405.search.embedding import HashingEmbedder
 from dtu02405.readiness import render_markdown, run_readiness
 
 REMOTE_IP = "93.184.216.34"
@@ -32,6 +34,8 @@ def guard():
 @pytest.fixture()
 def library(conn, settings, corpus: Path):
     import_paths(conn, settings, [corpus])
+    # The CLI import also builds the search index; /self-check reports it as stale otherwise.
+    vectors.build_index(conn, HashingEmbedder())
     return settings
 
 
