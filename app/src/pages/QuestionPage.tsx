@@ -1,4 +1,4 @@
-import { useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import { api } from "../api";
 import { AnswerBadge, AnswerSources, CitationLink, ErrorNote, OriginalLink, Panel, agreedAnswer } from "../components/ui";
 import { useAsync } from "../useAsync";
@@ -18,6 +18,12 @@ export default function QuestionPage() {
           {q.problem_no !== null ? ` · Opgave ${q.problem_no}` : ""}
         </h1>
         <AnswerBadge answers={q.official_answers} />
+        <Link
+          to={`/solve?question=${q.id}`}
+          className="ml-auto rounded border border-sky-700 px-3 py-1 text-sm font-medium text-sky-800 hover:bg-sky-50"
+        >
+          Solve step by step
+        </Link>
       </div>
       {!q.parse_ok && (
         <p className="rounded border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">

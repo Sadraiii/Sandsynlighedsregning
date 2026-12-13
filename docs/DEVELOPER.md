@@ -209,6 +209,11 @@ Classification endpoints: `GET /classify/stats`, `GET /classify/review-queue`, `
 | POST/GET | `/exam-sim/sessions`, `/exam-sim/sessions/{id}` | start / resume a 30-question simulation (answers hidden while running) |
 | PUT | `/exam-sim/sessions/{id}/answers/{pos}` | save an answer or flag |
 | POST/GET | `/exam-sim/sessions/{id}/finish`, `/results` | submit, score and explanations |
+| GET | `/readiness?full=false` | pre-exam readiness report (see below) |
+| GET | `/readiness/report.md?full=false` | the same report as printable Markdown (download) |
+| GET | `/offline` | offline guard state, env vars set, blocked network attempts |
+| POST | `/solve` `{"text", "question_id"?, "template_id"?}` | Problem Solver, sections A to G (docs/SOLVER.md); 404 for unknown ids |
+| GET | `/solver/templates` | method templates for the manual type picker |
 
 ## Learning mode (`backend/dtu02405/learning/`)
 
@@ -228,9 +233,6 @@ Classification endpoints: `GET /classify/stats`, `GET /classify/review-queue`, `
 
 Schema version 2 adds `attempt`, `flashcard`, `flashcard_review`, `exam_session` and `exam_session_question`;
 v1 databases migrate in place.
-| GET | `/readiness?full=false` | pre-exam readiness report (see below) |
-| GET | `/readiness/report.md?full=false` | the same report as printable Markdown (download) |
-| GET | `/offline` | offline guard state, env vars set, blocked network attempts |
 
 ## Offline guard and readiness (`offline.py`, `readiness.py`, `api/readiness.py`)
 
