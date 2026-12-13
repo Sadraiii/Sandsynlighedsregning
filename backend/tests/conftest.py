@@ -70,3 +70,65 @@ def corpus(tmp_path: Path) -> Path:
     write_pdf(src / "losn16_12_04.pdf", [[], [], []])  # scanned: no text layer
     (src / "notes.xyz").write_text("not importable")
     return src
+
+
+def seed_learning_rows(c, exams: int = 2, questions: int = 30) -> list[int]:
+    """Insert synthetic exams with `questions` questions each, six options, an official
+    answer key with pct_correct, directly into the database (no PDFs). Returns exam ids.
+
+    Question n of every exam has correct option ((n - 1) % 5) + 1 and pct_correct
+    cycling 85 / 55 / 25 (easy / medium / hard). Question 30 of the first exam has
+    two disagreeing sources (no agreed answer).
+    """
+    exam_ids = []
+    with c:
+        for e in range(exams):
+            date = f"20{20 + e}-12-17"
+            doc = c.execute(
+                """INSERT INTO source_document(sha256, original_filename, category, kind, language, exam_date,
+                       source_priority, page_count, text_status, imported_at)
+                   VALUES (?,?,?,?,?,?,1,30,'full','2026-01-01T00:00:00')""",
+                (f"sha-exam-{e}", f"eks17_12_{20 + e}.pdf", "exam", "exam", "da", date),
+            ).lastrowid
+            key = c.execute(
+                """INSERT INTO source_document(sha256, original_filename, category, kind, language, exam_date,
+                       source_priority, page_count, text_status, imported_at)
+                   VALUES (?,?,?,?,?,?,1,1,'full','2026-01-01T00:00:00')""",
+                (f"sha-key-{e}", f"kort17_12_{20 + e}.pdf", "exam", "answer_key", "da", date),
+            ).lastrowid
+            exam_id = c.execute("INSERT INTO exam(exam_date, label, sitting) VALUES (?,?,?)",
+                                (date, f"17 Dec 20{20 + e}", "december")).lastrowid
+            exam_ids.append(int(exam_id))
+            for n in range(1, questions + 1):
+                stem = ["Find sandsynligheden for at mindst en er defekt (binomialfordeling).",
+                        "Ventetiden er eksponentialfordelt med rate 2. Find middelværdien.",
+                        "X og Y er uafhængige normalfordelte. Find variansen af X+Y."][n % 3]
+                qid = c.execute(
+                    """INSERT INTO question(exam_id, document_id, language, question_no, problem_no, problem_text,
+                           stem_text, page_start, page_end) VALUES (?,?,?,?,?,?,?,?,?)""",
+                    (exam_id, doc, "da", n, (n + 1) // 2, f"Opgave {(n + 1) // 2}", f"{stem} (spm {n})", n, n),
+                ).lastrowid
+                for o in range(1, 7):
+                    c.execute("INSERT INTO answer_option(question_id, option_no, text) VALUES (?,?,?)",
+                              (qid, o, "Ved ikke" if o == 6 else f"svar {o}"))
+                correct = ((n - 1) % 5) + 1
+                pct = [85, 55, 25][n % 3]
+                c.execute(
+                    """INSERT INTO official_answer(exam_id, question_no, option_no, pct_correct, document_id, page_no,
+                           excerpt, provenance) VALUES (?,?,?,?,?,1,?,'official_answer_key')""",
+                    (exam_id, n, correct, pct, key, f"{n} {correct}"),
+                )
+                if e == 0 and n == questions:
+                    c.execute(
+                        """INSERT INTO official_answer(exam_id, question_no, option_no, pct_correct, document_id,
+                               page_no, excerpt, provenance) VALUES (?,?,?,NULL,?,1,?,'official_exam_solution')""",
+                        (exam_id, n, (correct % 5) + 1, doc, "Answer differs"),
+                    )
+    return exam_ids
+
+
+@pytest.fixture()
+def learning_conn(conn):
+    """A connection with two synthetic 30-question exams (see seed_learning_rows)."""
+    seed_learning_rows(conn)
+    return conn

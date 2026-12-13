@@ -1,4 +1,4 @@
--- DTU 02405 study app: SQLite schema, version 1.
+-- DTU 02405 study app: SQLite schema, version 2.
 -- Original PDFs are never stored here; they live read-only in the content store
 -- (store/<sha256>.pdf). Every derived row points back to a document and page.
 
@@ -132,3 +132,75 @@ CREATE INDEX IF NOT EXISTS idx_page_doc ON page(document_id);
 CREATE INDEX IF NOT EXISTS idx_question_exam ON question(exam_id);
 CREATE INDEX IF NOT EXISTS idx_answer_exam ON official_answer(exam_id, question_no);
 CREATE INDEX IF NOT EXISTS idx_doc_kind ON source_document(kind, exam_date);
+
+-- ---------------------------------------------------------------------------
+-- Version 2: learning mode (practice, flashcards, weakness tracking, exam
+-- simulator). Everything the student does is stored locally here; nothing is
+-- sent anywhere. Statements are idempotent so v1 databases migrate in place.
+-- ---------------------------------------------------------------------------
+
+-- One row per answered question, from practice mode or the exam simulator.
+CREATE TABLE IF NOT EXISTS attempt (
+    id               INTEGER PRIMARY KEY,
+    question_id      INTEGER NOT NULL REFERENCES question(id) ON DELETE CASCADE,
+    mode             TEXT NOT NULL,          -- practice / exam
+    exam_session_id  INTEGER REFERENCES exam_session(id) ON DELETE CASCADE,
+    chosen_option    INTEGER NOT NULL,       -- 1..6, 6 = "Ved ikke"
+    correct_option   INTEGER,                -- agreed official answer, NULL if none/disagreeing
+    is_correct       INTEGER,                -- 1 / 0, NULL when no agreed answer
+    score            INTEGER NOT NULL,       -- +5 / -1 / 0 (see learning/scoring.py)
+    hints_used       INTEGER NOT NULL DEFAULT 0,
+    time_ms          INTEGER,
+    answered_at      TEXT NOT NULL
+);
+
+-- Flashcards: seeded from seed/flashcards.json (source = 'seed') or added by the user.
+CREATE TABLE IF NOT EXISTS flashcard (
+    id           INTEGER PRIMARY KEY,
+    slug         TEXT NOT NULL UNIQUE,       -- stable id from the seed file
+    deck         TEXT NOT NULL,              -- definition / formula / distribution / recognition
+    topic_code   TEXT,                       -- topic.code, e.g. "4.2"
+    front        TEXT NOT NULL,
+    back         TEXT NOT NULL,
+    reference    TEXT,                       -- e.g. "Pitman 4.2, p. 278"
+    source       TEXT NOT NULL DEFAULT 'seed'
+);
+
+-- Spaced-repetition state per card (SM-2 style).
+CREATE TABLE IF NOT EXISTS flashcard_review (
+    card_id          INTEGER PRIMARY KEY REFERENCES flashcard(id) ON DELETE CASCADE,
+    ease             REAL NOT NULL DEFAULT 2.5,
+    interval_days    REAL NOT NULL DEFAULT 0,
+    reps             INTEGER NOT NULL DEFAULT 0,
+    lapses           INTEGER NOT NULL DEFAULT 0,
+    due_at           TEXT NOT NULL,
+    last_reviewed_at TEXT,
+    last_grade       INTEGER
+);
+
+-- Exam simulator sessions: 30 questions, timer, +5/-1 scoring.
+CREATE TABLE IF NOT EXISTS exam_session (
+    id            INTEGER PRIMARY KEY,
+    source        TEXT NOT NULL,              -- 'exam:<exam_id>' or 'mixed'
+    language      TEXT,
+    duration_s    INTEGER NOT NULL,
+    started_at    TEXT NOT NULL,
+    finished_at   TEXT,
+    score         INTEGER,
+    max_score     INTEGER,
+    settings_json TEXT NOT NULL DEFAULT '{}'
+);
+
+CREATE TABLE IF NOT EXISTS exam_session_question (
+    session_id     INTEGER NOT NULL REFERENCES exam_session(id) ON DELETE CASCADE,
+    position       INTEGER NOT NULL,          -- 1..30
+    question_id    INTEGER NOT NULL REFERENCES question(id) ON DELETE CASCADE,
+    chosen_option  INTEGER,                   -- NULL = not answered yet (scored as 6 on submit)
+    flagged        INTEGER NOT NULL DEFAULT 0,
+    answered_at    TEXT,
+    PRIMARY KEY (session_id, position)
+);
+
+CREATE INDEX IF NOT EXISTS idx_attempt_question ON attempt(question_id);
+CREATE INDEX IF NOT EXISTS idx_attempt_session ON attempt(exam_session_id);
+CREATE INDEX IF NOT EXISTS idx_classification_target ON classification(target_type, target_id);
