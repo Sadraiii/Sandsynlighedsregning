@@ -26,3 +26,17 @@ def test_choice_and_result(conn, want: str) -> None:
     assert r["template"]["id"] == want
     assert r["sections"]["F"]["result"] is not None, r["sections"]["B"]["notes"]
     assert r["sections"]["F"]["agreement"] == "no_official"
+
+
+def test_problem_type_map_uses_real_codes() -> None:
+    import json
+    from importlib import resources
+
+    from dtu02405.solver.classify import PROBLEM_TYPES
+    from dtu02405.solver.templates import BY_ID
+
+    codes = {t["code"] for t in json.loads(
+        resources.files("dtu02405.seed").joinpath("taxonomy.json").read_text(encoding="utf-8"))["topics"]}
+    assert set(PROBLEM_TYPES) <= set(BY_ID)
+    for tid, cs in PROBLEM_TYPES.items():
+        assert set(cs) <= codes, (tid, set(cs) - codes)

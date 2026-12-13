@@ -215,3 +215,18 @@ def test_api_solve_and_templates(settings, tmp_path: Path) -> None:
     detail = client.get(f"/questions/{qid}").json()
     assert detail["solution_pages"] and detail["solution_pages"][0]["filename"] == "losn9_12_21.pdf"
     assert client.get("/questions/999999").status_code == 404
+
+
+def test_problem_type_classification_reaches_the_solver(archive) -> None:
+    """A taxonomy problem-type row (as the Phase 2 classifier writes them) boosts and is shown in A."""
+    conn = archive
+    qid = _qid(conn, "2021-12-09", 1)
+    topic = conn.execute("SELECT id FROM topic WHERE code = '1.4.tree_diagram'").fetchone()
+    assert topic is not None
+    conn.execute("INSERT INTO classification (target_type, target_id, topic_id, role, method, confidence) "
+                 "VALUES ('question', ?, ?, 'primary', 'manual', 1.0)", (qid, topic["id"]))
+    r = engine.solve(conn, "x", question_id=qid)
+    assert any("1.4.tree_diagram" in i["text"] and i["origin"] == "course_source"
+               for i in r["sections"]["A"]["items"])
+    assert r["template"]["id"] == "conditional.multiplication_rule"
+    assert "archive classification: 1.4.tree_diagram" in r["candidates"][0]["cues"]

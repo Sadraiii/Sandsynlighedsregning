@@ -87,10 +87,42 @@ def all_archive_codes(conn: sqlite3.Connection) -> dict[int, list[ArchiveCode]]:
     return out
 
 
+# Taxonomy problem-type codes (seed/taxonomy.json) that each method template covers.
+PROBLEM_TYPES: dict[str, tuple[str, ...]] = {
+    "conditional.multiplication_rule": ("1.4.tree_diagram",),
+    "events.complement_union": ("1.3.union_from_parts", "1.3.complement_at_least_one"),
+    "conditional.total_probability": ("1.4.total_probability", "1.4.tree_diagram"),
+    "conditional.bayes": ("1.5.posterior", "1.5.screening_test"),
+    "events.independent_product": ("1.6.n_independent_events", "1.6.birthday_product", "1.4.independence_check"),
+    "counting.equally_likely": ("1.1.count_ratio", "1.A.permutations", "1.A.combinations"),
+    "repeated.binomial": ("2.1.binomial_pk", "2.1.binomial_mode", "2.1.binomial_parameters"),
+    "repeated.normal_approx_binomial": ("2.2.continuity_correction", "2.2.square_root_law"),
+    "repeated.hypergeometric": ("2.5.hypergeometric",),
+    "dist.poisson": ("2.4.rare_events", "3.5.poisson_count", "3.5.poisson_sum"),
+    "dist.geometric": ("3.4.first_success",),
+    "moments.discrete_table": ("3.2.expectation_of_function",),
+    "moments.linearity": ("3.3.variance_linear_combination",),
+    "dist.clt_sum": ("3.3.clt_sum",),
+    "dist.uniform": ("4.1.density_interval", "4.1.density_moments"),
+    "dist.normal_standardise": ("4.1.normal_standardise",),
+    "dist.exponential": ("4.2.memoryless",),
+    "dist.gamma_poisson_process": ("4.2.poisson_process_arrivals", "4.2.gamma_waiting_time", "3.4.rth_success"),
+    "transform.change_of_variable": ("4.4.density_of_function",),
+    "dist.cdf_method": ("4.5.quantile", "4.5.cdf_to_density"),
+    "transform.min_max": ("4.5.cdf_max_min", "4.6.kth_order_statistic"),
+    "joint.density_region": ("5.1.area_ratio", "5.2.integrate_region", "5.2.marginal_density",
+                             "3.1.marginal_from_joint"),
+    "joint.bivariate_normal": ("5.3.linear_combination_normals", "6.5.conditional_normal",
+                               "6.5.linear_combination_bivariate", "6.5.independence_rho"),
+    "joint.conditional_expectation": ("6.2.tower_rule", "6.2.random_sum", "6.1.marginal_by_conditioning"),
+    "joint.covariance": ("6.4.variance_with_covariance", "6.4.correlation"),
+}
+
+
 def _boost(t: MethodTemplate, code: str) -> float:
-    if code == t.id or (code.startswith(t.topic_code + ".") and code.endswith("." + t.id.split(".")[-1])):
+    if code == t.id or code in PROBLEM_TYPES.get(t.id, ()):
         return BOOST_TEMPLATE_ID
-    if code == t.topic_code:
+    if code == t.topic_code or code.rsplit(".", 1)[0] == t.topic_code and code.count(".") == 2:
         return BOOST_TOPIC_CODE
     return 0.0
 
