@@ -17,6 +17,7 @@ from ..ingest import store
 from ..ingest.importer import import_paths
 from ..search.fts import official_answers
 from . import search_routes
+from . import exam_sim, flashcards, practice, progress
 
 # Origins of the Tauri webview (Windows/macOS/Linux) and the Vite dev server.
 ALLOWED_ORIGINS = [
@@ -206,5 +207,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     from .classify_routes import make_router as classify_router
     app.include_router(classify_router(db))
+    # Learning mode (Phase 4): each feature owns its router module.
+    for module in (practice, flashcards, progress, exam_sim):
+        app.include_router(module.build_router(db))
 
     return app

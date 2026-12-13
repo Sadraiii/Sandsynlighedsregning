@@ -1,15 +1,23 @@
 import { NavLink, Route, Routes } from "react-router-dom";
 import StatusBar from "./components/StatusBar";
 import DocumentPage from "./pages/DocumentPage";
+import ExamSimPage from "./pages/ExamSimPage";
 import ExamsPage from "./pages/ExamsPage";
+import FlashcardsPage from "./pages/FlashcardsPage";
 import ImportPage from "./pages/ImportPage";
 import LibraryPage from "./pages/LibraryPage";
+import PracticePage from "./pages/PracticePage";
+import ProgressPage from "./pages/ProgressPage";
 import QuestionPage from "./pages/QuestionPage";
 import SearchPage from "./pages/SearchPage";
 
 const NAV = [
   { to: "/", label: "Search" },
   { to: "/exams", label: "Exam archive" },
+  { to: "/practice", label: "Practice" },
+  { to: "/flashcards", label: "Flashcards" },
+  { to: "/exam-sim", label: "Exam simulator" },
+  { to: "/progress", label: "Progress" },
   { to: "/library", label: "Library" },
   { to: "/import", label: "Import" },
 ];
@@ -42,6 +50,10 @@ export default function App() {
         <Route path="/library/:id" element={<DocumentPage />} />
         <Route path="/question/:id" element={<QuestionPage />} />
         <Route path="/import" element={<ImportPage />} />
+        <Route path="/practice" element={<PracticePage />} />
+        <Route path="/flashcards" element={<FlashcardsPage />} />
+        <Route path="/exam-sim/*" element={<ExamSimPage />} />
+        <Route path="/progress" element={<ProgressPage />} />
       </Routes>
     </div>
   );

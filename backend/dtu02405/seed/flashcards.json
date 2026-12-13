@@ -1,0 +1,1253 @@
+{
+ "version": 1,
+ "cards": [
+  {
+   "slug": "def-equally-likely",
+   "deck": "definition",
+   "topic_code": "1.1",
+   "front": "Equally likely outcomes: P(A) = ?",
+   "back": "If the outcome space Ω (udfaldsrum) is finite and all outcomes are equally likely: P(A) = #(A) / #(Ω), the number of outcomes in A divided by the total number of outcomes.",
+   "reference": "Pitman 1.1"
+  },
+  {
+   "slug": "def-odds",
+   "deck": "definition",
+   "topic_code": "1.1",
+   "front": "Odds (odds for / against an event)",
+   "back": "Odds in favour of A = P(A) : P(Aᶜ) = P(A)/(1 − P(A)). Odds against A = P(Aᶜ)/P(A). From odds r : 1 in favour, P(A) = r/(r + 1).",
+   "reference": "Pitman 1.1"
+  },
+  {
+   "slug": "def-axioms",
+   "deck": "definition",
+   "topic_code": "1.3",
+   "front": "The axioms (rules) of probability",
+   "back": "1) P(A) ≥ 0 for every event (hændelse) A.\n2) P(Ω) = 1.\n3) Addition rule: if A₁, A₂, … are mutually exclusive (disjoint), P(A₁ ∪ A₂ ∪ …) = P(A₁) + P(A₂) + ….\nConsequences: P(Aᶜ) = 1 − P(A), P(∅) = 0, A ⊆ B ⇒ P(A) ≤ P(B).",
+   "reference": "Pitman 1.3"
+  },
+  {
+   "slug": "def-conditional-probability",
+   "deck": "definition",
+   "topic_code": "1.4",
+   "front": "Conditional probability (betinget sandsynlighed) P(A|B)",
+   "back": "P(A|B) = P(A∩B) / P(B), defined when P(B) > 0. The probability of A when we know that B has happened: restrict the outcome space to B.",
+   "reference": "Pitman 1.4"
+  },
+  {
+   "slug": "def-independent-events",
+   "deck": "definition",
+   "topic_code": "1.4",
+   "front": "Independent events (uafhængige hændelser) A and B",
+   "back": "A and B are independent if P(A∩B) = P(A)·P(B). Equivalently (when P(B) > 0) P(A|B) = P(A): knowing B does not change the chance of A. If A, B are independent, so are A and Bᶜ, Aᶜ and B, Aᶜ and Bᶜ.",
+   "reference": "Pitman 1.4"
+  },
+  {
+   "slug": "def-mutual-independence",
+   "deck": "definition",
+   "topic_code": "1.4",
+   "front": "Independence of n events A₁, …, Aₙ",
+   "back": "A₁, …, Aₙ are (mutually) independent if the product rule holds for every subcollection: P(A_i ∩ A_j) = P(A_i)P(A_j), P(A_i ∩ A_j ∩ A_k) = P(A_i)P(A_j)P(A_k), …, P(A₁∩…∩Aₙ) = P(A₁)⋯P(Aₙ). Pairwise independence alone is not enough.",
+   "reference": "Pitman 1.4"
+  },
+  {
+   "slug": "def-disjoint-vs-independent",
+   "deck": "definition",
+   "topic_code": "1.4",
+   "front": "Disjoint (mutually exclusive) vs independent: what is the difference?",
+   "back": "Disjoint: A∩B = ∅, so P(A∪B) = P(A) + P(B). Independent: P(A∩B) = P(A)P(B). Two disjoint events with P(A) > 0 and P(B) > 0 are never independent: knowing A happened tells you B did not.",
+   "reference": "Pitman 1.4"
+  },
+  {
+   "slug": "def-partition",
+   "deck": "definition",
+   "topic_code": "1.4",
+   "front": "Partition of the outcome space",
+   "back": "Events B₁, …, Bₙ form a partition of Ω if they are mutually exclusive and their union is Ω: exactly one of them happens. Used in the rule of average conditional probabilities (total probability) and in Bayes' rule.",
+   "reference": "Pitman 1.4"
+  },
+  {
+   "slug": "def-random-variable",
+   "deck": "definition",
+   "topic_code": "3.1",
+   "front": "Random variable (stokastisk variabel) and its distribution",
+   "back": "A random variable X is a function of the outcome ω ∈ Ω. Its distribution (fordeling) gives P(X ∈ B) for sets B; for discrete X it is the list of P(X = x) for all possible values x (the probability mass function), with Σₓ P(X = x) = 1.",
+   "reference": "Pitman 3.1"
+  },
+  {
+   "slug": "def-joint-marginal-discrete",
+   "deck": "definition",
+   "topic_code": "3.1",
+   "front": "Joint distribution and marginal distributions (discrete)",
+   "back": "Joint distribution: P(X = x, Y = y) for all pairs (x, y). Marginal of X: P(X = x) = Σ_y P(X = x, Y = y) (row sums of the joint table); marginal of Y: column sums.",
+   "reference": "Pitman 3.1"
+  },
+  {
+   "slug": "def-independent-rvs-discrete",
+   "deck": "definition",
+   "topic_code": "3.1",
+   "front": "Independence of discrete random variables X and Y",
+   "back": "X and Y are independent (uafhængige) if P(X = x, Y = y) = P(X = x)·P(Y = y) for all x and y. Then any events determined by X are independent of any events determined by Y, and functions g(X), h(Y) are independent.",
+   "reference": "Pitman 3.1"
+  },
+  {
+   "slug": "def-expectation",
+   "deck": "definition",
+   "topic_code": "3.2",
+   "front": "Expectation (middelværdi, forventet værdi) E(X)",
+   "back": "Discrete: E(X) = Σₓ x·P(X = x). Continuous with density f: E(X) = ∫ x f(x) dx. The long-run average value of X; the balance point of its distribution. Requires Σ|x|P(X = x) < ∞ (or ∫|x| f(x) dx < ∞).",
+   "reference": "Pitman 3.2, 4.1"
+  },
+  {
+   "slug": "def-indicator",
+   "deck": "definition",
+   "topic_code": "3.2",
+   "front": "Indicator variable I_A",
+   "back": "I_A = 1 if A happens, 0 otherwise. E(I_A) = P(A), Var(I_A) = P(A)(1 − P(A)), I_A·I_B = I_{A∩B}. A count of events is a sum of indicators, so E(count) = Σ P(A_i) (method of indicators).",
+   "reference": "Pitman 3.2"
+  },
+  {
+   "slug": "def-variance-sd",
+   "deck": "definition",
+   "topic_code": "3.3",
+   "front": "Variance (varians) and standard deviation (spredning)",
+   "back": "Var(X) = E[(X − μ)²] with μ = E(X); computing formula Var(X) = E(X²) − (E X)². SD(X) = √Var(X), measured in the same units as X. Var(X) = 0 only if X is constant.",
+   "reference": "Pitman 3.3"
+  },
+  {
+   "slug": "def-lln",
+   "deck": "definition",
+   "topic_code": "3.3",
+   "front": "Law of large numbers (store tals lov)",
+   "back": "If X₁, X₂, … are i.i.d. with mean μ, the sample average X̄ₙ = (X₁ + … + Xₙ)/n converges to μ: for every ε > 0, P(|X̄ₙ − μ| < ε) → 1 as n → ∞. Follows from Chebyshev since SD(X̄ₙ) = σ/√n → 0.",
+   "reference": "Pitman 3.3"
+  },
+  {
+   "slug": "def-symmetry",
+   "deck": "definition",
+   "topic_code": "3.6",
+   "front": "Symmetry (exchangeability) in sampling without replacement",
+   "back": "When drawing at random without replacement (e.g. dealing cards), every draw has the same marginal distribution as the first draw, and every pair of draws has the same joint distribution as the first two. Example: P(5th card is an ace) = 4/52.",
+   "reference": "Pitman 3.6"
+  },
+  {
+   "slug": "def-density",
+   "deck": "definition",
+   "topic_code": "4.1",
+   "front": "Probability density (tæthed, tæthedsfunktion) f(x)",
+   "back": "f(x) ≥ 0 and ∫_{−∞}^{∞} f(x) dx = 1. P(a ≤ X ≤ b) = ∫_a^b f(x) dx. For a continuous X, P(X = x) = 0 for every single x, so < and ≤ give the same probabilities. f(x)dx ≈ P(X ∈ dx); f(x) itself can exceed 1.",
+   "reference": "Pitman 4.1"
+  },
+  {
+   "slug": "def-cdf",
+   "deck": "definition",
+   "topic_code": "4.5",
+   "front": "Cumulative distribution function (fordelingsfunktion) F(x)",
+   "back": "F(x) = P(X ≤ x). It is non-decreasing, right-continuous, F(−∞) = 0, F(∞) = 1. P(a < X ≤ b) = F(b) − F(a). For a continuous X: f(x) = F′(x) and F(x) = ∫_{−∞}^x f(t) dt.",
+   "reference": "Pitman 4.5"
+  },
+  {
+   "slug": "def-survival",
+   "deck": "definition",
+   "topic_code": "4.3",
+   "front": "Survival function G(t) (overlevelsesfunktion)",
+   "back": "G(t) = P(T > t) = 1 − F(t). For a lifetime T ≥ 0: E(T) = ∫₀^∞ G(t) dt. For the exponential distribution G(t) = e^(−λt).",
+   "reference": "Pitman 4.3"
+  },
+  {
+   "slug": "def-hazard",
+   "deck": "definition",
+   "topic_code": "4.3",
+   "front": "Hazard rate (failure rate, hazardfunktion) λ(t)",
+   "back": "λ(t) = f(t) / G(t) = f(t)/(1 − F(t)): the rate of failure at time t given survival to t, P(T ∈ dt | T > t) ≈ λ(t)dt. Then G(t) = exp(−∫₀^t λ(u) du). Constant hazard λ ⇔ exponential(λ). Increasing hazard = wear-out, decreasing = burn-in.",
+   "reference": "Pitman 4.3"
+  },
+  {
+   "slug": "def-quantile",
+   "deck": "definition",
+   "topic_code": "4.5",
+   "front": "Median and quantiles (fraktiler) of a continuous distribution",
+   "back": "The p-quantile x_p solves F(x_p) = p. The median solves F(m) = 1/2. Exponential(λ): median = (ln 2)/λ. Normal(μ, σ²): x_p = μ + σ·z_p with Φ(z_p) = p.",
+   "reference": "Pitman 4.5"
+  },
+  {
+   "slug": "def-order-statistics",
+   "deck": "definition",
+   "topic_code": "4.6",
+   "front": "Order statistics X₍₁₎ ≤ X₍₂₎ ≤ … ≤ X₍ₙ₎",
+   "back": "The values of X₁, …, Xₙ sorted in increasing order. X₍₁₎ = min, X₍ₙ₎ = max, X₍ₖ₎ = k-th smallest. For i.i.d. continuous variables the density of X₍ₖ₎ comes from: one variable in dx, k − 1 below x, n − k above x.",
+   "reference": "Pitman 4.6"
+  },
+  {
+   "slug": "def-uniform-plane",
+   "deck": "definition",
+   "topic_code": "5.1",
+   "front": "Uniform distribution on a region D in the plane",
+   "back": "A point (X, Y) uniform on D has joint density 1/area(D) on D, 0 outside. P((X, Y) ∈ A) = area(A ∩ D) / area(D). Marginals are generally NOT uniform (e.g. uniform on a disc or triangle).",
+   "reference": "Pitman 5.1"
+  },
+  {
+   "slug": "def-joint-density",
+   "deck": "definition",
+   "topic_code": "5.2",
+   "front": "Joint density (simultan tæthed) f(x, y)",
+   "back": "f(x, y) ≥ 0, ∬ f(x, y) dx dy = 1, and P((X, Y) ∈ B) = ∬_B f(x, y) dx dy. P(X ∈ dx, Y ∈ dy) ≈ f(x, y) dx dy.",
+   "reference": "Pitman 5.2"
+  },
+  {
+   "slug": "def-marginal-density",
+   "deck": "definition",
+   "topic_code": "5.2",
+   "front": "Marginal density (marginal tæthed) from a joint density",
+   "back": "f_X(x) = ∫_{−∞}^{∞} f(x, y) dy, f_Y(y) = ∫_{−∞}^{∞} f(x, y) dx. Integrate out the other variable; watch the limits where the support depends on x (e.g. 0 < y < x).",
+   "reference": "Pitman 5.2"
+  },
+  {
+   "slug": "def-independent-continuous",
+   "deck": "definition",
+   "topic_code": "5.2",
+   "front": "Independence of continuous X and Y (uafhængige)",
+   "back": "X and Y are independent iff f(x, y) = f_X(x)·f_Y(y) for all x, y. Quick test: the joint density factorises as g(x)h(y) AND the support is a product set (rectangle). A support like 0 < x < y < 1 means dependence even if the formula factorises.",
+   "reference": "Pitman 5.2"
+  },
+  {
+   "slug": "def-conditional-discrete",
+   "deck": "definition",
+   "topic_code": "6.1",
+   "front": "Conditional distribution of Y given X = x (discrete)",
+   "back": "P(Y = y | X = x) = P(X = x, Y = y) / P(X = x): take the row of the joint table for X = x and divide by its sum. For each fixed x this is a probability distribution in y.",
+   "reference": "Pitman 6.1"
+  },
+  {
+   "slug": "def-conditional-expectation",
+   "deck": "definition",
+   "topic_code": "6.2",
+   "front": "Conditional expectation (betinget middelværdi) E(Y | X)",
+   "back": "E(Y | X = x) = Σ_y y·P(Y = y | X = x) (discrete) or ∫ y f_Y(y | X = x) dy (continuous). E(Y | X) is a random variable: the function x ↦ E(Y | X = x) applied to X.",
+   "reference": "Pitman 6.2, 6.3"
+  },
+  {
+   "slug": "def-conditional-density",
+   "deck": "definition",
+   "topic_code": "6.3",
+   "front": "Conditional density of Y given X = x",
+   "back": "f_Y(y | X = x) = f(x, y) / f_X(x) for f_X(x) > 0. For fixed x it is a density in y. Multiplication rule: f(x, y) = f_X(x)·f_Y(y | X = x).",
+   "reference": "Pitman 6.3"
+  },
+  {
+   "slug": "def-covariance",
+   "deck": "definition",
+   "topic_code": "6.4",
+   "front": "Covariance (kovarians) Cov(X, Y)",
+   "back": "Cov(X, Y) = E[(X − μ_X)(Y − μ_Y)] = E(XY) − E(X)E(Y). Positive: X and Y tend to be large together. Cov(X, X) = Var(X). Independent ⇒ Cov = 0.",
+   "reference": "Pitman 6.4"
+  },
+  {
+   "slug": "def-correlation",
+   "deck": "definition",
+   "topic_code": "6.4",
+   "front": "Correlation (korrelation) ρ(X, Y)",
+   "back": "ρ = Corr(X, Y) = Cov(X, Y) / (SD(X)·SD(Y)) = E(X*Y*) with X*, Y* the standardised variables. −1 ≤ ρ ≤ 1; |ρ| = 1 iff Y = aX + b exactly. Unchanged by positive linear changes of scale.",
+   "reference": "Pitman 6.4"
+  },
+  {
+   "slug": "def-uncorrelated",
+   "deck": "definition",
+   "topic_code": "6.4",
+   "front": "Uncorrelated vs independent",
+   "back": "Independent ⇒ uncorrelated (Cov = 0, E(XY) = E(X)E(Y)). The converse is FALSE in general: e.g. X uniform on {−1, 0, 1} and Y = X² have Cov = 0 but are dependent. Exception: for a bivariate normal pair, uncorrelated ⇔ independent.",
+   "reference": "Pitman 6.4, 6.5"
+  },
+  {
+   "slug": "def-poisson-process",
+   "deck": "definition",
+   "topic_code": "4.2",
+   "front": "Poisson process (Poisson-proces) with rate λ",
+   "back": "Random arrival times on (0, ∞) such that: the number of arrivals N(I) in an interval of length t is Poisson(λt), and counts in disjoint intervals are independent. Equivalently: inter-arrival times (ventetider) W₁, W₂, … are i.i.d. exponential(λ). The r-th arrival time T_r = W₁ + … + W_r is gamma(r, λ).",
+   "reference": "Pitman 4.2, 3.5"
+  },
+  {
+   "slug": "def-standard-normal",
+   "deck": "definition",
+   "topic_code": "4.1",
+   "front": "Standard normal distribution (standardnormalfordeling) Z and Φ",
+   "back": "Z ~ N(0, 1) has density φ(z) = (1/√(2π)) e^(−z²/2) and CDF Φ(z) = P(Z ≤ z) (table). Symmetry: Φ(−z) = 1 − Φ(z), P(|Z| ≤ z) = 2Φ(z) − 1.",
+   "reference": "Pitman 2.2, 4.1"
+  },
+  {
+   "slug": "def-standardise",
+   "deck": "definition",
+   "topic_code": "4.1",
+   "front": "Standardising (standardisering) a random variable",
+   "back": "X* = (X − μ)/σ has mean 0 and SD 1. If X ~ N(μ, σ²) then X* ~ N(0, 1), so P(X ≤ x) = Φ((x − μ)/σ). 'x is k SDs above the mean' means x = μ + kσ.",
+   "reference": "Pitman 3.3, 4.1"
+  },
+  {
+   "slug": "frm-complement",
+   "deck": "formula",
+   "topic_code": "1.3",
+   "front": "Complement rule",
+   "back": "P(Aᶜ) = 1 − P(A). Most useful as P(at least one) = 1 − P(none).",
+   "reference": "Pitman 1.3"
+  },
+  {
+   "slug": "frm-difference-rule",
+   "deck": "formula",
+   "topic_code": "1.3",
+   "front": "Difference rule: P(B but not A) when A ⊆ B",
+   "back": "If A ⊆ B then P(B ∩ Aᶜ) = P(B) − P(A). In general P(B ∩ Aᶜ) = P(B) − P(A∩B).",
+   "reference": "Pitman 1.3"
+  },
+  {
+   "slug": "frm-inclusion-exclusion-2",
+   "deck": "formula",
+   "topic_code": "1.3",
+   "front": "Inclusion–exclusion for two events: P(A ∪ B)",
+   "back": "P(A ∪ B) = P(A) + P(B) − P(A∩B).",
+   "reference": "Pitman 1.3"
+  },
+  {
+   "slug": "frm-inclusion-exclusion-3",
+   "deck": "formula",
+   "topic_code": "1.3",
+   "front": "Inclusion–exclusion for three events: P(A ∪ B ∪ C)",
+   "back": "P(A∪B∪C) = P(A) + P(B) + P(C) − P(A∩B) − P(A∩C) − P(B∩C) + P(A∩B∩C).\nGeneral n: add singles, subtract pairs, add triples, …, (−1)^(n+1) P(A₁∩…∩Aₙ).",
+   "reference": "Pitman 1.3 (exercises), 1.6"
+  },
+  {
+   "slug": "frm-multiplication-rule",
+   "deck": "formula",
+   "topic_code": "1.4",
+   "front": "Multiplication rule (and chain rule) for P(A ∩ B)",
+   "back": "P(A∩B) = P(A)·P(B|A) = P(B)·P(A|B).\nChain: P(A∩B∩C) = P(A)·P(B|A)·P(C|A∩B). Multiply along a branch of a tree diagram.",
+   "reference": "Pitman 1.4"
+  },
+  {
+   "slug": "frm-total-probability",
+   "deck": "formula",
+   "topic_code": "1.4",
+   "front": "Rule of average conditional probabilities (loven om total sandsynlighed)",
+   "back": "If B₁, …, Bₙ is a partition: P(A) = Σᵢ P(A|Bᵢ)·P(Bᵢ). Two cases: P(A) = P(A|B)P(B) + P(A|Bᶜ)P(Bᶜ).",
+   "reference": "Pitman 1.4"
+  },
+  {
+   "slug": "frm-bayes",
+   "deck": "formula",
+   "topic_code": "1.5",
+   "front": "Bayes' rule (Bayes' formel)",
+   "back": "For a partition B₁, …, Bₙ: P(Bᵢ|A) = P(A|Bᵢ)P(Bᵢ) / Σⱼ P(A|Bⱼ)P(Bⱼ).\nTwo cases: P(B|A) = P(A|B)P(B) / [P(A|B)P(B) + P(A|Bᶜ)P(Bᶜ)]. Prior P(Bᵢ) → posterior P(Bᵢ|A).",
+   "reference": "Pitman 1.5"
+  },
+  {
+   "slug": "frm-bayes-odds",
+   "deck": "formula",
+   "topic_code": "1.5",
+   "front": "Bayes' rule in odds form",
+   "back": "Posterior odds = prior odds × likelihood ratio:\nP(B|A)/P(Bᶜ|A) = [P(B)/P(Bᶜ)] × [P(A|B)/P(A|Bᶜ)].",
+   "reference": "Pitman 1.5"
+  },
+  {
+   "slug": "frm-boole",
+   "deck": "formula",
+   "topic_code": "1.6",
+   "front": "Boole's inequality (union bound)",
+   "back": "P(A₁ ∪ … ∪ Aₙ) ≤ P(A₁) + … + P(Aₙ), with equality iff the events are (essentially) disjoint. Useful for quick upper bounds.",
+   "reference": "Pitman 1.6"
+  },
+  {
+   "slug": "frm-at-least-one",
+   "deck": "formula",
+   "topic_code": "1.6",
+   "front": "P(at least one success) in n independent trials with success probability p",
+   "back": "P(at least one) = 1 − P(none) = 1 − (1 − p)^n. For independent events with different pᵢ: 1 − Π(1 − pᵢ).",
+   "reference": "Pitman 1.6, 2.1"
+  },
+  {
+   "slug": "frm-counting",
+   "deck": "formula",
+   "topic_code": "2.1",
+   "front": "Counting (kombinatorik): ordered/unordered, with/without replacement",
+   "back": "Ordered with replacement: n^k.\nOrdered without replacement (permutations): n!/(n − k)! = n(n − 1)⋯(n − k + 1).\nUnordered without replacement (combinations): C(n, k) = n! / (k!(n − k)!).\nArrangements of n objects: n!.",
+   "reference": "Pitman 1.1, 2.1, Appendix 1"
+  },
+  {
+   "slug": "frm-multinomial-coefficient",
+   "deck": "formula",
+   "topic_code": "2",
+   "front": "Multinomial coefficient and multinomial probabilities",
+   "back": "Number of ways to split n trials into k₁ of type 1, …, k_m of type m (Σkᵢ = n): n! / (k₁!⋯k_m!).\nMultinomial probability: P(k₁, …, k_m) = n!/(k₁!⋯k_m!) · p₁^k₁ ⋯ p_m^k_m.",
+   "reference": "Pitman ch. 2 (multinomial)"
+  },
+  {
+   "slug": "frm-normal-approx-binomial",
+   "deck": "formula",
+   "topic_code": "2.2",
+   "front": "Normal approximation to the binomial, with continuity correction",
+   "back": "X ~ binomial(n, p), μ = np, σ = √(np(1 − p)). For integers a ≤ b:\nP(a ≤ X ≤ b) ≈ Φ((b + ½ − μ)/σ) − Φ((a − ½ − μ)/σ).\nThe ±½ (kontinuitetskorrektion) matters. Rule of thumb: good when σ = √(npq) is about 3 or more.",
+   "reference": "Pitman 2.2"
+  },
+  {
+   "slug": "frm-normal-table-values",
+   "deck": "formula",
+   "topic_code": "2.2",
+   "front": "Key values of Φ (standard normal CDF)",
+   "back": "Φ(1) ≈ 0.8413, Φ(1.645) ≈ 0.95, Φ(1.96) ≈ 0.975, Φ(2) ≈ 0.9772, Φ(2.576) ≈ 0.995, Φ(3) ≈ 0.9987.\n68–95–99.7 rule: P(|Z| < 1) ≈ 0.68, P(|Z| < 2) ≈ 0.95, P(|Z| < 3) ≈ 0.997.",
+   "reference": "Pitman 2.2, Appendix 5"
+  },
+  {
+   "slug": "frm-binomial-mode",
+   "deck": "formula",
+   "topic_code": "2.1",
+   "front": "Most likely value (mode) of binomial(n, p)",
+   "back": "The mode is m = ⌊(n + 1)p⌋, the integer part of (n + 1)p. If (n + 1)p is an integer, both (n + 1)p and (n + 1)p − 1 are modes.",
+   "reference": "Pitman 2.1"
+  },
+  {
+   "slug": "frm-poisson-approx",
+   "deck": "formula",
+   "topic_code": "2.4",
+   "front": "Poisson approximation to the binomial",
+   "back": "If n is large and p small, binomial(n, p) ≈ Poisson(μ) with μ = np: P(k successes) ≈ e^(−μ) μ^k / k!. Works best for p small (e.g. n ≥ 50 and p ≤ 0.05); use the normal approximation instead when npq is large.",
+   "reference": "Pitman 2.4"
+  },
+  {
+   "slug": "frm-linearity-expectation",
+   "deck": "formula",
+   "topic_code": "3.2",
+   "front": "Linearity of expectation",
+   "back": "E(aX + bY + c) = aE(X) + bE(Y) + c, and E(X₁ + … + Xₙ) = E(X₁) + … + E(Xₙ). Always true: no independence needed.",
+   "reference": "Pitman 3.2"
+  },
+  {
+   "slug": "frm-expectation-function",
+   "deck": "formula",
+   "topic_code": "3.2",
+   "front": "Expectation of a function g(X)",
+   "back": "Discrete: E[g(X)] = Σₓ g(x) P(X = x). Continuous: E[g(X)] = ∫ g(x) f(x) dx. No need to find the distribution of g(X). In general E[g(X)] ≠ g(E X) (unless g is linear).",
+   "reference": "Pitman 3.2, 4.1"
+  },
+  {
+   "slug": "frm-markov",
+   "deck": "formula",
+   "topic_code": "3.2",
+   "front": "Markov's inequality",
+   "back": "If X ≥ 0 and a > 0: P(X ≥ a) ≤ E(X)/a.",
+   "reference": "Pitman 3.2"
+  },
+  {
+   "slug": "frm-tail-sum",
+   "deck": "formula",
+   "topic_code": "3.4",
+   "front": "Tail sum formula for E(X)",
+   "back": "X with values 0, 1, 2, …: E(X) = Σ_{k≥1} P(X ≥ k).\nContinuous T ≥ 0: E(T) = ∫₀^∞ P(T > t) dt.",
+   "reference": "Pitman 3.4, 4.3"
+  },
+  {
+   "slug": "frm-variance-linear",
+   "deck": "formula",
+   "topic_code": "3.3",
+   "front": "Variance and SD of aX + b",
+   "back": "Var(aX + b) = a²·Var(X), SD(aX + b) = |a|·SD(X). Adding a constant does not change the spread.",
+   "reference": "Pitman 3.3"
+  },
+  {
+   "slug": "frm-ex2",
+   "deck": "formula",
+   "topic_code": "3.3",
+   "front": "E(X²) from mean and variance",
+   "back": "E(X²) = Var(X) + (E X)². Example: Poisson(μ): E(X²) = μ + μ². Exponential(λ): E(T²) = 2/λ².",
+   "reference": "Pitman 3.3"
+  },
+  {
+   "slug": "frm-product-independent",
+   "deck": "formula",
+   "topic_code": "3.3",
+   "front": "E(XY) for independent X, Y",
+   "back": "If X and Y are independent: E(XY) = E(X)·E(Y), and more generally E[g(X)h(Y)] = E[g(X)]·E[h(Y)]. Not true in general for dependent variables (then E(XY) = Cov(X, Y) + E(X)E(Y)).",
+   "reference": "Pitman 3.3, 6.4"
+  },
+  {
+   "slug": "frm-chebyshev",
+   "deck": "formula",
+   "topic_code": "3.3",
+   "front": "Chebyshev's inequality",
+   "back": "For any X with mean μ and SD σ, and k > 0: P(|X − μ| ≥ kσ) ≤ 1/k². Equivalently P(|X − μ| ≥ c) ≤ σ²/c².",
+   "reference": "Pitman 3.3"
+  },
+  {
+   "slug": "frm-sum-average-iid",
+   "deck": "formula",
+   "topic_code": "3.3",
+   "front": "Mean and SD of a sum Sₙ and an average X̄ₙ of n i.i.d. variables",
+   "back": "Each Xᵢ has mean μ, SD σ.\nSₙ = X₁ + … + Xₙ: E(Sₙ) = nμ, SD(Sₙ) = σ√n.\nX̄ₙ = Sₙ/n: E(X̄ₙ) = μ, SD(X̄ₙ) = σ/√n (square root law).",
+   "reference": "Pitman 3.3"
+  },
+  {
+   "slug": "frm-clt",
+   "deck": "formula",
+   "topic_code": "3.3",
+   "front": "Central limit theorem (centrale grænseværdisætning)",
+   "back": "X₁, …, Xₙ i.i.d. with mean μ and SD σ, Sₙ = ΣXᵢ. For large n:\nP(a ≤ (Sₙ − nμ)/(σ√n) ≤ b) ≈ Φ(b) − Φ(a).\nSo Sₙ ≈ N(nμ, nσ²) and X̄ₙ ≈ N(μ, σ²/n), whatever the distribution of the Xᵢ.",
+   "reference": "Pitman 3.3"
+  },
+  {
+   "slug": "frm-variance-sum",
+   "deck": "formula",
+   "topic_code": "6.4",
+   "front": "Variance of a sum Var(X + Y), and of X − Y",
+   "back": "Var(X + Y) = Var(X) + Var(Y) + 2Cov(X, Y).\nVar(X − Y) = Var(X) + Var(Y) − 2Cov(X, Y).\nIf X, Y are independent (or just uncorrelated): Var(X ± Y) = Var(X) + Var(Y). Variances add, SDs do not.",
+   "reference": "Pitman 3.3, 6.4"
+  },
+  {
+   "slug": "frm-variance-sum-n",
+   "deck": "formula",
+   "topic_code": "6.4",
+   "front": "Variance of a sum of n variables",
+   "back": "Var(X₁ + … + Xₙ) = Σᵢ Var(Xᵢ) + 2 Σ_{i<j} Cov(Xᵢ, Xⱼ). For exchangeable variables: n·Var(X₁) + n(n − 1)·Cov(X₁, X₂).",
+   "reference": "Pitman 6.4"
+  },
+  {
+   "slug": "frm-covariance-rules",
+   "deck": "formula",
+   "topic_code": "6.4",
+   "front": "Rules for covariance (bilinearity)",
+   "back": "Cov(X, Y) = Cov(Y, X); Cov(X, X) = Var(X); Cov(X, c) = 0;\nCov(aX + b, cY + d) = ac·Cov(X, Y);\nCov(X + Y, Z) = Cov(X, Z) + Cov(Y, Z);\nCov(ΣaᵢXᵢ, ΣbⱼYⱼ) = ΣΣ aᵢbⱼ Cov(Xᵢ, Yⱼ).",
+   "reference": "Pitman 6.4"
+  },
+  {
+   "slug": "frm-indicator-variance",
+   "deck": "formula",
+   "topic_code": "6.4",
+   "front": "Variance of a count via indicators",
+   "back": "N = Σ I_{Aᵢ}: Var(N) = Σ P(Aᵢ)(1 − P(Aᵢ)) + 2Σ_{i<j} [P(Aᵢ∩Aⱼ) − P(Aᵢ)P(Aⱼ)].\nThe covariance of two indicators is P(Aᵢ∩Aⱼ) − P(Aᵢ)P(Aⱼ).",
+   "reference": "Pitman 6.4"
+  },
+  {
+   "slug": "frm-sample-without-replacement",
+   "deck": "formula",
+   "topic_code": "6.4",
+   "front": "Mean and variance of the sample sum without replacement (finite population correction)",
+   "back": "Sample n without replacement from a population of N values with mean μ and SD σ: E(Sₙ) = nμ, Var(Sₙ) = nσ²·(N − n)/(N − 1). The factor (N − n)/(N − 1) is the finite population correction.",
+   "reference": "Pitman 6.4"
+  },
+  {
+   "slug": "frm-normal-density",
+   "deck": "formula",
+   "topic_code": "4.1",
+   "front": "Normal density (normalfordeling) N(μ, σ²)",
+   "back": "f(x) = (1/(σ√(2π))) · exp(−(x − μ)²/(2σ²)), −∞ < x < ∞. Mean μ, variance σ². Uses ∫ e^(−z²/2) dz = √(2π).",
+   "reference": "Pitman 4.1"
+  },
+  {
+   "slug": "frm-linear-normal",
+   "deck": "formula",
+   "topic_code": "4.1",
+   "front": "Linear function of a normal variable",
+   "back": "If X ~ N(μ, σ²) then aX + b ~ N(aμ + b, a²σ²). In particular X = μ + σZ with Z ~ N(0, 1).",
+   "reference": "Pitman 4.1, 4.4"
+  },
+  {
+   "slug": "frm-sum-normals",
+   "deck": "formula",
+   "topic_code": "5.4",
+   "front": "Sum of independent normal variables",
+   "back": "If X ~ N(μ₁, σ₁²) and Y ~ N(μ₂, σ₂²) are independent: X + Y ~ N(μ₁ + μ₂, σ₁² + σ₂²), and aX + bY ~ N(aμ₁ + bμ₂, a²σ₁² + b²σ₂²). Note X − Y has variance σ₁² + σ₂² (not minus).",
+   "reference": "Pitman 5.3, 5.4"
+  },
+  {
+   "slug": "frm-gamma-function",
+   "deck": "formula",
+   "topic_code": "4.2",
+   "front": "Gamma function Γ(r)",
+   "back": "Γ(r) = ∫₀^∞ x^(r−1) e^(−x) dx. Γ(r + 1) = rΓ(r), Γ(n) = (n − 1)! for integers n ≥ 1, Γ(1) = 1, Γ(1/2) = √π.",
+   "reference": "Pitman 4.2"
+  },
+  {
+   "slug": "frm-exp-integral",
+   "deck": "formula",
+   "topic_code": "4.2",
+   "front": "Useful integral: ∫₀^∞ tⁿ e^(−λt) dt",
+   "back": "∫₀^∞ tⁿ e^(−λt) dt = n! / λ^(n+1) (more generally Γ(n + 1)/λ^(n+1)). Gives E(Tⁿ) = n!/λⁿ for T ~ exponential(λ).",
+   "reference": "Pitman 4.2"
+  },
+  {
+   "slug": "frm-gamma-poisson-link",
+   "deck": "formula",
+   "topic_code": "4.2",
+   "front": "CDF of the r-th arrival time T_r of a Poisson process",
+   "back": "T_r ≤ t ⇔ at least r arrivals in (0, t]. So P(T_r ≤ t) = P(N_t ≥ r) = 1 − Σ_{k=0}^{r−1} e^(−λt)(λt)^k / k!, where N_t ~ Poisson(λt). Avoids integrating the gamma density.",
+   "reference": "Pitman 4.2"
+  },
+  {
+   "slug": "frm-change-of-variable",
+   "deck": "formula",
+   "topic_code": "4.4",
+   "front": "Density of Y = g(X) (change of variable, transformation)",
+   "back": "If g is strictly monotone and differentiable: f_Y(y) = f_X(x) / |g′(x)| evaluated at x = g⁻¹(y), i.e. f_Y(y) = f_X(g⁻¹(y))·|d g⁻¹(y)/dy|.\nIf g is not one-to-one (e.g. Y = X²): sum over all x with g(x) = y.",
+   "reference": "Pitman 4.4"
+  },
+  {
+   "slug": "frm-linear-transformation-density",
+   "deck": "formula",
+   "topic_code": "4.4",
+   "front": "Density of Y = aX + b",
+   "back": "f_Y(y) = (1/|a|) · f_X((y − b)/a). Example: if X is uniform(0, 1), Y = a + (b − a)X is uniform(a, b).",
+   "reference": "Pitman 4.4"
+  },
+  {
+   "slug": "frm-cdf-method",
+   "deck": "formula",
+   "topic_code": "4.4",
+   "front": "CDF method for the distribution of Y = g(X)",
+   "back": "1) Write F_Y(y) = P(g(X) ≤ y) as an event about X (e.g. P(X² ≤ y) = P(−√y ≤ X ≤ √y)).\n2) Compute it with F_X.\n3) Differentiate: f_Y(y) = F_Y′(y). Works also for non-monotone g and for min/max.",
+   "reference": "Pitman 4.4, 4.5"
+  },
+  {
+   "slug": "frm-inverse-cdf",
+   "deck": "formula",
+   "topic_code": "4.5",
+   "front": "Simulation / inverse CDF: F⁻¹(U)",
+   "back": "If U ~ uniform(0, 1) and F is a continuous CDF, X = F⁻¹(U) has CDF F. Conversely F(X) ~ uniform(0, 1). Example: −(ln U)/λ ~ exponential(λ).",
+   "reference": "Pitman 4.5"
+  },
+  {
+   "slug": "frm-max-independent",
+   "deck": "formula",
+   "topic_code": "4.5",
+   "front": "CDF of the maximum of independent variables",
+   "back": "M = max(X₁, …, Xₙ): M ≤ x ⇔ all Xᵢ ≤ x, so F_M(x) = F₁(x)·F₂(x)⋯Fₙ(x). i.i.d.: F_M(x) = F(x)ⁿ, f_M(x) = nF(x)^(n−1) f(x).",
+   "reference": "Pitman 4.5"
+  },
+  {
+   "slug": "frm-min-independent",
+   "deck": "formula",
+   "topic_code": "4.5",
+   "front": "Distribution of the minimum of independent variables",
+   "back": "m = min(X₁, …, Xₙ): m > x ⇔ all Xᵢ > x, so P(m > x) = Π(1 − Fᵢ(x)). i.i.d.: P(m > x) = (1 − F(x))ⁿ, f_m(x) = n(1 − F(x))^(n−1) f(x).",
+   "reference": "Pitman 4.5"
+  },
+  {
+   "slug": "frm-min-exponentials",
+   "deck": "formula",
+   "topic_code": "4.5",
+   "front": "Minimum of independent exponentials (competing exponentials)",
+   "back": "Tᵢ ~ exponential(λᵢ) independent: min(T₁, …, Tₙ) ~ exponential(λ₁ + … + λₙ), and P(Tᵢ is the smallest) = λᵢ / (λ₁ + … + λₙ). In particular P(T₁ < T₂) = λ₁/(λ₁ + λ₂).",
+   "reference": "Pitman 4.5, 5.2"
+  },
+  {
+   "slug": "frm-order-statistic-density",
+   "deck": "formula",
+   "topic_code": "4.6",
+   "front": "Density of the k-th order statistic X₍ₖ₎ of n i.i.d. variables",
+   "back": "f₍ₖ₎(x) = n!/((k − 1)!(n − k)!) · F(x)^(k−1) · (1 − F(x))^(n−k) · f(x).\nFor uniform(0, 1): X₍ₖ₎ ~ beta(k, n − k + 1), E(X₍ₖ₎) = k/(n + 1).",
+   "reference": "Pitman 4.6"
+  },
+  {
+   "slug": "frm-order-statistic-cdf",
+   "deck": "formula",
+   "topic_code": "4.6",
+   "front": "CDF of the k-th order statistic via the binomial",
+   "back": "X₍ₖ₎ ≤ x ⇔ at least k of the n variables are ≤ x. The number ≤ x is binomial(n, F(x)), so P(X₍ₖ₎ ≤ x) = Σ_{j=k}^{n} C(n, j) F(x)^j (1 − F(x))^(n−j).",
+   "reference": "Pitman 4.6"
+  },
+  {
+   "slug": "frm-region-probability",
+   "deck": "formula",
+   "topic_code": "5.2",
+   "front": "Probability of an event about (X, Y) from a joint density",
+   "back": "P((X, Y) ∈ B) = ∬_B f(x, y) dx dy. E.g. P(X < Y) = ∫_{−∞}^{∞} ∫_{−∞}^{y} f(x, y) dx dy. Sketch the region B ∩ support first; it determines the limits.",
+   "reference": "Pitman 5.2"
+  },
+  {
+   "slug": "frm-expectation-two",
+   "deck": "formula",
+   "topic_code": "5.2",
+   "front": "Expectation of g(X, Y) from a joint density",
+   "back": "E[g(X, Y)] = ∬ g(x, y) f(x, y) dx dy (discrete: Σ Σ g(x, y) P(X = x, Y = y)). E.g. E(XY) for Cov.",
+   "reference": "Pitman 5.2, 6.4"
+  },
+  {
+   "slug": "frm-convolution",
+   "deck": "formula",
+   "topic_code": "5.4",
+   "front": "Density of a sum of independent variables (convolution / foldning)",
+   "back": "Z = X + Y with X, Y independent: f_Z(z) = ∫ f_X(x) f_Y(z − x) dx (limits where both densities are positive).\nDiscrete: P(X + Y = k) = Σⱼ P(X = j) P(Y = k − j).",
+   "reference": "Pitman 5.4"
+  },
+  {
+   "slug": "frm-closed-sums",
+   "deck": "formula",
+   "topic_code": "5.4",
+   "front": "Sums of independent variables that stay in the same family",
+   "back": "Poisson(μ₁) + Poisson(μ₂) = Poisson(μ₁ + μ₂).\nbinomial(n, p) + binomial(m, p) = binomial(n + m, p) (same p!).\ngamma(r, λ) + gamma(s, λ) = gamma(r + s, λ) (same rate!); n i.i.d. exponential(λ) sum to gamma(n, λ).\nN(μ₁, σ₁²) + N(μ₂, σ₂²) = N(μ₁ + μ₂, σ₁² + σ₂²).\nAll require independence.",
+   "reference": "Pitman 3.5, 5.4"
+  },
+  {
+   "slug": "frm-uniform-sum",
+   "deck": "formula",
+   "topic_code": "5.4",
+   "front": "Sum of two independent uniform(0, 1) variables",
+   "back": "S = U₁ + U₂ has the triangular density f(s) = s for 0 ≤ s ≤ 1, f(s) = 2 − s for 1 ≤ s ≤ 2. E(S) = 1, Var(S) = 1/6.",
+   "reference": "Pitman 5.4"
+  },
+  {
+   "slug": "frm-rayleigh-chisq",
+   "deck": "formula",
+   "topic_code": "5.3",
+   "front": "Distance from the origin of a point with independent N(0, 1) coordinates",
+   "back": "X, Y i.i.d. N(0, 1), R = √(X² + Y²): P(R > r) = e^(−r²/2), density r·e^(−r²/2) (Rayleigh). R² = X² + Y² ~ exponential(1/2) = chi-square(2), E(R²) = 2. The angle is uniform on (0, 2π), independent of R.",
+   "reference": "Pitman 5.3"
+  },
+  {
+   "slug": "frm-average-conditional-expectation",
+   "deck": "formula",
+   "topic_code": "6.2",
+   "front": "Rule of average conditional expectations (E(Y) = E[E(Y | X)])",
+   "back": "E(Y) = E[E(Y | X)] = Σₓ E(Y | X = x) P(X = x) (discrete) = ∫ E(Y | X = x) f_X(x) dx (continuous). Condition on whatever makes the problem easy (often the first step).",
+   "reference": "Pitman 6.2, 6.3"
+  },
+  {
+   "slug": "frm-variance-decomposition",
+   "deck": "formula",
+   "topic_code": "6.2",
+   "front": "Variance decomposition: Var(Y) = E[Var(Y | X)] + Var(E[Y | X])",
+   "back": "Var(Y) = E[Var(Y | X)] + Var(E[Y | X]): average within-group variance plus variance of the group means.",
+   "reference": "Pitman 6.2 (exercises)"
+  },
+  {
+   "slug": "frm-random-sum",
+   "deck": "formula",
+   "topic_code": "6.2",
+   "front": "Random sum S = X₁ + … + X_N (N random, independent of the i.i.d. Xᵢ)",
+   "back": "E(S) = E(N)·E(X). Var(S) = E(N)·Var(X) + Var(N)·(E X)². If N ~ Poisson(μ) and Xᵢ are Bernoulli(p) indicators, S ~ Poisson(μp).",
+   "reference": "Pitman 6.2"
+  },
+  {
+   "slug": "frm-average-conditional-prob-continuous",
+   "deck": "formula",
+   "topic_code": "6.3",
+   "front": "Rule of average conditional probabilities, continuous X",
+   "back": "P(A) = ∫ P(A | X = x) f_X(x) dx. Example: X ~ uniform(0, 1), given X = x the coin lands heads with probability x: P(heads) = ∫₀¹ x dx = 1/2.",
+   "reference": "Pitman 6.3"
+  },
+  {
+   "slug": "frm-bayes-continuous",
+   "deck": "formula",
+   "topic_code": "6.3",
+   "front": "Bayes' rule for densities (posterior density)",
+   "back": "f_X(x | A) = P(A | X = x) f_X(x) / ∫ P(A | X = u) f_X(u) du. With a density for Y: f_X(x | Y = y) = f_Y(y | X = x) f_X(x) / f_Y(y).",
+   "reference": "Pitman 6.3"
+  },
+  {
+   "slug": "frm-bivariate-normal-conditional",
+   "deck": "formula",
+   "topic_code": "6.5",
+   "front": "Bivariate normal: conditional distribution of Y given X = x",
+   "back": "Y | X = x ~ N( μ_Y + ρ·(σ_Y/σ_X)·(x − μ_X), σ_Y²(1 − ρ²) ). The conditional mean is the regression line; the conditional SD σ_Y√(1 − ρ²) does not depend on x. Standardised: Y* | X* = x ~ N(ρx, 1 − ρ²).",
+   "reference": "Pitman 6.5"
+  },
+  {
+   "slug": "frm-bivariate-normal-construction",
+   "deck": "formula",
+   "topic_code": "6.5",
+   "front": "Constructing standard bivariate normal (X, Y) with correlation ρ",
+   "back": "Take Z, W i.i.d. N(0, 1). Then X = Z and Y = ρZ + √(1 − ρ²)·W are standard normal with Corr(X, Y) = ρ. General means/SDs: μ_X + σ_X X, μ_Y + σ_Y Y. Any linear combination aX + bY is normal with mean aμ_X + bμ_Y and variance a²σ_X² + b²σ_Y² + 2abρσ_Xσ_Y.",
+   "reference": "Pitman 6.5"
+  },
+  {
+   "slug": "frm-poisson-conditional-binomial",
+   "deck": "formula",
+   "topic_code": "4.2",
+   "front": "Poisson process: given N(0, t] = n, how many arrivals in (0, s]?",
+   "back": "For s < t: given N(0, t] = n, the count N(0, s] is binomial(n, s/t) (the n arrival times are i.i.d. uniform on (0, t)). Similarly, X ~ Poisson(μ), Y ~ Poisson(ν) independent: given X + Y = n, X ~ binomial(n, μ/(μ + ν)).",
+   "reference": "Pitman 3.5, 4.2, 6.1"
+  },
+  {
+   "slug": "frm-poisson-thinning",
+   "deck": "formula",
+   "topic_code": "3.5",
+   "front": "Thinning (splitting) a Poisson count",
+   "back": "If N ~ Poisson(μ) and each of the N items is independently of type A with probability p, then the number of type A is Poisson(μp), the number of type B is Poisson(μ(1 − p)), and the two counts are independent.",
+   "reference": "Pitman 3.5 (exercises), 6.2"
+  },
+  {
+   "slug": "dist-bernoulli",
+   "deck": "distribution",
+   "topic_code": "2.1",
+   "front": "Bernoulli(p) distribution",
+   "back": "P(X = 1) = p, P(X = 0) = 1 − p. Support {0, 1}. Mean p, variance p(1 − p). The indicator of one success; a binomial(n, p) is a sum of n independent Bernoulli(p).",
+   "reference": "Pitman 2.1, 3.2"
+  },
+  {
+   "slug": "dist-binomial",
+   "deck": "distribution",
+   "topic_code": "2.1",
+   "front": "Binomial(n, p) distribution (binomialfordeling)",
+   "back": "P(X = k) = C(n, k) p^k (1 − p)^(n−k), k = 0, 1, …, n.\nMean np, variance np(1 − p).\nUse: number of successes in n independent trials with the same success probability p (with replacement / independent).",
+   "reference": "Pitman 2.1, 3.2, 3.3"
+  },
+  {
+   "slug": "dist-hypergeometric",
+   "deck": "distribution",
+   "topic_code": "2.5",
+   "front": "Hypergeometric distribution (hypergeometrisk fordeling)",
+   "back": "Population of N with G good and B = N − G bad; sample n without replacement (uden tilbagelægning). P(g good) = C(G, g)·C(B, n − g) / C(N, n).\nMean n·G/N, variance n·(G/N)(1 − G/N)·(N − n)/(N − 1).\nApproximately binomial(n, G/N) when n is small compared with N.",
+   "reference": "Pitman 2.5, 6.4"
+  },
+  {
+   "slug": "dist-geometric",
+   "deck": "distribution",
+   "topic_code": "3.4",
+   "front": "Geometric(p) distribution (geometrisk fordeling)",
+   "back": "T = number of trials until the first success: P(T = k) = (1 − p)^(k−1) p, k = 1, 2, …; P(T > k) = (1 − p)^k.\nMean 1/p, variance (1 − p)/p².\nVariant: F = T − 1 = failures before the first success, on {0, 1, …}: mean (1 − p)/p, same variance. Memoryless (discrete). Check which version the problem uses.",
+   "reference": "Pitman 3.4"
+  },
+  {
+   "slug": "dist-negative-binomial",
+   "deck": "distribution",
+   "topic_code": "3.4",
+   "front": "Negative binomial distribution (number of trials until the r-th success)",
+   "back": "T_r = trials until the r-th success: P(T_r = k) = C(k − 1, r − 1) p^r (1 − p)^(k−r), k = r, r + 1, ….\nMean r/p, variance r(1 − p)/p². T_r is a sum of r independent geometric(p).\nFailures before the r-th success: F_r = T_r − r, mean r(1 − p)/p.",
+   "reference": "Pitman 3.4"
+  },
+  {
+   "slug": "dist-poisson",
+   "deck": "distribution",
+   "topic_code": "3.5",
+   "front": "Poisson(μ) distribution (Poissonfordeling)",
+   "back": "P(X = k) = e^(−μ) μ^k / k!, k = 0, 1, 2, ….\nMean μ, variance μ (mean = variance), SD √μ.\nUse: counts of rare events in an interval/area with a rate (λ per unit, μ = λ·length); limit of binomial(n, p) with np = μ.",
+   "reference": "Pitman 3.5, 2.4"
+  },
+  {
+   "slug": "dist-discrete-uniform",
+   "deck": "distribution",
+   "topic_code": "3.3",
+   "front": "Discrete uniform distribution on {1, 2, …, n}",
+   "back": "P(X = k) = 1/n, k = 1, …, n. Mean (n + 1)/2, variance (n² − 1)/12. Example: a fair die has mean 3.5 and variance 35/12.",
+   "reference": "Pitman 3.2, 3.3"
+  },
+  {
+   "slug": "dist-uniform",
+   "deck": "distribution",
+   "topic_code": "4.1",
+   "front": "Uniform(a, b) distribution (ligefordeling)",
+   "back": "f(x) = 1/(b − a) for a < x < b, 0 otherwise. F(x) = (x − a)/(b − a) on [a, b].\nMean (a + b)/2, variance (b − a)²/12.\nP(c < X < d) = (d − c)/(b − a) for a ≤ c ≤ d ≤ b. Use: 'chosen at random' in an interval.",
+   "reference": "Pitman 4.1"
+  },
+  {
+   "slug": "dist-normal",
+   "deck": "distribution",
+   "topic_code": "4.1",
+   "front": "Normal(μ, σ²) distribution (normalfordeling)",
+   "back": "f(x) = (1/(σ√(2π))) e^(−(x − μ)²/(2σ²)), −∞ < x < ∞. Mean μ, variance σ².\nP(a < X < b) = Φ((b − μ)/σ) − Φ((a − μ)/σ).\nUse: measurement errors, heights; sums/averages of many i.i.d. terms (CLT); approximation to binomial and Poisson with large variance.",
+   "reference": "Pitman 4.1, 2.2"
+  },
+  {
+   "slug": "dist-exponential",
+   "deck": "distribution",
+   "topic_code": "4.2",
+   "front": "Exponential(λ) distribution (eksponentialfordeling), rate λ as in Pitman",
+   "back": "f(t) = λe^(−λt), t ≥ 0. F(t) = 1 − e^(−λt), P(T > t) = e^(−λt).\nMean 1/λ, variance 1/λ², SD 1/λ. Median (ln 2)/λ.\nMemoryless: P(T > s + t | T > s) = P(T > t). Constant hazard rate λ.\nUse: waiting time (ventetid) until the first event of a Poisson process, lifetimes without ageing.\nCAUTION: the 02402 formula sheet parameterises by β = mean = 1/λ, f(t) = (1/β)e^(−t/β). 'Rate 2' means λ = 2, mean 1/2; 'mean 2' means λ = 1/2.",
+   "reference": "Pitman 4.2"
+  },
+  {
+   "slug": "dist-gamma",
+   "deck": "distribution",
+   "topic_code": "4.2",
+   "front": "Gamma(r, λ) distribution (gammafordeling), rate λ",
+   "back": "f(t) = λ^r t^(r−1) e^(−λt) / Γ(r), t > 0 (Γ(r) = (r − 1)! for integer r).\nMean r/λ, variance r/λ².\nUse: sum of r independent exponential(λ) times; time of the r-th arrival of a Poisson process with rate λ. gamma(1, λ) = exponential(λ).",
+   "reference": "Pitman 4.2"
+  },
+  {
+   "slug": "dist-beta",
+   "deck": "distribution",
+   "topic_code": "4.6",
+   "front": "Beta(r, s) distribution (betafordeling)",
+   "back": "f(x) = x^(r−1)(1 − x)^(s−1) / B(r, s) on 0 < x < 1, with B(r, s) = Γ(r)Γ(s)/Γ(r + s) = (r − 1)!(s − 1)!/(r + s − 1)! for integers.\nMean r/(r + s), variance rs/((r + s)²(r + s + 1)).\nUse: k-th order statistic of n i.i.d. uniform(0, 1) is beta(k, n − k + 1). beta(1, 1) = uniform(0, 1).",
+   "reference": "Pitman 4.6"
+  },
+  {
+   "slug": "dist-max-uniform",
+   "deck": "distribution",
+   "topic_code": "4.5",
+   "front": "Max and min of n i.i.d. uniform(0, 1)",
+   "back": "Max M: F(x) = xⁿ, f(x) = n x^(n−1), E(M) = n/(n + 1).\nMin m: P(m > x) = (1 − x)ⁿ, f(x) = n(1 − x)^(n−1), E(m) = 1/(n + 1).\n(beta(n, 1) and beta(1, n)).",
+   "reference": "Pitman 4.5, 4.6"
+  },
+  {
+   "slug": "dist-cauchy",
+   "deck": "distribution",
+   "topic_code": "4.4",
+   "front": "Cauchy distribution (tangent of a uniform angle)",
+   "back": "If Θ ~ uniform(−π/2, π/2), X = tan Θ has density f(x) = 1/(π(1 + x²)), −∞ < x < ∞, CDF 1/2 + arctan(x)/π. It has no mean (E|X| = ∞), so no variance; the LLN and CLT do not apply.",
+   "reference": "Pitman 4.4"
+  },
+  {
+   "slug": "dist-rayleigh",
+   "deck": "distribution",
+   "topic_code": "5.3",
+   "front": "Rayleigh distribution",
+   "back": "f(r) = r e^(−r²/2), r > 0; P(R > r) = e^(−r²/2). Mean √(π/2) ≈ 1.25, E(R²) = 2.\nUse: distance from the origin of (X, Y) with X, Y i.i.d. N(0, 1).",
+   "reference": "Pitman 5.3"
+  },
+  {
+   "slug": "dist-chi-square",
+   "deck": "distribution",
+   "topic_code": "5.3",
+   "front": "Chi-square distribution with n degrees of freedom (χ²)",
+   "back": "χ²ₙ = Z₁² + … + Zₙ² with Zᵢ i.i.d. N(0, 1). It is gamma(n/2, 1/2) (rate 1/2): mean n, variance 2n. χ²₂ = exponential(1/2). Z² for one standard normal is gamma(1/2, 1/2).",
+   "reference": "Pitman 5.3"
+  },
+  {
+   "slug": "dist-multinomial",
+   "deck": "distribution",
+   "topic_code": "2",
+   "front": "Multinomial distribution",
+   "back": "n independent trials, each with outcome type i with probability pᵢ (Σpᵢ = 1). Counts (N₁, …, N_m): P(N₁ = k₁, …, N_m = k_m) = n!/(k₁!⋯k_m!) p₁^k₁⋯p_m^k_m. Each Nᵢ ~ binomial(n, pᵢ); Cov(Nᵢ, Nⱼ) = −n pᵢ pⱼ for i ≠ j.",
+   "reference": "Pitman ch. 2, 6.4"
+  },
+  {
+   "slug": "dist-bivariate-normal",
+   "deck": "distribution",
+   "topic_code": "6.5",
+   "front": "Bivariate normal distribution (todimensional normalfordeling)",
+   "back": "Parameters μ_X, μ_Y, σ_X, σ_Y, ρ. Joint density\nf(x, y) = 1/(2πσ_Xσ_Y√(1 − ρ²)) · exp(−[u² − 2ρuv + v²]/(2(1 − ρ²))), u = (x − μ_X)/σ_X, v = (y − μ_Y)/σ_Y.\nMarginals are N(μ_X, σ_X²), N(μ_Y, σ_Y²); ρ = Corr(X, Y); uncorrelated ⇔ independent; linear combinations are normal.",
+   "reference": "Pitman 6.5"
+  },
+  {
+   "slug": "dist-uniform-disc",
+   "deck": "distribution",
+   "topic_code": "5.1",
+   "front": "Uniform distribution on the unit disc",
+   "back": "Joint density 1/π on x² + y² ≤ 1. Marginal f_X(x) = (2/π)√(1 − x²) on (−1, 1), not uniform. The distance R from the centre has P(R ≤ r) = r², density 2r on (0, 1), E(R) = 2/3. X and Y are uncorrelated but dependent.",
+   "reference": "Pitman 5.1, 5.2"
+  },
+  {
+   "slug": "dist-poisson-process-times",
+   "deck": "distribution",
+   "topic_code": "4.2",
+   "front": "Distributions in a Poisson process with rate λ",
+   "back": "Count in an interval of length t: Poisson(λt) (mean λt).\nTime until the first arrival and each inter-arrival time: exponential(λ), mean 1/λ.\nTime of the r-th arrival: gamma(r, λ), mean r/λ, variance r/λ².\nGiven n arrivals in (0, t], their times are like n i.i.d. uniform(0, t) sorted.",
+   "reference": "Pitman 4.2"
+  },
+  {
+   "slug": "rec-exponential",
+   "deck": "recognition",
+   "topic_code": "4.2",
+   "front": "The problem says: 'time until the first event', 'ventetid', 'levetid', 'memoryless', 'constant failure rate', 'eksponentialfordelt'. Think …?",
+   "back": "→ exponential(λ). P(T > t) = e^(−λt), mean 1/λ.\nMethod: identify the RATE λ (per hour, per day). If the text gives the mean (middelværdi) m, then λ = 1/m. Use memorylessness for 'given it has already lasted s'.",
+   "reference": "Pitman 4.2"
+  },
+  {
+   "slug": "rec-binomial",
+   "deck": "recognition",
+   "topic_code": "2.1",
+   "front": "The problem says: 'number of successes in n independent trials', 'n items, each defective with probability p', 'with replacement'. Think …?",
+   "back": "→ binomial(n, p). P(k) = C(n, k)p^k(1 − p)^(n−k), mean np, variance np(1 − p).\nCheck: fixed n, independent trials, same p. If n is large use a normal approximation (with ±½) or Poisson (p small).",
+   "reference": "Pitman 2.1"
+  },
+  {
+   "slug": "rec-poisson",
+   "deck": "recognition",
+   "topic_code": "3.5",
+   "front": "The problem says: 'rare events', 'on average λ per hour/km/page', 'antal … pr. time', 'counts in an interval'. Think …?",
+   "back": "→ Poisson(μ) with μ = rate × length of the interval. P(k) = e^(−μ)μ^k/k!, mean = variance = μ.\nIndependent Poisson counts add: Poisson(μ₁) + Poisson(μ₂) = Poisson(μ₁ + μ₂).",
+   "reference": "Pitman 3.5, 2.4"
+  },
+  {
+   "slug": "rec-max-min",
+   "deck": "recognition",
+   "topic_code": "4.5",
+   "front": "The problem says: 'the largest/smallest of', 'the first of n components to fail', 'system fails when all/any component fails'. Think …?",
+   "back": "→ CDF product method.\nmax ≤ x ⇔ all ≤ x: F_max(x) = Π Fᵢ(x) (parallel system lifetime).\nmin > x ⇔ all > x: P(min > x) = Π(1 − Fᵢ(x)) (series system lifetime).\nFor exponentials, min ~ exponential(Σλᵢ).",
+   "reference": "Pitman 4.5"
+  },
+  {
+   "slug": "rec-clt",
+   "deck": "recognition",
+   "topic_code": "3.3",
+   "front": "The problem says: 'sum or average of many (n = 50, 100, …) independent identically distributed quantities', 'approximately', 'tilnærmelsesvis'. Think …?",
+   "back": "→ Central limit theorem: Sₙ ≈ N(nμ, nσ²), X̄ ≈ N(μ, σ²/n).\nMethod: find μ and σ of ONE term, then standardise: P(Sₙ ≤ s) ≈ Φ((s − nμ)/(σ√n)). For integer-valued sums use the continuity correction.",
+   "reference": "Pitman 3.3"
+  },
+  {
+   "slug": "rec-hypergeometric",
+   "deck": "recognition",
+   "topic_code": "2.5",
+   "front": "The problem says: 'drawing without replacement', 'uden tilbagelægning', 'a sample of n from a lot of N containing G defective', 'a hand of cards'. Think …?",
+   "back": "→ hypergeometric: P(g good) = C(G, g)C(N − G, n − g)/C(N, n), mean nG/N.\nWith replacement (med tilbagelægning) it would be binomial(n, G/N) instead.",
+   "reference": "Pitman 2.5"
+  },
+  {
+   "slug": "rec-bayes",
+   "deck": "recognition",
+   "topic_code": "1.5",
+   "front": "The problem gives P(B|A) (e.g. test accuracy, P(positive | ill)) and asks for P(A|B) (P(ill | positive)). Think …?",
+   "back": "→ Bayes' rule. P(A|B) = P(B|A)P(A) / [P(B|A)P(A) + P(B|Aᶜ)P(Aᶜ)].\nMethod: draw a tree: first the 'cause' (prior), then the observed event; the denominator is the total probability of the observation.",
+   "reference": "Pitman 1.5"
+  },
+  {
+   "slug": "rec-at-least-one",
+   "deck": "recognition",
+   "topic_code": "1.6",
+   "front": "The problem says: 'at least one', 'mindst én', 'not all … fail'. Think …?",
+   "back": "→ Complement: P(at least one) = 1 − P(none). For independent events: 1 − Π(1 − pᵢ). Avoid adding probabilities of overlapping events.",
+   "reference": "Pitman 1.3, 1.6"
+  },
+  {
+   "slug": "rec-union-overlap",
+   "deck": "recognition",
+   "topic_code": "1.3",
+   "front": "The problem asks for P(A or B) / 'mindst én af' and the events can happen together. Think …?",
+   "back": "→ Inclusion–exclusion: P(A∪B) = P(A) + P(B) − P(A∩B) (three events: + singles − pairs + triple). If A, B independent: P(A∩B) = P(A)P(B).",
+   "reference": "Pitman 1.3"
+  },
+  {
+   "slug": "rec-total-probability",
+   "deck": "recognition",
+   "topic_code": "1.4",
+   "front": "The probability of an event depends on which of several cases/'urns'/machines occurred, and the case probabilities are given. Think …?",
+   "back": "→ Rule of average conditional probabilities: P(A) = Σ P(A | caseᵢ)P(caseᵢ). If the question then asks which case it came from, follow with Bayes' rule.",
+   "reference": "Pitman 1.4"
+  },
+  {
+   "slug": "rec-geometric",
+   "deck": "recognition",
+   "topic_code": "3.4",
+   "front": "The problem says: 'number of trials/attempts until the first success', 'how many times must you roll until a six'. Think …?",
+   "back": "→ geometric(p) on {1, 2, …}: P(T = k) = (1 − p)^(k−1)p, P(T > k) = (1 − p)^k, mean 1/p, variance (1 − p)/p². Check whether the count includes the success (trials) or not (failures).",
+   "reference": "Pitman 3.4"
+  },
+  {
+   "slug": "rec-negative-binomial",
+   "deck": "recognition",
+   "topic_code": "3.4",
+   "front": "The problem says: 'number of trials until the r-th success', 'until the 3rd six'. Think …?",
+   "back": "→ negative binomial: P(T_r = k) = C(k − 1, r − 1)p^r(1 − p)^(k−r), mean r/p, variance r(1 − p)/p². Last trial must be a success: choose positions of the other r − 1 successes among the first k − 1.",
+   "reference": "Pitman 3.4"
+  },
+  {
+   "slug": "rec-gamma",
+   "deck": "recognition",
+   "topic_code": "4.2",
+   "front": "The problem says: 'time until the r-th event/arrival', 'sum of r independent exponential waiting times', 'tid til 3. kunde'. Think …?",
+   "back": "→ gamma(r, λ): mean r/λ, variance r/λ². For probabilities use P(T_r ≤ t) = P(Poisson(λt) ≥ r) instead of integrating the density.",
+   "reference": "Pitman 4.2"
+  },
+  {
+   "slug": "rec-uniform",
+   "deck": "recognition",
+   "topic_code": "4.1",
+   "front": "The problem says: 'chosen uniformly at random in [a, b]', 'tilfældigt punkt', 'a random point in a square/triangle/disc'. Think …?",
+   "back": "→ uniform distribution: probability = length ratio (1D) or area ratio (2D): P(A) = area(A)/area(region). Draw the region and compute areas geometrically where possible.",
+   "reference": "Pitman 4.1, 5.1"
+  },
+  {
+   "slug": "rec-poisson-approx",
+   "deck": "recognition",
+   "topic_code": "2.4",
+   "front": "Binomial with n large and p small (e.g. n = 1000, p = 0.002), asked for P(X = k) or P(X ≤ 2). Think …?",
+   "back": "→ Poisson approximation with μ = np: P(X = k) ≈ e^(−μ)μ^k/k!. (Normal approximation is poor here because the distribution is skewed.)",
+   "reference": "Pitman 2.4"
+  },
+  {
+   "slug": "rec-normal-approx",
+   "deck": "recognition",
+   "topic_code": "2.2",
+   "front": "Binomial with n large and np(1 − p) not small (e.g. n = 400, p = 1/2), asked for a range of counts. Think …?",
+   "back": "→ Normal approximation with continuity correction: μ = np, σ = √(np(1 − p)), P(a ≤ X ≤ b) ≈ Φ((b + ½ − μ)/σ) − Φ((a − ½ − μ)/σ). Watch strict vs non-strict inequalities: P(X < b) = P(X ≤ b − 1).",
+   "reference": "Pitman 2.2"
+  },
+  {
+   "slug": "rec-change-of-variable",
+   "deck": "recognition",
+   "topic_code": "4.4",
+   "front": "The problem gives the density of X and asks for the density (tæthed) or distribution of Y = g(X) (e.g. Y = X², Y = e^X, Y = 1/X, area of a circle with random radius). Think …?",
+   "back": "→ Change of variable: f_Y(y) = f_X(x)/|g′(x)| at x = g⁻¹(y) for monotone g; or the CDF method F_Y(y) = P(g(X) ≤ y), then differentiate. Find the new support first.",
+   "reference": "Pitman 4.4"
+  },
+  {
+   "slug": "rec-indicators",
+   "deck": "recognition",
+   "topic_code": "3.2",
+   "front": "The problem asks for the expected number of something complicated: 'expected number of matches/empty boxes/pairs/runs'. Think …?",
+   "back": "→ Method of indicators: write the count as N = Σ I_{Aᵢ}, then E(N) = Σ P(Aᵢ), no independence needed. Example: expected number of fixed points of a random permutation is n·(1/n) = 1.",
+   "reference": "Pitman 3.2"
+  },
+  {
+   "slug": "rec-indicator-variance",
+   "deck": "recognition",
+   "topic_code": "6.4",
+   "front": "The problem asks for the variance of a count of dependent events (e.g. number of matches, number of colours missing). Think …?",
+   "back": "→ Indicators plus covariances: Var(N) = Σ Var(Iᵢ) + 2Σ_{i<j} Cov(Iᵢ, Iⱼ), with Cov(Iᵢ, Iⱼ) = P(Aᵢ∩Aⱼ) − P(Aᵢ)P(Aⱼ). Often by symmetry: n·p(1 − p) + n(n − 1)(p₂ − p²).",
+   "reference": "Pitman 6.4"
+  },
+  {
+   "slug": "rec-conditioning",
+   "deck": "recognition",
+   "topic_code": "6.2",
+   "front": "The problem says: 'given X = x, Y has distribution …' (e.g. X is random, then Y ~ binomial(X, p) or Poisson(X)) and asks for E(Y) or P(Y = k). Think …?",
+   "back": "→ Condition on X: E(Y) = E[E(Y | X)], P(Y = k) = Σ P(Y = k | X = x)P(X = x) (or ∫ … f_X(x) dx). Var(Y) = E[Var(Y | X)] + Var(E[Y | X]).",
+   "reference": "Pitman 6.2, 6.3"
+  },
+  {
+   "slug": "rec-joint-region",
+   "deck": "recognition",
+   "topic_code": "5.2",
+   "front": "The problem gives a joint density f(x, y) (simultan tæthed) and asks for P(X < Y), P(X + Y ≤ z), P(Y > 2X). Think …?",
+   "back": "→ Integrate f over the region: P(B) = ∬_B f. Method: sketch the support and the region, choose the order of integration, write the limits. For uniform densities just compute areas.",
+   "reference": "Pitman 5.2"
+  },
+  {
+   "slug": "rec-independence-check",
+   "deck": "recognition",
+   "topic_code": "5.2",
+   "front": "The problem asks 'are X and Y independent?' given a joint density or joint table. Think …?",
+   "back": "→ Check f(x, y) = f_X(x)f_Y(y) everywhere (table: every cell = row sum × column sum). Shortcut: density must factor as g(x)h(y) on a rectangular support; one cell or one region failing is enough to show dependence.",
+   "reference": "Pitman 3.1, 5.2"
+  },
+  {
+   "slug": "rec-convolution",
+   "deck": "recognition",
+   "topic_code": "5.4",
+   "front": "The problem asks for the distribution of X + Y (sum) for independent X and Y. Think …?",
+   "back": "→ First check for a known family: Poisson + Poisson, binomial + binomial (same p), gamma + gamma (same λ), normal + normal. Otherwise convolution f_{X+Y}(z) = ∫ f_X(x)f_Y(z − x) dx, or the CDF method P(X + Y ≤ z) = ∬_{x+y≤z} f.",
+   "reference": "Pitman 5.4"
+  },
+  {
+   "slug": "rec-covariance-table",
+   "deck": "recognition",
+   "topic_code": "6.4",
+   "front": "The problem gives a joint table P(X = x, Y = y) and asks for Cov(X, Y) or Corr(X, Y). Think …?",
+   "back": "→ Compute E(X), E(Y) from the marginals, E(XY) = Σ Σ xy P(x, y); Cov = E(XY) − E(X)E(Y); ρ = Cov/(SD(X)SD(Y)) with Var from E(X²) − (E X)².",
+   "reference": "Pitman 6.4"
+  },
+  {
+   "slug": "rec-normal-standardise",
+   "deck": "recognition",
+   "topic_code": "4.1",
+   "front": "The problem says 'normalfordelt med middelværdi μ og spredning/varians …' and asks for a probability or a value exceeded with probability p. Think …?",
+   "back": "→ Standardise: P(X ≤ x) = Φ((x − μ)/σ). For a quantile solve Φ(z) = p and take x = μ + σz. Read carefully whether the text gives the variance σ² or the SD σ.",
+   "reference": "Pitman 4.1"
+  },
+  {
+   "slug": "rec-markov-chebyshev",
+   "deck": "recognition",
+   "topic_code": "3.3",
+   "front": "The problem asks for a bound ('at most', 'højst', 'upper bound') on a probability and gives only the mean (and maybe the SD), not the distribution. Think …?",
+   "back": "→ Only the mean and X ≥ 0: Markov P(X ≥ a) ≤ E(X)/a.\nMean and SD: Chebyshev P(|X − μ| ≥ kσ) ≤ 1/k².",
+   "reference": "Pitman 3.2, 3.3"
+  },
+  {
+   "slug": "rec-competing-exponentials",
+   "deck": "recognition",
+   "topic_code": "4.5",
+   "front": "The problem says: 'which happens first', 'two independent exponential lifetimes/servers, which finishes first', 'the first of several clocks to ring'. Think …?",
+   "back": "→ Competing exponentials: P(T₁ < T₂) = λ₁/(λ₁ + λ₂); time of the first event min ~ exponential(λ₁ + λ₂). By memorylessness the race starts afresh after each event.",
+   "reference": "Pitman 4.5, 5.2"
+  },
+  {
+   "slug": "rec-memoryless",
+   "deck": "recognition",
+   "topic_code": "4.2",
+   "front": "The problem says: 'given that it has already lasted/waited s, find the probability it lasts at least t more'. Think …?",
+   "back": "→ If exponential: memoryless, P(T > s + t | T > s) = P(T > t) = e^(−λt), and the expected remaining time is still 1/λ. For other distributions compute P(T > s + t)/P(T > s) directly.",
+   "reference": "Pitman 4.2"
+  },
+  {
+   "slug": "rec-order-statistic",
+   "deck": "recognition",
+   "topic_code": "4.6",
+   "front": "The problem says: 'the k-th smallest of n i.i.d. values', 'the median of 5 random numbers', 'the second component to fail'. Think …?",
+   "back": "→ Order statistics: f₍ₖ₎(x) = n!/((k − 1)!(n − k)!) F^(k−1)(1 − F)^(n−k) f. Uniform(0, 1) → beta(k, n − k + 1), mean k/(n + 1). Or: P(X₍ₖ₎ ≤ x) = P(binomial(n, F(x)) ≥ k).",
+   "reference": "Pitman 4.6"
+  },
+  {
+   "slug": "rec-hazard",
+   "deck": "recognition",
+   "topic_code": "4.3",
+   "front": "The problem gives a hazard/failure rate λ(t) (fx λ(t) = 2t) and asks for survival or density. Think …?",
+   "back": "→ G(t) = P(T > t) = exp(−∫₀^t λ(u) du), f(t) = λ(t)G(t). Constant λ(t) = λ gives exponential(λ).",
+   "reference": "Pitman 4.3"
+  },
+  {
+   "slug": "rec-bivariate-normal",
+   "deck": "recognition",
+   "topic_code": "6.5",
+   "front": "The problem says X and Y are (bivariate) normal with correlation ρ and asks about Y given X = x, or about aX + bY. Think …?",
+   "back": "→ Y | X = x ~ N(μ_Y + ρσ_Y(x − μ_X)/σ_X, σ_Y²(1 − ρ²)). aX + bY is normal with variance a²σ_X² + b²σ_Y² + 2abρσ_Xσ_Y. Uncorrelated bivariate normals are independent.",
+   "reference": "Pitman 6.5"
+  },
+  {
+   "slug": "rec-poisson-given-total",
+   "deck": "recognition",
+   "topic_code": "4.2",
+   "front": "The problem says: 'given that n events occurred in [0, t], find the probability that k occurred in [0, s]' or 'given the total of two Poisson counts'. Think …?",
+   "back": "→ Binomial conditional: N(0, s] | N(0, t] = n ~ binomial(n, s/t). For independent Poisson(μ), Poisson(ν): X | X + Y = n ~ binomial(n, μ/(μ + ν)).",
+   "reference": "Pitman 4.2, 6.1"
+  },
+  {
+   "slug": "rec-thinning",
+   "deck": "recognition",
+   "topic_code": "3.5",
+   "front": "The problem says: 'customers arrive as a Poisson process/count, each independently buys with probability p'. Think …?",
+   "back": "→ Thinning: number who buy ~ Poisson(μp), number who don't ~ Poisson(μ(1 − p)), and the two counts are independent. In a Poisson process: a Poisson process with rate λp.",
+   "reference": "Pitman 3.5, 6.2"
+  },
+  {
+   "slug": "rec-random-sum",
+   "deck": "recognition",
+   "topic_code": "6.2",
+   "front": "The problem says: 'a random number N of customers each spends an amount X', 'total of a random number of terms'. Think …?",
+   "back": "→ Random sum S = X₁ + … + X_N: E(S) = E(N)E(X), Var(S) = E(N)Var(X) + Var(N)(E X)². Derived by conditioning on N.",
+   "reference": "Pitman 6.2"
+  },
+  {
+   "slug": "rec-sample-mean",
+   "deck": "recognition",
+   "topic_code": "3.3",
+   "front": "The problem says: 'gennemsnittet af n uafhængige målinger', 'the average of n measurements'. Think …?",
+   "back": "→ X̄ has mean μ and SD σ/√n. If the measurements are normal, X̄ is exactly N(μ, σ²/n); otherwise approximately normal for large n (CLT).",
+   "reference": "Pitman 3.3"
+  },
+  {
+   "slug": "rec-symmetry",
+   "deck": "recognition",
+   "topic_code": "3.6",
+   "front": "The problem asks for the probability that the k-th card/draw (not the first) has some property, drawing without replacement. Think …?",
+   "back": "→ Symmetry: the k-th draw has the same distribution as the first. P(10th card is a heart) = 13/52. Similarly any two draws behave like the first two.",
+   "reference": "Pitman 3.6"
+  },
+  {
+   "slug": "rec-normal-coordinates",
+   "deck": "recognition",
+   "topic_code": "5.3",
+   "front": "The problem says: 'X and Y are independent standard normal; find the distribution of √(X² + Y²) or X² + Y², or the probability the point lies in a disc'. Think …?",
+   "back": "→ Rotational symmetry: R = √(X² + Y²) is Rayleigh, P(R > r) = e^(−r²/2); X² + Y² ~ exponential(1/2); the angle is uniform. Sum of n squares of standard normals is chi-square(n).",
+   "reference": "Pitman 5.3"
+  },
+  {
+   "slug": "rec-conditioned-sample-space",
+   "deck": "recognition",
+   "topic_code": "1.4",
+   "front": "The problem says: 'given that at least one of the children is a boy / at least one die shows a six, find the probability that …'. Think …?",
+   "back": "→ Conditional probability on the reduced outcome space: P(A | B) = P(A∩B)/P(B). List the equally likely outcomes in B. (Two children, at least one boy: P(two boys) = 1/3, not 1/2.)",
+   "reference": "Pitman 1.4"
+  },
+  {
+   "slug": "rec-cdf-given",
+   "deck": "recognition",
+   "topic_code": "4.5",
+   "front": "The problem gives the fordelingsfunktion F(x) and asks for a density, a probability or the median. Think …?",
+   "back": "→ f(x) = F′(x); P(a < X ≤ b) = F(b) − F(a); P(X > x) = 1 − F(x); median solves F(m) = 1/2. Check F(−∞) = 0, F(∞) = 1 to find unknown constants.",
+   "reference": "Pitman 4.5"
+  },
+  {
+   "slug": "rec-density-constant",
+   "deck": "recognition",
+   "topic_code": "4.1",
+   "front": "The problem says: 'f(x) = c·g(x) is a density, find c'. Think …?",
+   "back": "→ Use ∫ f = 1: c = 1/∫ g(x) dx over the support (for joint densities ∬). Recognise known shapes to skip the integral: c·x^(r−1)e^(−λx) is gamma(r, λ) with c = λ^r/Γ(r).",
+   "reference": "Pitman 4.1, 5.2"
+  }
+ ]
+}
