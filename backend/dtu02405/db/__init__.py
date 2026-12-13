@@ -6,12 +6,13 @@ import sqlite3
 from importlib import resources
 from pathlib import Path
 
-SCHEMA_VERSION = 3
+SCHEMA_VERSION = 4
 
 # On every upgrade schema.sql is re-applied (it only uses CREATE ... IF NOT EXISTS),
-# then the numbered migrations above the stored version run in order. Version 2 is
-# left to the learning-mode branch, which bumps it with new tables in schema.sql.
-MIGRATIONS = {3: "migrations/003_taxonomy.sql"}
+# then the numbered migrations above the stored version run in order. Version 2 added
+# the learning-mode tables to schema.sql; version 4 re-applies them for libraries
+# that reached version 3 without them.
+MIGRATIONS = {3: "migrations/003_taxonomy.sql", 4: "migrations/004_learning_mode.sql"}
 
 
 def connect(path: Path | str) -> sqlite3.Connection:

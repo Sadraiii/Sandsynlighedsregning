@@ -36,6 +36,18 @@ imported for a question, it says so.
 See [docs/ROADMAP.md](docs/ROADMAP.md) for what comes next (problem solver,
 formula reference, learning mode, OCR, semantic search).
 
+## Quick start: double-click `run.bat`
+
+With Python 3.11+ and Node.js installed, double-click `run.bat` in the repository
+folder. The first run (needs internet) creates `backend\.venv`, installs the
+Python and npm packages, imports the course files from
+`Documents\DTU-02405\sources`, downloads the search model and builds the index.
+Every later run just starts the backend and opens the app in your browser at
+http://127.0.0.1:5173, fully offline.
+
+Options: `run.bat -Desktop` (Tauri window, needs Rust), `run.bat -Sources <folder>`
+(other import folder), `run.bat -Reimport` (import new files again).
+
 ## Install (Windows, no Python needed)
 
 Download the installer from GitHub Actions: **Actions > Windows installer >**
