@@ -1,0 +1,2816 @@
+[
+ {
+  "id": "c001",
+  "lang": "da",
+  "problem_text": "Der kastes to almindelige terninger.",
+  "stem_text": "Hvad er sandsynligheden for at summen af øjnene er 8?",
+  "options": [
+   "1/6",
+   "5/36",
+   "1/9",
+   "7/36",
+   "1/12"
+  ],
+  "section": "1.1",
+  "acceptable": [],
+  "problem_type": "1.1.count_ratio",
+  "distributions": [
+   "discrete_uniform"
+  ],
+  "note": "Equally likely outcomes, count favourable over 36."
+ },
+ {
+  "id": "c002",
+  "lang": "en",
+  "problem_text": "At a race track the odds against a certain horse winning are quoted as 4 to 1.",
+  "stem_text": "What is the probability that the horse wins, if the odds are taken as fair odds?",
+  "options": [
+   "0.20",
+   "0.25",
+   "0.75",
+   "0.80",
+   "0.40"
+  ],
+  "section": "1.1",
+  "acceptable": [],
+  "problem_type": "1.1.odds",
+  "distributions": [],
+  "note": "Converting odds to probability is taught in 1.1."
+ },
+ {
+  "id": "c003",
+  "lang": "da",
+  "problem_text": "Et kort trækkes tilfældigt fra et almindeligt spil kort med 52 kort.",
+  "stem_text": "Hvad er sandsynligheden for at kortet er et billedkort (knægt, dame eller konge) eller et es?",
+  "options": [
+   "4/13",
+   "3/13",
+   "1/4",
+   "16/52+4/52",
+   "1/13"
+  ],
+  "section": "1.1",
+  "acceptable": [
+   "1.3"
+  ],
+  "problem_type": "1.1.count_ratio",
+  "distributions": [
+   "discrete_uniform"
+  ],
+  "note": "Simple count of 16 favourable cards; disjoint union is trivial."
+ },
+ {
+  "id": "c004",
+  "lang": "da",
+  "problem_text": "En mønt, der ikke nødvendigvis er symmetrisk, kastes et meget stort antal gange. Efter 10.000 kast er andelen af plat 0.312.",
+  "stem_text": "Hvilket af følgende er det bedste skøn over sandsynligheden for plat i et enkelt kast?",
+  "options": [
+   "0.5",
+   "0.312",
+   "0.688",
+   "3.12",
+   "Kan ikke bestemmes"
+  ],
+  "section": "1.2",
+  "acceptable": [],
+  "problem_type": "1.2.relative_frequency",
+  "distributions": [],
+  "note": "Frequency interpretation of probability."
+ },
+ {
+  "id": "c005",
+  "lang": "en",
+  "problem_text": "A weather service states that the probability of rain tomorrow is 30%.",
+  "stem_text": "Under the frequency interpretation, which statement is correct?",
+  "options": [
+   "It will rain 30% of tomorrow",
+   "On about 30% of days with this forecast it rains",
+   "30% of the area gets rain",
+   "It rains with certainty if humidity exceeds 30%",
+   "None of the above"
+  ],
+  "section": "1.2",
+  "acceptable": [],
+  "problem_type": "1.2.relative_frequency",
+  "distributions": [],
+  "note": "Asks for the meaning of probability as long-run frequency."
+ },
+ {
+  "id": "c006",
+  "lang": "da",
+  "problem_text": "En maskine producerer emner, og det oplyses at sandsynligheden for at et emne er fejlbehæftet er 0.02.",
+  "stem_text": "Hvor mange fejlbehæftede emner vil man i det lange løb forvente blandt 5000 producerede emner, fortolket som relativ hyppighed?",
+  "options": [
+   "20",
+   "50",
+   "100",
+   "200",
+   "2"
+  ],
+  "section": "1.2",
+  "acceptable": [
+   "3.2"
+  ],
+  "problem_type": "1.2.relative_frequency",
+  "distributions": [],
+  "note": "Long-run proportion times count; could be read as an expectation."
+ },
+ {
+  "id": "c007",
+  "lang": "da",
+  "problem_text": "Lad A og B være hændelser med P(A) = 0.5, P(B) = 0.4 og P(A ∩ B) = 0.1.",
+  "stem_text": "Find P(A ∪ B).",
+  "options": [
+   "0.9",
+   "0.8",
+   "0.7",
+   "0.6",
+   "0.2"
+  ],
+  "section": "1.3",
+  "acceptable": [],
+  "problem_type": "1.3.union_from_parts",
+  "distributions": [],
+  "note": "Inclusion-exclusion for two events."
+ },
+ {
+  "id": "c008",
+  "lang": "en",
+  "problem_text": "For two events A and B it is given that P(A) = 0.3, P(B) = 0.6 and P(A ∪ B) = 0.7.",
+  "stem_text": "Find P(A ∩ B c ).",
+  "options": [
+   "0.1",
+   "0.2",
+   "0.3",
+   "0.4",
+   "0.5"
+  ],
+  "section": "1.3",
+  "acceptable": [],
+  "problem_type": "1.3.union_from_parts",
+  "distributions": [],
+  "note": "Hard: garbled complement superscript; pure axioms arithmetic."
+ },
+ {
+  "id": "c009",
+  "lang": "da",
+  "problem_text": "På en årgang følger 60% af de studerende kursus A, 50% følger kursus B og 40% følger kursus C. 30% følger både A og B, 20% både A og C, 20% både B og C, og 10% følger alle tre.",
+  "stem_text": "Hvad er sandsynligheden for at en tilfældigt valgt studerende følger mindst et af de tre kurser?",
+  "options": [
+   "0.8",
+   "0.9",
+   "1.0",
+   "0.7",
+   "0.6"
+  ],
+  "section": "1.3",
+  "acceptable": [],
+  "problem_type": "1.3.union_from_parts",
+  "distributions": [],
+  "note": "Inclusion-exclusion for three events."
+ },
+ {
+  "id": "c010",
+  "lang": "da",
+  "problem_text": "En pendler har observeret, at hans tog er forsinket på 20% af hverdagene. Når toget er forsinket, kommer han for sent på arbejde med sandsynlighed 0.7, og når toget ikke er forsinket, kommer han for sent med sandsynlighed 0.1.",
+  "stem_text": "Hvad er sandsynligheden for at han kommer for sent på arbejde en tilfældig hverdag?",
+  "options": [
+   "0.14",
+   "0.22",
+   "0.08",
+   "0.80",
+   "0.30"
+  ],
+  "section": "1.4",
+  "acceptable": [],
+  "problem_type": "1.4.total_probability",
+  "distributions": [],
+  "note": "Law of total probability over delayed / not delayed."
+ },
+ {
+  "id": "c011",
+  "lang": "da",
+  "problem_text": "Der kastes to terninger. Lad A være hændelsen at første terning viser 6, og lad B være hændelsen at summen af øjnene er 7.",
+  "stem_text": "Hvilket af følgende udsagn er korrekt?",
+  "options": [
+   "A og B er uafhængige",
+   "A og B er disjunkte",
+   "P(A ∩ B) = 1/6",
+   "P(B | A) = 1/36",
+   "A ⊂ B"
+  ],
+  "section": "1.4",
+  "acceptable": [],
+  "problem_type": "1.4.independence_check",
+  "distributions": [
+   "discrete_uniform"
+  ],
+  "note": "Checking independence of two events."
+ },
+ {
+  "id": "c012",
+  "lang": "en",
+  "problem_text": "An urn contains 5 red and 3 white balls. Two balls are drawn one after the other without replacement.",
+  "stem_text": "What is the probability that both balls are red?",
+  "options": [
+   "5/14",
+   "25/64",
+   "5/8",
+   "10/28",
+   "15/56"
+  ],
+  "section": "1.4",
+  "acceptable": [
+   "2.5"
+  ],
+  "problem_type": "1.4.tree_diagram",
+  "distributions": [],
+  "note": "Multiplication rule along a tree; also a hypergeometric count."
+ },
+ {
+  "id": "c013",
+  "lang": "da",
+  "problem_text": "Det oplyses at P (A) = 0.4, P (B | A) = 0.5 og P (B | A c ) = 0.2.",
+  "stem_text": "Find P (B).",
+  "options": [
+   "0.32",
+   "0.70",
+   "0.20",
+   "0.28",
+   "0.12"
+  ],
+  "section": "1.4",
+  "acceptable": [],
+  "problem_type": "1.4.total_probability",
+  "distributions": [],
+  "note": "Hard: garbled PDF conditional notation; total probability."
+ },
+ {
+  "id": "c014",
+  "lang": "da",
+  "problem_text": "Højden af voksne mænd og kvinder kan beskrives ved normalfordelinger. Det oplyses at sandsynligheden for at en tilfældig mand er over 190 cm er 0.05, mens den for en tilfældig kvinde er 0.005. Halvdelen af befolkningen er mænd.",
+  "stem_text": "Hvad er sandsynligheden for at en tilfældigt valgt person er over 190 cm?",
+  "options": [
+   "0.0275",
+   "0.055",
+   "0.05",
+   "0.0025",
+   "0.5"
+  ],
+  "section": "1.4",
+  "acceptable": [],
+  "problem_type": "1.4.total_probability",
+  "distributions": [],
+  "note": "Hard: normal distribution only mentioned in passing; method is total probability."
+ },
+ {
+  "id": "c015",
+  "lang": "en",
+  "problem_text": "A family has two children. Assume each child is a boy or a girl with probability 1/2, independently.",
+  "stem_text": "Given that at least one of the children is a girl, what is the probability that both are girls?",
+  "options": [
+   "1/2",
+   "1/3",
+   "1/4",
+   "2/3",
+   "3/4"
+  ],
+  "section": "1.4",
+  "acceptable": [],
+  "problem_type": null,
+  "distributions": [],
+  "note": "Elementary conditional probability via restricted outcome space."
+ },
+ {
+  "id": "c016",
+  "lang": "da",
+  "problem_text": "En test for en bestemt sygdom giver et positivt resultat hos 95% af de syge og hos 2% af de raske. Det oplyses at 1% af befolkningen har sygdommen.",
+  "stem_text": "En tilfældigt valgt person tester positiv. Hvad er sandsynligheden for at personen er syg?",
+  "options": [
+   "0.95",
+   "0.32",
+   "0.0095",
+   "0.68",
+   "0.50"
+  ],
+  "section": "1.5",
+  "acceptable": [],
+  "problem_type": "1.5.screening_test",
+  "distributions": [],
+  "note": "Classic screening test, Bayes' rule."
+ },
+ {
+  "id": "c017",
+  "lang": "en",
+  "problem_text": "Three machines produce 50%, 30% and 20% of the items in a factory. The proportions of defective items are 1%, 2% and 3% respectively.",
+  "stem_text": "An item is found to be defective. What is the probability that it was produced by the third machine?",
+  "options": [
+   "0.20",
+   "0.35",
+   "0.03",
+   "0.006",
+   "0.12"
+  ],
+  "section": "1.5",
+  "acceptable": [],
+  "problem_type": "1.5.posterior",
+  "distributions": [],
+  "note": "Posterior probability via Bayes' rule."
+ },
+ {
+  "id": "c018",
+  "lang": "da",
+  "problem_text": "En pendler har observeret, at hans tog er forsinket på 20% af hverdagene. Når toget er forsinket, kommer han for sent på arbejde med sandsynlighed 0.7, og ellers kommer han for sent med sandsynlighed 0.1.",
+  "stem_text": "Givet at han kom for sent på arbejde en bestemt dag, hvad er sandsynligheden for at toget var forsinket?",
+  "options": [
+   "0.14",
+   "0.64",
+   "0.70",
+   "0.20",
+   "0.36"
+  ],
+  "section": "1.5",
+  "acceptable": [],
+  "problem_type": "1.5.posterior",
+  "distributions": [],
+  "note": "Hard: same shared text as a total-probability case but stem reverses the conditioning."
+ },
+ {
+  "id": "c019",
+  "lang": "da",
+  "problem_text": "Man vælger en af to kasser ved at kaste en symmetrisk mønt. Kasse 1 indeholder 3 røde og 2 hvide kugler, kasse 2 indeholder 1 rød og 4 hvide kugler. Fra den valgte kasse trækkes en kugle, som viser sig at være rød.",
+  "stem_text": "Hvad er sandsynligheden for at kuglen kom fra kasse 1?",
+  "options": [
+   "3/4",
+   "3/5",
+   "1/2",
+   "2/3",
+   "3/8"
+  ],
+  "section": "1.5",
+  "acceptable": [],
+  "problem_type": "1.5.posterior",
+  "distributions": [],
+  "note": "Posterior of which urn was chosen."
+ },
+ {
+  "id": "c020",
+  "lang": "en",
+  "problem_text": "A box contains two coins: one fair coin and one coin with heads on both sides. A coin is picked at random and tossed three times, showing heads each time.",
+  "stem_text": "What is the probability that the fair coin was picked?",
+  "options": [
+   "1/9",
+   "1/8",
+   "1/2",
+   "1/4",
+   "8/9"
+  ],
+  "section": "1.5",
+  "acceptable": [],
+  "problem_type": "1.5.posterior",
+  "distributions": [],
+  "note": "Hard: repeated trials in the likelihood but the question is a posterior."
+ },
+ {
+  "id": "c021",
+  "lang": "da",
+  "problem_text": "Der er 23 personer i et lokale. Antag at fødselsdage er uafhængige og ligefordelte på årets 365 dage.",
+  "stem_text": "Hvad er sandsynligheden for at mindst to af personerne har fødselsdag samme dag?",
+  "options": [
+   "0.063",
+   "0.507",
+   "0.493",
+   "0.230",
+   "0.999"
+  ],
+  "section": "1.6",
+  "acceptable": [],
+  "problem_type": "1.6.birthday_product",
+  "distributions": [
+   "discrete_uniform"
+  ],
+  "note": "Birthday problem, product of conditional probabilities."
+ },
+ {
+  "id": "c022",
+  "lang": "en",
+  "problem_text": "A system consists of five components connected in series. Each component works with probability 0.9, independently of the others.",
+  "stem_text": "What is the probability that the system works?",
+  "options": [
+   "0.9",
+   "0.59",
+   "0.41",
+   "0.99999",
+   "0.5"
+  ],
+  "section": "1.6",
+  "acceptable": [],
+  "problem_type": "1.6.n_independent_events",
+  "distributions": [],
+  "note": "Product rule for n independent events."
+ },
+ {
+  "id": "c023",
+  "lang": "da",
+  "problem_text": "En person deltager hver uge i et lotteri, hvor sandsynligheden for gevinst er 1/1000 hver uge, uafhængigt af de andre uger.",
+  "stem_text": "Hvad er sandsynligheden for at personen vinder mindst én gang i løbet af 52 uger?",
+  "options": [
+   "0.052",
+   "0.0507",
+   "0.949",
+   "0.001",
+   "0.52"
+  ],
+  "section": "1.6",
+  "acceptable": [
+   "1.3"
+  ],
+  "problem_type": "1.6.n_independent_events",
+  "distributions": [],
+  "note": "Complement of n independent failures."
+ },
+ {
+  "id": "c024",
+  "lang": "da",
+  "problem_text": "Et udvalg på 3 personer skal vælges blandt 10 studerende.",
+  "stem_text": "Hvor mange forskellige udvalg kan dannes?",
+  "options": [
+   "30",
+   "120",
+   "720",
+   "1000",
+   "210"
+  ],
+  "section": "1.A",
+  "acceptable": [],
+  "problem_type": "1.A.combinations",
+  "distributions": [],
+  "note": "Binomial coefficient 10 choose 3."
+ },
+ {
+  "id": "c025",
+  "lang": "en",
+  "problem_text": "Consider the letters of the word STATISTICS.",
+  "stem_text": "How many distinguishable arrangements of the ten letters are there?",
+  "options": [
+   "10!",
+   "50400",
+   "3628800",
+   "25200",
+   "5040"
+  ],
+  "section": "1.A",
+  "acceptable": [],
+  "problem_type": "1.A.multinomial_coefficient",
+  "distributions": [],
+  "note": "Multinomial coefficient for repeated letters."
+ },
+ {
+  "id": "c026",
+  "lang": "da",
+  "problem_text": "En pinkode består af 4 cifre, som alle skal være forskellige.",
+  "stem_text": "Hvor mange mulige pinkoder findes der?",
+  "options": [
+   "10000",
+   "5040",
+   "210",
+   "24",
+   "9000"
+  ],
+  "section": "1.A",
+  "acceptable": [],
+  "problem_type": "1.A.permutations",
+  "distributions": [],
+  "note": "Ordered selection without repetition."
+ },
+ {
+  "id": "c027",
+  "lang": "da",
+  "problem_text": "En multiple choice eksamen består af 30 spørgsmål med hver 5 svarmuligheder, hvoraf præcis én er korrekt. En studerende gætter tilfældigt på alle spørgsmål.",
+  "stem_text": "Hvad er sandsynligheden for at den studerende får præcis 6 rigtige?",
+  "options": [
+   "0.179",
+   "0.2",
+   "0.06",
+   "0.5",
+   "0.0005"
+  ],
+  "section": "2.1",
+  "acceptable": [],
+  "problem_type": "2.1.binomial_pk",
+  "distributions": [
+   "binomial"
+  ],
+  "note": "Binomial probability of k successes."
+ },
+ {
+  "id": "c028",
+  "lang": "en",
+  "problem_text": "A fair die is rolled 20 times.",
+  "stem_text": "What is the most likely number of sixes?",
+  "options": [
+   "2",
+   "3",
+   "4",
+   "5",
+   "3 and 4 are equally likely"
+  ],
+  "section": "2.1",
+  "acceptable": [],
+  "problem_type": "2.1.binomial_mode",
+  "distributions": [
+   "binomial"
+  ],
+  "note": "Mode of the binomial distribution."
+ },
+ {
+  "id": "c029",
+  "lang": "da",
+  "problem_text": "Fra en produktion, hvor 5% af emnerne er defekte, udtages 10 emner. Emnerne kan antages at være uafhængige.",
+  "stem_text": "Hvad er sandsynligheden for at mindst 2 af de 10 emner er defekte?",
+  "options": [
+   "0.086",
+   "0.914",
+   "0.315",
+   "0.599",
+   "0.050"
+  ],
+  "section": "2.1",
+  "acceptable": [],
+  "problem_type": "2.1.binomial_pk",
+  "distributions": [
+   "binomial"
+  ],
+  "note": "Binomial tail via complement."
+ },
+ {
+  "id": "c030",
+  "lang": "da",
+  "problem_text": "Lad X være binomialfordelt. Det oplyses at middelværdien af X er 6 og variansen af X er 4.2.",
+  "stem_text": "Find antallet af forsøg n.",
+  "options": [
+   "10",
+   "20",
+   "30",
+   "14",
+   "Kan ikke bestemmes"
+  ],
+  "section": "2.1",
+  "acceptable": [
+   "3.3"
+  ],
+  "problem_type": "2.1.binomial_parameters",
+  "distributions": [
+   "binomial"
+  ],
+  "note": "Hard: identifying n and p uses mean and variance formulas from chapter 3."
+ },
+ {
+  "id": "c031",
+  "lang": "en",
+  "problem_text": "A basketball player makes each free throw with probability 0.8, independently.",
+  "stem_text": "What is the probability that she makes exactly 8 out of 10 free throws?",
+  "options": [
+   "0.80",
+   "0.302",
+   "0.678",
+   "0.107",
+   "0.0067"
+  ],
+  "section": "2.1",
+  "acceptable": [],
+  "problem_type": "2.1.binomial_pk",
+  "distributions": [
+   "binomial"
+  ],
+  "note": "Binomial probability."
+ },
+ {
+  "id": "c032",
+  "lang": "da",
+  "problem_text": "Lad X ∼ bin (8, 0.3).",
+  "stem_text": "Find P (X = 3).",
+  "options": [
+   "0.254",
+   "0.3",
+   "0.0135",
+   "0.552",
+   "0.194"
+  ],
+  "section": "2.1",
+  "acceptable": [],
+  "problem_type": "2.1.binomial_pk",
+  "distributions": [
+   "binomial"
+  ],
+  "note": "Hard: garbled spacing of the binomial notation."
+ },
+ {
+  "id": "c033",
+  "lang": "da",
+  "problem_text": "En symmetrisk mønt kastes 400 gange.",
+  "stem_text": "Find (approksimativt) sandsynligheden for at antallet af kroner ligger mellem 190 og 210, begge inklusive.",
+  "options": [
+   "Φ(1.05) − Φ(−1.05)",
+   "Φ(1) − Φ(−1)",
+   "Φ(0.5) − Φ(−0.5)",
+   "0.5",
+   "Φ(2.1) − Φ(−2.1)"
+  ],
+  "section": "2.2",
+  "acceptable": [
+   "3.3"
+  ],
+  "problem_type": "2.2.continuity_correction",
+  "distributions": [
+   "binomial",
+   "normal"
+  ],
+  "note": "Normal approximation to binomial with continuity correction."
+ },
+ {
+  "id": "c034",
+  "lang": "en",
+  "problem_text": "A fair coin is tossed n times.",
+  "stem_text": "Approximately how large must n be for the proportion of heads to be within 0.01 of 1/2 with probability about 0.95?",
+  "options": [
+   "100",
+   "1000",
+   "2500",
+   "10000",
+   "40000"
+  ],
+  "section": "2.2",
+  "acceptable": [
+   "3.3"
+  ],
+  "problem_type": "2.2.square_root_law",
+  "distributions": [
+   "binomial",
+   "normal"
+  ],
+  "note": "Square-root law for a sample proportion."
+ },
+ {
+  "id": "c035",
+  "lang": "da",
+  "problem_text": "Et flyselskab sælger 200 billetter til et fly med 185 pladser. Hver passager møder op med sandsynlighed 0.9, uafhængigt af de andre.",
+  "stem_text": "Find approksimativt sandsynligheden for at der er plads til alle fremmødte passagerer.",
+  "options": [
+   "Φ(1.30)",
+   "Φ(1.18)",
+   "Φ(−1.30)",
+   "0.9",
+   "Φ(0.5)"
+  ],
+  "section": "2.2",
+  "acceptable": [
+   "3.3"
+  ],
+  "problem_type": "2.2.continuity_correction",
+  "distributions": [
+   "binomial",
+   "normal"
+  ],
+  "note": "Hard: no formula words, an applied overbooking problem; normal approx to binomial."
+ },
+ {
+  "id": "c036",
+  "lang": "da",
+  "problem_text": "En symmetrisk mønt kastes 100 gange.",
+  "stem_text": "Brug normalapproksimationen til at finde den approksimative sandsynlighed for præcis 50 kroner.",
+  "options": [
+   "0.080",
+   "0.5",
+   "0.0",
+   "0.040",
+   "0.010"
+  ],
+  "section": "2.3",
+  "acceptable": [
+   "2.2"
+  ],
+  "problem_type": null,
+  "distributions": [
+   "binomial",
+   "normal"
+  ],
+  "note": "Local normal approximation to a single binomial term."
+ },
+ {
+  "id": "c037",
+  "lang": "en",
+  "problem_text": "Let X have the binomial(n, p) distribution, and write P(k) = P(X = k).",
+  "stem_text": "Which expression equals the ratio P(k) / P(k − 1)?",
+  "options": [
+   "(n − k + 1)p / (k(1 − p))",
+   "k(1 − p) / ((n − k + 1)p)",
+   "p / (1 − p)",
+   "(n − k)p / k",
+   "np"
+  ],
+  "section": "2.3",
+  "acceptable": [
+   "2.1"
+  ],
+  "problem_type": null,
+  "distributions": [
+   "binomial"
+  ],
+  "note": "Consecutive-term ratio used in the derivation of the normal approximation."
+ },
+ {
+  "id": "c038",
+  "lang": "da",
+  "problem_text": "En terning kastes 3000 gange.",
+  "stem_text": "Hvad er (approksimativt) sandsynligheden for præcis 500 seksere?",
+  "options": [
+   "1/√(2π · 3000 · 5/36)",
+   "1/6",
+   "0.5",
+   "Φ(0)",
+   "0"
+  ],
+  "section": "2.3",
+  "acceptable": [
+   "2.2"
+  ],
+  "problem_type": null,
+  "distributions": [
+   "binomial",
+   "normal"
+  ],
+  "note": "Hard: probability of a single value via the normal curve height."
+ },
+ {
+  "id": "c039",
+  "lang": "da",
+  "problem_text": "Sandsynligheden for at en lottokupon giver gevinst er 1/1000. En person køber én kupon om ugen i 2000 uger.",
+  "stem_text": "Find approksimativt sandsynligheden for at personen vinder mindst 2 gange.",
+  "options": [
+   "1 − 3e^{−2}",
+   "1 − e^{−2}",
+   "e^{−2}",
+   "2e^{−2}",
+   "0.5"
+  ],
+  "section": "2.4",
+  "acceptable": [
+   "3.5"
+  ],
+  "problem_type": "2.4.rare_events",
+  "distributions": [
+   "binomial",
+   "poisson"
+  ],
+  "note": "Poisson approximation to a binomial with small p."
+ },
+ {
+  "id": "c040",
+  "lang": "en",
+  "problem_text": "A book of 500 pages contains 300 misprints, distributed at random over the pages.",
+  "stem_text": "Approximately what is the probability that a given page contains no misprints?",
+  "options": [
+   "e^{−0.6}",
+   "0.6",
+   "1 − e^{−0.6}",
+   "e^{−300}",
+   "0.4"
+  ],
+  "section": "2.4",
+  "acceptable": [
+   "3.5"
+  ],
+  "problem_type": "2.4.rare_events",
+  "distributions": [
+   "binomial",
+   "poisson"
+  ],
+  "note": "Poisson approximation to binomial(300, 1/500)."
+ },
+ {
+  "id": "c041",
+  "lang": "da",
+  "problem_text": "I en produktion er 0.2% af emnerne defekte. En kasse indeholder 1000 emner.",
+  "stem_text": "Find approksimativt sandsynligheden for at kassen indeholder højst ét defekt emne.",
+  "options": [
+   "3e^{−2}",
+   "e^{−2}",
+   "0.998",
+   "2e^{−2}",
+   "1 − 3e^{−2}"
+  ],
+  "section": "2.4",
+  "acceptable": [
+   "3.5"
+  ],
+  "problem_type": "2.4.rare_events",
+  "distributions": [
+   "binomial",
+   "poisson"
+  ],
+  "note": "Poisson approximation with μ = np = 2."
+ },
+ {
+  "id": "c042",
+  "lang": "da",
+  "problem_text": "En kasse indeholder 20 elektronikkomponenter, hvoraf 4 er defekte. Der udtages 5 komponenter uden tilbagelægning.",
+  "stem_text": "Hvad er sandsynligheden for at præcis én af de udtagne komponenter er defekt?",
+  "options": [
+   "0.470",
+   "0.410",
+   "0.200",
+   "0.250",
+   "0.282"
+  ],
+  "section": "2.5",
+  "acceptable": [],
+  "problem_type": "2.5.hypergeometric",
+  "distributions": [
+   "hypergeometric"
+  ],
+  "note": "Sampling without replacement."
+ },
+ {
+  "id": "c043",
+  "lang": "en",
+  "problem_text": "In a lottery 6 numbers are drawn from 1, ..., 49. A player has chosen 6 numbers.",
+  "stem_text": "What is the probability that exactly 3 of the player's numbers are drawn?",
+  "options": [
+   "0.0177",
+   "0.0010",
+   "0.125",
+   "0.0500",
+   "0.0023"
+  ],
+  "section": "2.5",
+  "acceptable": [
+   "1.A"
+  ],
+  "problem_type": "2.5.hypergeometric",
+  "distributions": [
+   "hypergeometric"
+  ],
+  "note": "Hypergeometric probability."
+ },
+ {
+  "id": "c044",
+  "lang": "da",
+  "problem_text": "En kasse indeholder 20 elektronikkomponenter, hvoraf 4 er defekte. Der udtages nu 5 komponenter med tilbagelægning.",
+  "stem_text": "Hvad er sandsynligheden for at præcis én af udtrækningerne er defekt?",
+  "options": [
+   "0.410",
+   "0.470",
+   "0.200",
+   "0.328",
+   "0.0064"
+  ],
+  "section": "2.5",
+  "acceptable": [
+   "2.1"
+  ],
+  "problem_type": "2.5.with_replacement",
+  "distributions": [
+   "binomial"
+  ],
+  "note": "Sampling with replacement gives a binomial count."
+ },
+ {
+  "id": "c045",
+  "lang": "da",
+  "problem_text": "En terning kastes 12 gange.",
+  "stem_text": "Hvad er sandsynligheden for at hver af værdierne 1, 2, ..., 6 forekommer præcis to gange?",
+  "options": [
+   "12!/(2^6 · 6^12)",
+   "(1/6)^12",
+   "12!/6^12",
+   "1/6",
+   "6!/6^6"
+  ],
+  "section": "2.5",
+  "acceptable": [
+   "1.A"
+  ],
+  "problem_type": "2.5.multinomial",
+  "distributions": [
+   "multinomial"
+  ],
+  "note": "Multinomial probability."
+ },
+ {
+  "id": "c046",
+  "lang": "da",
+  "problem_text": "En bridgehånd består af 13 kort, der uddeles tilfældigt fra et almindeligt spil kort.",
+  "stem_text": "Hvad er sandsynligheden for at hånden indeholder præcis 4 spar?",
+  "options": [
+   "0.239",
+   "0.25",
+   "0.0013",
+   "0.400",
+   "0.104"
+  ],
+  "section": "2.5",
+  "acceptable": [
+   "1.A"
+  ],
+  "problem_type": "2.5.hypergeometric",
+  "distributions": [
+   "hypergeometric"
+  ],
+  "note": "Card-hand counting is hypergeometric sampling."
+ },
+ {
+  "id": "c047",
+  "lang": "da",
+  "problem_text": "Den simultane fordeling af X og Y er givet ved tabellen: P(X=0,Y=0)=0.1, P(X=0,Y=1)=0.2, P(X=1,Y=0)=0.3, P(X=1,Y=1)=0.4.",
+  "stem_text": "Find P(X = Y).",
+  "options": [
+   "0.5",
+   "0.4",
+   "0.1",
+   "0.6",
+   "0.3"
+  ],
+  "section": "3.1",
+  "acceptable": [],
+  "problem_type": "3.1.function_of_xy",
+  "distributions": [],
+  "note": "Event probability from a joint table."
+ },
+ {
+  "id": "c048",
+  "lang": "en",
+  "problem_text": "X and Y are independent, each uniformly distributed on {1, 2, 3}.",
+  "stem_text": "Find P(max(X, Y) = 2).",
+  "options": [
+   "1/3",
+   "4/9",
+   "1/9",
+   "5/9",
+   "2/9"
+  ],
+  "section": "3.1",
+  "acceptable": [
+   "4.5"
+  ],
+  "problem_type": "3.1.function_of_xy",
+  "distributions": [
+   "discrete_uniform"
+  ],
+  "note": "Distribution of a function of two discrete variables."
+ },
+ {
+  "id": "c049",
+  "lang": "da",
+  "problem_text": "Der kastes to terninger, og Z angiver den numeriske forskel mellem antal øjne.",
+  "stem_text": "Find P(Z = 1).",
+  "options": [
+   "5/18",
+   "1/6",
+   "5/36",
+   "1/3",
+   "1/9"
+  ],
+  "section": "3.1",
+  "acceptable": [],
+  "problem_type": "3.1.function_of_xy",
+  "distributions": [
+   "discrete_uniform"
+  ],
+  "note": "Distribution of |X − Y| from joint distribution."
+ },
+ {
+  "id": "c050",
+  "lang": "da",
+  "problem_text": "Ved en fest afleverer 100 gæster hver deres hat i garderoben. Hattene leveres tilbage helt tilfældigt.",
+  "stem_text": "Hvad er det forventede antal gæster, der får deres egen hat tilbage?",
+  "options": [
+   "0",
+   "1",
+   "0.37",
+   "10",
+   "50"
+  ],
+  "section": "3.2",
+  "acceptable": [],
+  "problem_type": "3.2.indicator_method",
+  "distributions": [],
+  "note": "Expected count via indicators."
+ },
+ {
+  "id": "c051",
+  "lang": "en",
+  "problem_text": "A random variable X takes the values −1, 0 and 2 with probabilities 0.2, 0.5 and 0.3.",
+  "stem_text": "Find E(X²).",
+  "options": [
+   "1.4",
+   "0.4",
+   "1.2",
+   "0.16",
+   "2.0"
+  ],
+  "section": "3.2",
+  "acceptable": [],
+  "problem_type": "3.2.expectation_of_function",
+  "distributions": [],
+  "note": "E(g(X)) from a discrete distribution."
+ },
+ {
+  "id": "c052",
+  "lang": "da",
+  "problem_text": "Den gennemsnitlige ventetid ved en skranke er 10 minutter. Der er ikke givet yderligere oplysninger om fordelingen af ventetiden T.",
+  "stem_text": "Hvad er den bedste øvre grænse for P(T ≥ 30), som kan udledes alene fra denne oplysning?",
+  "options": [
+   "1/3",
+   "e^{−3}",
+   "1/9",
+   "0.05",
+   "Kan ikke bestemmes"
+  ],
+  "section": "3.2",
+  "acceptable": [],
+  "problem_type": "3.2.markov_bound",
+  "distributions": [],
+  "note": "Hard: a waiting time that tempts exponential, but only Markov applies."
+ },
+ {
+  "id": "c053",
+  "lang": "da",
+  "problem_text": "En bridgehånd på 13 kort uddeles tilfældigt fra et almindeligt spil kort med 52 kort.",
+  "stem_text": "Find middelværdien af antallet af esser i hånden.",
+  "options": [
+   "1",
+   "4/13",
+   "13/4",
+   "0.5",
+   "1.5"
+  ],
+  "section": "3.2",
+  "acceptable": [
+   "2.5"
+  ],
+  "problem_type": "3.2.indicator_method",
+  "distributions": [
+   "hypergeometric"
+  ],
+  "note": "Hard: sampling setting, but the stem asks for an expectation via indicators."
+ },
+ {
+  "id": "c054",
+  "lang": "da",
+  "problem_text": "En terning kastes 6 gange.",
+  "stem_text": "Find middelværdien af antallet af forskellige værdier, der forekommer.",
+  "options": [
+   "6(1 − (5/6)^6)",
+   "6",
+   "6(5/6)^6",
+   "3.5",
+   "1 − (5/6)^6"
+  ],
+  "section": "3.2",
+  "acceptable": [],
+  "problem_type": "3.2.indicator_method",
+  "distributions": [],
+  "note": "Hard: no named distribution; indicators of each face appearing."
+ },
+ {
+  "id": "c055",
+  "lang": "en",
+  "problem_text": "In a game two dice are rolled. You win 10 kr if both dice show the same number, and otherwise you lose 2 kr.",
+  "stem_text": "What is your expected gain per game?",
+  "options": [
+   "0",
+   "−1/3",
+   "1/3",
+   "2",
+   "8"
+  ],
+  "section": "3.2",
+  "acceptable": [],
+  "problem_type": "3.2.expectation_of_function",
+  "distributions": [],
+  "note": "Expectation of a payoff function."
+ },
+ {
+  "id": "c056",
+  "lang": "da",
+  "problem_text": "Lad X og Y være uafhængige stokastiske variable med Var(X) = 1 og Var(Y) = 2.",
+  "stem_text": "Find variansen af 2X − 3Y.",
+  "options": [
+   "−14",
+   "22",
+   "14",
+   "4",
+   "8"
+  ],
+  "section": "3.3",
+  "acceptable": [],
+  "problem_type": "3.3.variance_linear_combination",
+  "distributions": [],
+  "note": "Variance of linear combination of independents."
+ },
+ {
+  "id": "c057",
+  "lang": "en",
+  "problem_text": "A random variable X has mean 50 and standard deviation 5. Nothing else is known about its distribution.",
+  "stem_text": "What is the best lower bound for P(40 < X < 60) that follows from Chebyshev's inequality?",
+  "options": [
+   "0.75",
+   "0.95",
+   "0.5",
+   "0.25",
+   "0.68"
+  ],
+  "section": "3.3",
+  "acceptable": [],
+  "problem_type": "3.3.chebyshev_bound",
+  "distributions": [],
+  "note": "Chebyshev bound."
+ },
+ {
+  "id": "c058",
+  "lang": "da",
+  "problem_text": "En elevator må højst laste 1000 kg. Vægten af en tilfældig person har middelværdi 80 kg og spredning 15 kg. 12 personer går ind i elevatoren, og deres vægte antages uafhængige.",
+  "stem_text": "Find approksimativt sandsynligheden for at elevatoren er overbelastet.",
+  "options": [
+   "1 − Φ(0.77)",
+   "1 − Φ(0.22)",
+   "1 − Φ(3.33)",
+   "Φ(0.77)",
+   "1 − Φ(0.064)"
+  ],
+  "section": "3.3",
+  "acceptable": [],
+  "problem_type": "3.3.clt_sum",
+  "distributions": [
+   "normal"
+  ],
+  "note": "Hard: normal approximation of a sum, variance vs SD trap."
+ },
+ {
+  "id": "c059",
+  "lang": "da",
+  "problem_text": "En symmetrisk terning kastes 100 gange, og S betegner summen af øjnene.",
+  "stem_text": "Find approksimativt P(S ≥ 380).",
+  "options": [
+   "1 − Φ(1.71)",
+   "1 − Φ(0.3)",
+   "1 − Φ(17.1)",
+   "Φ(1.71)",
+   "0.5"
+  ],
+  "section": "3.3",
+  "acceptable": [],
+  "problem_type": "3.3.clt_sum",
+  "distributions": [
+   "discrete_uniform",
+   "normal"
+  ],
+  "note": "CLT for sum of i.i.d. dice."
+ },
+ {
+  "id": "c060",
+  "lang": "da",
+  "problem_text": "En terning kastes 60 gange. Lad X være antallet af seksere.",
+  "stem_text": "Find variansen af X.",
+  "options": [
+   "10",
+   "50/6",
+   "25/3",
+   "√(25/3)",
+   "60/36"
+  ],
+  "section": "3.3",
+  "acceptable": [
+   "2.1"
+  ],
+  "problem_type": null,
+  "distributions": [
+   "binomial"
+  ],
+  "note": "Variance of a binomial count, npq."
+ },
+ {
+  "id": "c061",
+  "lang": "da",
+  "problem_text": "En basketballspiller scorer i hvert skud med sandsynlighed 0.4, uafhængigt af tidligere skud. Hun skyder indtil hun scorer første gang.",
+  "stem_text": "Hvad er sandsynligheden for at det kræver mere end 3 skud?",
+  "options": [
+   "0.216",
+   "0.064",
+   "0.144",
+   "0.784",
+   "0.4"
+  ],
+  "section": "3.4",
+  "acceptable": [],
+  "problem_type": "3.4.first_success",
+  "distributions": [
+   "geometric"
+  ],
+  "note": "Geometric tail probability."
+ },
+ {
+  "id": "c062",
+  "lang": "en",
+  "problem_text": "A fair die is rolled repeatedly.",
+  "stem_text": "What is the expected number of rolls needed to obtain the first six?",
+  "options": [
+   "5",
+   "6",
+   "3.5",
+   "1/6",
+   "36"
+  ],
+  "section": "3.4",
+  "acceptable": [],
+  "problem_type": "3.4.first_success",
+  "distributions": [
+   "geometric"
+  ],
+  "note": "Mean of geometric on {1,2,...}."
+ },
+ {
+  "id": "c063",
+  "lang": "da",
+  "problem_text": "En symmetrisk terning kastes gentagne gange.",
+  "stem_text": "Hvad er sandsynligheden for at den tredje sekser kommer i kast nummer 10?",
+  "options": [
+   "C(9,2)(1/6)^3(5/6)^7",
+   "C(10,3)(1/6)^3(5/6)^7",
+   "(5/6)^9 · 1/6",
+   "C(9,3)(1/6)^3(5/6)^6",
+   "1/6"
+  ],
+  "section": "3.4",
+  "acceptable": [],
+  "problem_type": "3.4.rth_success",
+  "distributions": [
+   "negative_binomial"
+  ],
+  "note": "Negative binomial waiting time."
+ },
+ {
+  "id": "c064",
+  "lang": "da",
+  "problem_text": "Antallet af telefonopkald til en hotline i løbet af en time er Poissonfordelt med middelværdi 4.",
+  "stem_text": "Hvad er sandsynligheden for højst 2 opkald i en given time?",
+  "options": [
+   "13e^{−4}",
+   "e^{−4}",
+   "8e^{−4}",
+   "0.5",
+   "1 − 13e^{−4}"
+  ],
+  "section": "3.5",
+  "acceptable": [],
+  "problem_type": "3.5.poisson_count",
+  "distributions": [
+   "poisson"
+  ],
+  "note": "Poisson point probabilities."
+ },
+ {
+  "id": "c065",
+  "lang": "en",
+  "problem_text": "Let X and Y be independent, X ~ Poisson(2) and Y ~ Poisson(3).",
+  "stem_text": "Find P(X + Y = 4).",
+  "options": [
+   "e^{−5} 5^4/4!",
+   "e^{−6} 6^4/4!",
+   "e^{−5}",
+   "5^4/4!",
+   "e^{−2}e^{−3}"
+  ],
+  "section": "3.5",
+  "acceptable": [],
+  "problem_type": "3.5.poisson_sum",
+  "distributions": [
+   "poisson"
+  ],
+  "note": "Sum of independent Poissons is Poisson."
+ },
+ {
+  "id": "c066",
+  "lang": "da",
+  "problem_text": "Antallet af kunder, der kommer ind i en butik i løbet af en time, er Poissonfordelt med middelværdi 10. Hver kunde køber noget med sandsynlighed 0.3, uafhængigt af hinanden og af antallet af kunder.",
+  "stem_text": "Hvad er sandsynligheden for at præcis 2 kunder køber noget i løbet af en time?",
+  "options": [
+   "e^{−3}·9/2",
+   "e^{−10}·100/2",
+   "0.3^2",
+   "e^{−7}·49/2",
+   "C(10,2)0.3^2 0.7^8"
+  ],
+  "section": "3.5",
+  "acceptable": [
+   "6.1"
+  ],
+  "problem_type": "3.5.poisson_scatter",
+  "distributions": [
+   "poisson"
+  ],
+  "note": "Thinning of a Poisson count."
+ },
+ {
+  "id": "c067",
+  "lang": "da",
+  "problem_text": "Antallet af fejl på et kabel er Poissonfordelt med i gennemsnit 0.8 fejl pr. 100 meter kabel.",
+  "stem_text": "Hvad er sandsynligheden for mindst én fejl på et stykke kabel af længde 250 meter?",
+  "options": [
+   "1 − e^{−2}",
+   "1 − e^{−0.8}",
+   "e^{−2}",
+   "0.8",
+   "2e^{−2}"
+  ],
+  "section": "3.5",
+  "acceptable": [
+   "2.4"
+  ],
+  "problem_type": "3.5.poisson_scatter",
+  "distributions": [
+   "poisson"
+  ],
+  "note": "Hard: rate per 100 m must be rescaled to 250 m."
+ },
+ {
+  "id": "c068",
+  "lang": "en",
+  "problem_text": "The number of accidents on a stretch of road in a year has a Poisson distribution with mean 3.",
+  "stem_text": "Find P (X ≥ 2 | X ≥ 1).",
+  "options": [
+   "(1 − 4e^{−3})/(1 − e^{−3})",
+   "1 − 4e^{−3}",
+   "3e^{−3}",
+   "1 − e^{−3}",
+   "4e^{−3}"
+  ],
+  "section": "3.5",
+  "acceptable": [
+   "1.4"
+  ],
+  "problem_type": "3.5.poisson_count",
+  "distributions": [
+   "poisson"
+  ],
+  "note": "Hard: garbled conditional; Poisson tail ratio."
+ },
+ {
+  "id": "c069",
+  "lang": "da",
+  "problem_text": "Kortene i et almindeligt spil kort med 52 kort blandes og lægges ud ét ad gangen.",
+  "stem_text": "Hvad er sandsynligheden for at det femte kort er en hjerter?",
+  "options": [
+   "1/4",
+   "13/48",
+   "12/51",
+   "1/52",
+   "5/52"
+  ],
+  "section": "3.6",
+  "acceptable": [],
+  "problem_type": "3.6.exchangeable",
+  "distributions": [],
+  "note": "Symmetry of draws without replacement."
+ },
+ {
+  "id": "c070",
+  "lang": "en",
+  "problem_text": "An urn contains 5 red and 3 black balls. All balls are drawn one at a time without replacement.",
+  "stem_text": "What is the probability that the last ball drawn is red?",
+  "options": [
+   "5/8",
+   "3/8",
+   "1/8",
+   "5/7",
+   "1/2"
+  ],
+  "section": "3.6",
+  "acceptable": [],
+  "problem_type": "3.6.exchangeable",
+  "distributions": [],
+  "note": "Exchangeability of positions."
+ },
+ {
+  "id": "c071",
+  "lang": "da",
+  "problem_text": "Lad X1, ..., X5 være uafhængige og identisk fordelte kontinuerte stokastiske variable.",
+  "stem_text": "Hvad er sandsynligheden for at X3 er den største af de fem?",
+  "options": [
+   "1/5",
+   "1/3",
+   "1/2",
+   "3/5",
+   "Kan ikke bestemmes"
+  ],
+  "section": "3.6",
+  "acceptable": [],
+  "problem_type": "3.6.exchangeable",
+  "distributions": [],
+  "note": "Hard: looks like order statistics, but answered by symmetry."
+ },
+ {
+  "id": "c072",
+  "lang": "da",
+  "problem_text": "Lad X have tæthed f (x) = 3x 2 for 0 < x < 1 og 0 ellers.",
+  "stem_text": "Find P (X > 1/2).",
+  "options": [
+   "7/8",
+   "1/8",
+   "1/2",
+   "3/4",
+   "3/8"
+  ],
+  "section": "4.1",
+  "acceptable": [],
+  "problem_type": "4.1.density_interval",
+  "distributions": [],
+  "note": "Hard: garbled exponent x 2; integrate density."
+ },
+ {
+  "id": "c073",
+  "lang": "en",
+  "problem_text": "Let X be uniformly distributed on the interval (0, 4).",
+  "stem_text": "Find E(X²).",
+  "options": [
+   "4",
+   "16/3",
+   "8",
+   "2",
+   "4/3"
+  ],
+  "section": "4.1",
+  "acceptable": [],
+  "problem_type": "4.1.density_moments",
+  "distributions": [
+   "uniform"
+  ],
+  "note": "Moment of a uniform variable by integration."
+ },
+ {
+  "id": "c074",
+  "lang": "da",
+  "problem_text": "Højden af danske værnepligtige mænd kan beskrives ved en normalfordeling med middelværdi 181 cm og spredning 7 cm.",
+  "stem_text": "Hvad er sandsynligheden for at en tilfældigt valgt mand er over 190 cm?",
+  "options": [
+   "1 − Φ(9/7)",
+   "Φ(9/7)",
+   "1 − Φ(9/49)",
+   "1 − Φ(190/181)",
+   "Φ(−9)"
+  ],
+  "section": "4.1",
+  "acceptable": [],
+  "problem_type": "4.1.normal_standardise",
+  "distributions": [
+   "normal"
+  ],
+  "note": "Standardise a normal."
+ },
+ {
+  "id": "c075",
+  "lang": "da",
+  "problem_text": "Lad X ∼ N (10, 4).",
+  "stem_text": "Find P (X < 13).",
+  "options": [
+   "Φ(1.5)",
+   "Φ(0.75)",
+   "Φ(3)",
+   "1 − Φ(1.5)",
+   "Φ(13/4)"
+  ],
+  "section": "4.1",
+  "acceptable": [],
+  "problem_type": "4.1.normal_standardise",
+  "distributions": [
+   "normal"
+  ],
+  "note": "Hard: second parameter is the variance (Pitman convention)."
+ },
+ {
+  "id": "c076",
+  "lang": "en",
+  "problem_text": "A random variable X has density f(x) = 2(1 − x) for 0 < x < 1.",
+  "stem_text": "Find the variance of X.",
+  "options": [
+   "1/18",
+   "1/3",
+   "1/6",
+   "1/9",
+   "1/12"
+  ],
+  "section": "4.1",
+  "acceptable": [],
+  "problem_type": "4.1.density_moments",
+  "distributions": [],
+  "note": "Variance by integrating against a density."
+ },
+ {
+  "id": "c077",
+  "lang": "da",
+  "problem_text": "Fyldningen af en mælkekarton er normalfordelt med middelværdi 1010 ml og spredning 5 ml.",
+  "stem_text": "Find den værdi a, for hvilken 10% af kartonerne indeholder mindre end a ml.",
+  "options": [
+   "1010 − 1.28 · 5",
+   "1010 + 1.28 · 5",
+   "1010 − 1.645 · 5",
+   "1010 − 0.1 · 5",
+   "1000"
+  ],
+  "section": "4.1",
+  "acceptable": [
+   "4.5"
+  ],
+  "problem_type": "4.1.normal_standardise",
+  "distributions": [
+   "normal"
+  ],
+  "note": "Hard: inverse normal lookup, a quantile question."
+ },
+ {
+  "id": "c078",
+  "lang": "da",
+  "problem_text": "Levetiden af en bestemt type elpære er eksponentialfordelt med middelværdi 1000 timer.",
+  "stem_text": "Find P (T > 1500 | T > 500).",
+  "options": [
+   "e^{−1}",
+   "e^{−1.5}",
+   "e^{−1000}",
+   "1 − e^{−1}",
+   "e^{−0.5}"
+  ],
+  "section": "4.2",
+  "acceptable": [],
+  "problem_type": "4.2.memoryless",
+  "distributions": [
+   "exponential"
+  ],
+  "note": "Hard: mean instead of rate, garbled conditional, memorylessness."
+ },
+ {
+  "id": "c079",
+  "lang": "en",
+  "problem_text": "Customers arrive at a counter according to a Poisson process with rate 2 per minute.",
+  "stem_text": "What is the probability that the third customer arrives after time 2 minutes?",
+  "options": [
+   "e^{−4}(1 + 4 + 8)",
+   "e^{−4}",
+   "1 − e^{−4}",
+   "e^{−6}",
+   "e^{−4} · 8"
+  ],
+  "section": "4.2",
+  "acceptable": [
+   "3.5"
+  ],
+  "problem_type": "4.2.gamma_waiting_time",
+  "distributions": [
+   "gamma",
+   "poisson"
+  ],
+  "note": "Gamma waiting time via Poisson counts."
+ },
+ {
+  "id": "c080",
+  "lang": "da",
+  "problem_text": "Ventetiden på en bus kan antages at være eksponentialfordelt med middelværdi 6 minutter.",
+  "stem_text": "Hvad er sandsynligheden for at man skal vente mere end 10 minutter?",
+  "options": [
+   "e^{−5/3}",
+   "e^{−60}",
+   "1 − e^{−5/3}",
+   "e^{−10}",
+   "5/3"
+  ],
+  "section": "4.2",
+  "acceptable": [],
+  "problem_type": null,
+  "distributions": [
+   "exponential"
+  ],
+  "note": "Hard: exponential given by mean, rate is 1/6."
+ },
+ {
+  "id": "c081",
+  "lang": "da",
+  "problem_text": "Større jordskælv i et bestemt område forekommer som en Poissonproces med intensitet 2 pr. år.",
+  "stem_text": "Hvad er sandsynligheden for at der går mere end et halvt år til næste jordskælv?",
+  "options": [
+   "e^{−1}",
+   "e^{−2}",
+   "1 − e^{−1}",
+   "0.5",
+   "e^{−4}"
+  ],
+  "section": "4.2",
+  "acceptable": [],
+  "problem_type": "4.2.poisson_process_arrivals",
+  "distributions": [
+   "exponential",
+   "poisson"
+  ],
+  "note": "Interarrival time in a Poisson process."
+ },
+ {
+  "id": "c082",
+  "lang": "en",
+  "problem_text": "Let T = T1 + T2 + T3 where the Ti are independent exponential random variables, each with mean 2.",
+  "stem_text": "Find the variance of T.",
+  "options": [
+   "12",
+   "6",
+   "3/4",
+   "1.5",
+   "24"
+  ],
+  "section": "4.2",
+  "acceptable": [
+   "3.3",
+   "5.4"
+  ],
+  "problem_type": "4.2.gamma_waiting_time",
+  "distributions": [
+   "exponential",
+   "gamma"
+  ],
+  "note": "Hard: gamma variance with mean given instead of rate."
+ },
+ {
+  "id": "c083",
+  "lang": "da",
+  "problem_text": "Biler passerer et punkt på en vej som en Poissonproces med intensitet 3 pr. minut.",
+  "stem_text": "Find middelværdien af tiden (i minutter) til den 5. bil passerer.",
+  "options": [
+   "5/3",
+   "15",
+   "3/5",
+   "5",
+   "1/3"
+  ],
+  "section": "4.2",
+  "acceptable": [],
+  "problem_type": "4.2.gamma_waiting_time",
+  "distributions": [
+   "gamma"
+  ],
+  "note": "Mean of gamma(5, 3)."
+ },
+ {
+  "id": "c084",
+  "lang": "da",
+  "problem_text": "Levetiden T af en komponent har hazardrate λ(t) = 2t for t > 0.",
+  "stem_text": "Find P(T > 1).",
+  "options": [
+   "e^{−1}",
+   "e^{−2}",
+   "1 − e^{−1}",
+   "2e^{−1}",
+   "0.5"
+  ],
+  "section": "4.3",
+  "acceptable": [],
+  "problem_type": "4.3.hazard_from_density",
+  "distributions": [],
+  "note": "Survival from cumulative hazard."
+ },
+ {
+  "id": "c085",
+  "lang": "en",
+  "problem_text": "A lifetime T has survival function G(t) = P(T > t) = 1/(1 + t)² for t > 0.",
+  "stem_text": "Find E(T).",
+  "options": [
+   "1",
+   "2",
+   "1/2",
+   "∞",
+   "1/3"
+  ],
+  "section": "4.3",
+  "acceptable": [],
+  "problem_type": "4.3.expectation_from_survival",
+  "distributions": [],
+  "note": "E(T) as integral of survival function."
+ },
+ {
+  "id": "c086",
+  "lang": "da",
+  "problem_text": "En komponent har overlevelsesfunktion G(t) = e^{−t^3} for t > 0.",
+  "stem_text": "Find hazardraten λ(t).",
+  "options": [
+   "3t^2",
+   "t^3",
+   "e^{−t^3}",
+   "3t^2 e^{−t^3}",
+   "1"
+  ],
+  "section": "4.3",
+  "acceptable": [],
+  "problem_type": "4.3.hazard_from_density",
+  "distributions": [],
+  "note": "Hazard rate f/G."
+ },
+ {
+  "id": "c087",
+  "lang": "da",
+  "problem_text": "Lad X være ligefordelt på intervallet (0, 1), og lad Y = −ln(X)/2.",
+  "stem_text": "Hvilken fordeling har Y?",
+  "options": [
+   "Eksponentialfordeling med rate 2",
+   "Eksponentialfordeling med rate 1/2",
+   "Ligefordeling på (0, 1/2)",
+   "Normalfordeling",
+   "Gammafordeling med r = 2"
+  ],
+  "section": "4.4",
+  "acceptable": [],
+  "problem_type": "4.4.density_of_function",
+  "distributions": [
+   "uniform",
+   "exponential"
+  ],
+  "note": "Change of variable from uniform."
+ },
+ {
+  "id": "c088",
+  "lang": "en",
+  "problem_text": "Let Z have the standard normal distribution and let Y = Z².",
+  "stem_text": "Find the density of Y at y = 1.",
+  "options": [
+   "φ(1)",
+   "2φ(1)",
+   "φ(1)/2",
+   "1/√(2π)",
+   "1"
+  ],
+  "section": "4.4",
+  "acceptable": [
+   "5.3"
+  ],
+  "problem_type": "4.4.density_of_function",
+  "distributions": [
+   "normal",
+   "chi_square"
+  ],
+  "note": "Non-monotone change of variable."
+ },
+ {
+  "id": "c089",
+  "lang": "da",
+  "problem_text": "Lad X være eksponentialfordelt med rate 1, og lad Y = X².",
+  "stem_text": "Find tætheden for Y.",
+  "options": [
+   "e^{−√y}/(2√y)",
+   "e^{−y²}",
+   "2y e^{−y²}",
+   "e^{−y}",
+   "√y e^{−y}"
+  ],
+  "section": "4.4",
+  "acceptable": [],
+  "problem_type": "4.4.density_of_function",
+  "distributions": [
+   "exponential"
+  ],
+  "note": "Density of a monotone transform."
+ },
+ {
+  "id": "c090",
+  "lang": "da",
+  "problem_text": "Et system består af tre komponenter, som har uafhængige eksponentialfordelte levetider med middelværdier 2, 3 og 6 år. Systemet svigter, så snart en af komponenterne svigter.",
+  "stem_text": "Hvad er sandsynligheden for at systemet fungerer i mere end 1 år?",
+  "options": [
+   "e^{−1}",
+   "e^{−11}",
+   "e^{−1/6}",
+   "1 − e^{−1}",
+   "e^{−3}"
+  ],
+  "section": "4.5",
+  "acceptable": [],
+  "problem_type": "4.5.cdf_max_min",
+  "distributions": [
+   "exponential"
+  ],
+  "note": "Hard: minimum of exponentials with means given; rates sum to 1."
+ },
+ {
+  "id": "c091",
+  "lang": "en",
+  "problem_text": "Let X1, ..., X5 be independent and uniformly distributed on (0, 1).",
+  "stem_text": "Find P(max(X1, ..., X5) < 0.8).",
+  "options": [
+   "0.8^5",
+   "1 − 0.8^5",
+   "0.2^5",
+   "0.8",
+   "5 · 0.8"
+  ],
+  "section": "4.5",
+  "acceptable": [],
+  "problem_type": "4.5.cdf_max_min",
+  "distributions": [
+   "uniform"
+  ],
+  "note": "CDF of a maximum."
+ },
+ {
+  "id": "c092",
+  "lang": "da",
+  "problem_text": "Lad X være eksponentialfordelt med rate 2.",
+  "stem_text": "Find medianen af X.",
+  "options": [
+   "ln(2)/2",
+   "1/2",
+   "2 ln(2)",
+   "ln(2)",
+   "1"
+  ],
+  "section": "4.5",
+  "acceptable": [],
+  "problem_type": "4.5.quantile",
+  "distributions": [
+   "exponential"
+  ],
+  "note": "Median from CDF."
+ },
+ {
+  "id": "c093",
+  "lang": "da",
+  "problem_text": "Fordelingsfunktionen for X er givet ved F (x) = 1 − x − 2 for x ≥ 1 og F (x) = 0 for x < 1.",
+  "stem_text": "Find tætheden f (x) for x ≥ 1.",
+  "options": [
+   "2x^{−3}",
+   "x^{−2}",
+   "−2x^{−3}",
+   "1 − x^{−2}",
+   "x^{−3}"
+  ],
+  "section": "4.5",
+  "acceptable": [],
+  "problem_type": "4.5.cdf_to_density",
+  "distributions": [],
+  "note": "Hard: garbled exponent in F; differentiate CDF."
+ },
+ {
+  "id": "c094",
+  "lang": "en",
+  "problem_text": "The heights of adult men are normally distributed with mean 180 cm and standard deviation 7 cm. Ten men are chosen at random.",
+  "stem_text": "What is the probability that the tallest of the ten men is shorter than 190 cm?",
+  "options": [
+   "Φ(10/7)^10",
+   "Φ(10/7)",
+   "1 − Φ(10/7)^10",
+   "Φ(100/7)",
+   "10Φ(10/7)"
+  ],
+  "section": "4.5",
+  "acceptable": [],
+  "problem_type": "4.5.cdf_max_min",
+  "distributions": [
+   "normal"
+  ],
+  "note": "Hard: normal setting but the method is the CDF of a maximum."
+ },
+ {
+  "id": "c095",
+  "lang": "da",
+  "problem_text": "Lad X1, ..., X5 være uafhængige og ligefordelte på (0, 1).",
+  "stem_text": "Find middelværdien af den næstmindste af de fem variable.",
+  "options": [
+   "1/3",
+   "2/5",
+   "1/6",
+   "2/6",
+   "1/2"
+  ],
+  "section": "4.6",
+  "acceptable": [],
+  "problem_type": "4.6.kth_order_statistic",
+  "distributions": [
+   "uniform",
+   "beta"
+  ],
+  "note": "Order statistic of uniforms is beta."
+ },
+ {
+  "id": "c096",
+  "lang": "en",
+  "problem_text": "Seven independent random variables are uniformly distributed on (0, 1). Let Y be the third smallest of them.",
+  "stem_text": "The density of Y is proportional to",
+  "options": [
+   "y²(1 − y)⁴",
+   "y³(1 − y)³",
+   "y(1 − y)⁵",
+   "y²(1 − y)³",
+   "y⁶"
+  ],
+  "section": "4.6",
+  "acceptable": [],
+  "problem_type": "4.6.kth_order_statistic",
+  "distributions": [
+   "uniform",
+   "beta"
+  ],
+  "note": "Beta density of k-th order statistic."
+ },
+ {
+  "id": "c097",
+  "lang": "da",
+  "problem_text": "Lad Y være betafordelt med parametre r = 2 og s = 3.",
+  "stem_text": "Find E(Y).",
+  "options": [
+   "2/5",
+   "2/3",
+   "1/2",
+   "3/5",
+   "1/5"
+  ],
+  "section": "4.6",
+  "acceptable": [],
+  "problem_type": null,
+  "distributions": [
+   "beta"
+  ],
+  "note": "Mean of the beta distribution."
+ },
+ {
+  "id": "c098",
+  "lang": "da",
+  "problem_text": "Et punkt (X, Y) vælges tilfældigt i enhedskvadratet.",
+  "stem_text": "Hvad er sandsynligheden for at X + Y < 1/2?",
+  "options": [
+   "1/8",
+   "1/4",
+   "1/2",
+   "1/16",
+   "3/8"
+  ],
+  "section": "5.1",
+  "acceptable": [],
+  "problem_type": "5.1.area_ratio",
+  "distributions": [
+   "uniform"
+  ],
+  "note": "Area of a triangle."
+ },
+ {
+  "id": "c099",
+  "lang": "en",
+  "problem_text": "Two friends agree to meet between 12:00 and 13:00. Each arrives at a time uniformly distributed in that hour, independently, and waits 15 minutes for the other.",
+  "stem_text": "What is the probability that they meet?",
+  "options": [
+   "7/16",
+   "1/4",
+   "1/2",
+   "9/16",
+   "1/16"
+  ],
+  "section": "5.1",
+  "acceptable": [],
+  "problem_type": "5.1.area_ratio",
+  "distributions": [
+   "uniform"
+  ],
+  "note": "Meeting problem as an area ratio."
+ },
+ {
+  "id": "c100",
+  "lang": "da",
+  "problem_text": "Lad X og Y være uafhængige og ligefordelte på (0, 1).",
+  "stem_text": "Find P (Y > 2X).",
+  "options": [
+   "1/4",
+   "1/2",
+   "1/3",
+   "2/3",
+   "1/8"
+  ],
+  "section": "5.1",
+  "acceptable": [
+   "5.2"
+  ],
+  "problem_type": "5.1.area_ratio",
+  "distributions": [
+   "uniform"
+  ],
+  "note": "Hard: garbled spacing; area under a line in unit square."
+ },
+ {
+  "id": "c101",
+  "lang": "da",
+  "problem_text": "Et punkt vælges tilfældigt i en cirkelskive med radius 1.",
+  "stem_text": "Hvad er sandsynligheden for at punktets afstand til centrum er mindre end 1/2?",
+  "options": [
+   "1/4",
+   "1/2",
+   "π/4",
+   "1/8",
+   "3/4"
+  ],
+  "section": "5.1",
+  "acceptable": [],
+  "problem_type": "5.1.area_ratio",
+  "distributions": [
+   "uniform"
+  ],
+  "note": "Area of inner disc over total."
+ },
+ {
+  "id": "c102",
+  "lang": "en",
+  "problem_text": "A stick of length 1 is broken at two points chosen independently and uniformly along its length.",
+  "stem_text": "What is the probability that the three pieces can form a triangle?",
+  "options": [
+   "1/4",
+   "1/2",
+   "1/3",
+   "1/8",
+   "3/4"
+  ],
+  "section": "5.1",
+  "acceptable": [],
+  "problem_type": "5.1.area_ratio",
+  "distributions": [
+   "uniform"
+  ],
+  "note": "Hard: no area words; reduces to area in unit square."
+ },
+ {
+  "id": "c103",
+  "lang": "da",
+  "problem_text": "Lad X og Y have simultan tæthed f (x, y) = 6x for 0 < x < y < 1.",
+  "stem_text": "Find P (Y < 2X).",
+  "options": [
+   "3/4",
+   "1/2",
+   "1/4",
+   "7/8",
+   "2/3"
+  ],
+  "section": "5.2",
+  "acceptable": [],
+  "problem_type": "5.2.integrate_region",
+  "distributions": [],
+  "note": "Hard: garbled joint density, integrate over a region."
+ },
+ {
+  "id": "c104",
+  "lang": "en",
+  "problem_text": "X and Y have joint density f(x, y) = x + y for 0 < x < 1, 0 < y < 1.",
+  "stem_text": "Find the marginal density of X.",
+  "options": [
+   "x + 1/2",
+   "x",
+   "2x",
+   "1",
+   "x + y"
+  ],
+  "section": "5.2",
+  "acceptable": [],
+  "problem_type": "5.2.marginal_density",
+  "distributions": [],
+  "note": "Marginal from joint density."
+ },
+ {
+  "id": "c105",
+  "lang": "da",
+  "problem_text": "Lad X og Y have simultan tæthed f (x, y) = c e − x − 2y for x > 0 og y > 0.",
+  "stem_text": "Hvilket af følgende udsagn er korrekt?",
+  "options": [
+   "c = 2 og X, Y er uafhængige",
+   "c = 1 og X, Y er afhængige",
+   "c = 2 og X, Y er afhængige",
+   "c = 3 og X, Y er uafhængige",
+   "c = 1/2 og X, Y er uafhængige"
+  ],
+  "section": "5.2",
+  "acceptable": [],
+  "problem_type": "5.2.marginal_density",
+  "distributions": [
+   "exponential"
+  ],
+  "note": "Hard: garbled exponent; factorisation and normalisation."
+ },
+ {
+  "id": "c106",
+  "lang": "da",
+  "problem_text": "To komponenter har uafhængige eksponentialfordelte levetider T1 og T2 med middelværdier 1 time og 1/2 time.",
+  "stem_text": "Hvad er sandsynligheden for at komponent 1 svigter før komponent 2?",
+  "options": [
+   "1/3",
+   "2/3",
+   "1/2",
+   "1/4",
+   "3/4"
+  ],
+  "section": "5.2",
+  "acceptable": [
+   "4.2",
+   "4.5"
+  ],
+  "problem_type": "5.2.integrate_region",
+  "distributions": [
+   "exponential"
+  ],
+  "note": "Hard: competing exponentials with means; integrate joint density over t1 < t2."
+ },
+ {
+  "id": "c107",
+  "lang": "en",
+  "problem_text": "X and Y have joint density f(x, y) = 2 for 0 < x < y < 1.",
+  "stem_text": "Find E(XY).",
+  "options": [
+   "1/4",
+   "1/8",
+   "1/6",
+   "1/3",
+   "1/2"
+  ],
+  "section": "5.2",
+  "acceptable": [],
+  "problem_type": null,
+  "distributions": [],
+  "note": "Expectation of g(X,Y) by double integral."
+ },
+ {
+  "id": "c108",
+  "lang": "da",
+  "problem_text": "Lad X og Y have simultan tæthed f (x, y) = 8xy for 0 < x < y < 1.",
+  "stem_text": "Find P (X + Y < 1).",
+  "options": [
+   "1/6",
+   "1/2",
+   "1/3",
+   "1/4",
+   "5/6"
+  ],
+  "section": "5.2",
+  "acceptable": [],
+  "problem_type": "5.2.integrate_region",
+  "distributions": [],
+  "note": "Hard: garbled density, triangular region."
+ },
+ {
+  "id": "c109",
+  "lang": "da",
+  "problem_text": "Lad X og Y være uafhængige standardnormalfordelte stokastiske variable.",
+  "stem_text": "Find sandsynligheden for at punktet (X, Y) har afstand større end 2 til origo.",
+  "options": [
+   "e^{−2}",
+   "e^{−4}",
+   "1 − Φ(2)",
+   "2(1 − Φ(2))",
+   "e^{−1}"
+  ],
+  "section": "5.3",
+  "acceptable": [],
+  "problem_type": "5.3.distance_from_origin",
+  "distributions": [
+   "normal",
+   "rayleigh"
+  ],
+  "note": "Rayleigh distribution of radius."
+ },
+ {
+  "id": "c110",
+  "lang": "en",
+  "problem_text": "The weight of a box of cereal is normally distributed with mean 500 g and standard deviation 10 g. Four boxes are packed together; their weights are independent.",
+  "stem_text": "What is the probability that the total weight exceeds 2030 g?",
+  "options": [
+   "1 − Φ(1.5)",
+   "1 − Φ(0.75)",
+   "1 − Φ(3)",
+   "1 − Φ(0.375)",
+   "Φ(1.5)"
+  ],
+  "section": "5.3",
+  "acceptable": [
+   "3.3"
+  ],
+  "problem_type": "5.3.linear_combination_normals",
+  "distributions": [
+   "normal"
+  ],
+  "note": "Hard: exact sum of independent normals, looks like a CLT question."
+ },
+ {
+  "id": "c111",
+  "lang": "da",
+  "problem_text": "Lad Z1 og Z2 være uafhængige standardnormalfordelte stokastiske variable.",
+  "stem_text": "Hvilken fordeling har Z1² + Z2²?",
+  "options": [
+   "Eksponentialfordeling med middelværdi 2",
+   "Eksponentialfordeling med rate 2",
+   "Normalfordeling N(0, 2)",
+   "Ligefordeling",
+   "Rayleighfordeling"
+  ],
+  "section": "5.3",
+  "acceptable": [],
+  "problem_type": "5.3.sum_of_squares",
+  "distributions": [
+   "normal",
+   "chi_square",
+   "exponential"
+  ],
+  "note": "Chi-square(2) equals exponential with mean 2."
+ },
+ {
+  "id": "c112",
+  "lang": "da",
+  "problem_text": "Lad X og Y være uafhængige og ligefordelte på (0, 1), og lad Z = X + Y.",
+  "stem_text": "Find tætheden for Z i punktet z = 1.5.",
+  "options": [
+   "0.5",
+   "1.5",
+   "1",
+   "0.25",
+   "0"
+  ],
+  "section": "5.4",
+  "acceptable": [],
+  "problem_type": "5.4.convolution",
+  "distributions": [
+   "uniform"
+  ],
+  "note": "Triangular convolution density."
+ },
+ {
+  "id": "c113",
+  "lang": "en",
+  "problem_text": "Let X and Y be independent, each exponentially distributed with rate λ.",
+  "stem_text": "Find the density of X + Y at t > 0.",
+  "options": [
+   "λ² t e^{−λt}",
+   "λ e^{−λt}",
+   "2λ e^{−2λt}",
+   "λ² e^{−λt}",
+   "t e^{−λt}"
+  ],
+  "section": "5.4",
+  "acceptable": [
+   "4.2"
+  ],
+  "problem_type": "5.4.convolution",
+  "distributions": [
+   "exponential",
+   "gamma"
+  ],
+  "note": "Convolution yields gamma(2, λ)."
+ },
+ {
+  "id": "c114",
+  "lang": "da",
+  "problem_text": "Lad X og Y være uafhængige standardnormalfordelte stokastiske variable.",
+  "stem_text": "Hvilken fordeling har X/Y?",
+  "options": [
+   "Cauchyfordeling",
+   "Standardnormalfordeling",
+   "Chi-i-anden med 1 frihedsgrad",
+   "Ligefordeling",
+   "Eksponentialfordeling"
+  ],
+  "section": "5.4",
+  "acceptable": [],
+  "problem_type": "5.4.ratio_density",
+  "distributions": [
+   "normal",
+   "cauchy"
+  ],
+  "note": "Ratio of normals is Cauchy."
+ },
+ {
+  "id": "c115",
+  "lang": "da",
+  "problem_text": "Lad X være eksponentialfordelt med middelværdi 1, og lad Y være ligefordelt på (0, 1), uafhængig af X.",
+  "stem_text": "Find tætheden for Z = X + Y for 0 < z < 1.",
+  "options": [
+   "1 − e^{−z}",
+   "e^{−z}",
+   "z e^{−z}",
+   "1",
+   "e^{−(z−1)} − e^{−z}"
+  ],
+  "section": "5.4",
+  "acceptable": [],
+  "problem_type": "5.4.convolution",
+  "distributions": [
+   "exponential",
+   "uniform"
+  ],
+  "note": "Hard: mixed convolution with exponential given by its mean."
+ },
+ {
+  "id": "c116",
+  "lang": "en",
+  "problem_text": "Let X and Y be independent and uniformly distributed on (0, 1).",
+  "stem_text": "Find the density of Z = X/Y at z = 2.",
+  "options": [
+   "1/8",
+   "1/2",
+   "1/4",
+   "2",
+   "1"
+  ],
+  "section": "5.4",
+  "acceptable": [],
+  "problem_type": "5.4.ratio_density",
+  "distributions": [
+   "uniform"
+  ],
+  "note": "Ratio density."
+ },
+ {
+  "id": "c117",
+  "lang": "da",
+  "problem_text": "Lad X og Y være uafhængige, X Poissonfordelt med middelværdi 2 og Y Poissonfordelt med middelværdi 3.",
+  "stem_text": "Find P(X = 2 | X + Y = 5).",
+  "options": [
+   "C(5,2)(2/5)^2(3/5)^3",
+   "e^{−2}2^2/2",
+   "(2/5)^2",
+   "C(5,2)(1/2)^5",
+   "e^{−5}5^2/2"
+  ],
+  "section": "6.1",
+  "acceptable": [],
+  "problem_type": "6.1.conditional_given_sum",
+  "distributions": [
+   "poisson",
+   "binomial"
+  ],
+  "note": "Conditional distribution given a sum is binomial."
+ },
+ {
+  "id": "c118",
+  "lang": "en",
+  "problem_text": "A hen lays N eggs, where N has a Poisson distribution with mean 5. Each egg hatches with probability 0.4, independently of the others.",
+  "stem_text": "What is the distribution of the number of eggs that hatch?",
+  "options": [
+   "Poisson with mean 2",
+   "Poisson with mean 5",
+   "Binomial(5, 0.4)",
+   "Geometric(0.4)",
+   "Poisson with mean 3"
+  ],
+  "section": "6.1",
+  "acceptable": [
+   "3.5"
+  ],
+  "problem_type": "6.1.marginal_by_conditioning",
+  "distributions": [
+   "poisson",
+   "binomial"
+  ],
+  "note": "Marginal by conditioning on N."
+ },
+ {
+  "id": "c119",
+  "lang": "da",
+  "problem_text": "Den simultane fordeling af X og Y er givet ved: P(X=0,Y=1)=0.1, P(X=1,Y=1)=0.3, P(X=0,Y=2)=0.2, P(X=1,Y=2)=0.4.",
+  "stem_text": "Find P (X = 1 | Y = 2).",
+  "options": [
+   "2/3",
+   "0.4",
+   "0.6",
+   "3/4",
+   "0.7"
+  ],
+  "section": "6.1",
+  "acceptable": [],
+  "problem_type": null,
+  "distributions": [],
+  "note": "Conditional distribution from a joint table."
+ },
+ {
+  "id": "c120",
+  "lang": "da",
+  "problem_text": "Antallet af kunder N i en butik på en dag er Poissonfordelt med middelværdi 20. Hver kunde køber for et beløb med middelværdi 50 kr, uafhængigt af hinanden og af N.",
+  "stem_text": "Find middelværdien af den samlede omsætning på en dag.",
+  "options": [
+   "1000 kr",
+   "50 kr",
+   "20 kr",
+   "70 kr",
+   "2500 kr"
+  ],
+  "section": "6.2",
+  "acceptable": [],
+  "problem_type": "6.2.random_sum",
+  "distributions": [
+   "poisson"
+  ],
+  "note": "Expectation of a random sum."
+ },
+ {
+  "id": "c121",
+  "lang": "en",
+  "problem_text": "A fair die is rolled, and then a fair coin is tossed as many times as the number shown on the die.",
+  "stem_text": "Find the expected number of heads.",
+  "options": [
+   "1.75",
+   "3.5",
+   "3",
+   "1/2",
+   "2"
+  ],
+  "section": "6.2",
+  "acceptable": [],
+  "problem_type": "6.2.tower_rule",
+  "distributions": [
+   "binomial",
+   "discrete_uniform"
+  ],
+  "note": "Tower rule E(E(Y|X))."
+ },
+ {
+  "id": "c122",
+  "lang": "da",
+  "problem_text": "Lad N være Poissonfordelt med middelværdi 4, og lad X1, X2, ... være uafhængige, uafhængige af N, med middelværdi 2 og varians 1. Lad S = X1 + ... + XN.",
+  "stem_text": "Find Var(S).",
+  "options": [
+   "20",
+   "4",
+   "8",
+   "16",
+   "12"
+  ],
+  "section": "6.2",
+  "acceptable": [],
+  "problem_type": "6.2.random_sum",
+  "distributions": [
+   "poisson"
+  ],
+  "note": "Variance of a random sum."
+ },
+ {
+  "id": "c123",
+  "lang": "da",
+  "problem_text": "Lad X og Y have simultan tæthed f (x, y) = 6x for 0 < x < y < 1.",
+  "stem_text": "Find den betingede tæthed af X givet Y = y.",
+  "options": [
+   "2x/y² for 0 < x < y",
+   "6x for 0 < x < y",
+   "x/y for 0 < x < y",
+   "2x for 0 < x < 1",
+   "3x²/y³"
+  ],
+  "section": "6.3",
+  "acceptable": [],
+  "problem_type": "6.3.conditional_density",
+  "distributions": [],
+  "note": "Hard: shares garbled text with a 5.2 case; stem needs conditional density."
+ },
+ {
+  "id": "c124",
+  "lang": "en",
+  "problem_text": "Let X be uniformly distributed on (0, 1), and given X = x let Y be uniformly distributed on (0, x).",
+  "stem_text": "Find E(Y).",
+  "options": [
+   "1/4",
+   "1/2",
+   "1/3",
+   "1/8",
+   "1"
+  ],
+  "section": "6.3",
+  "acceptable": [
+   "6.2"
+  ],
+  "problem_type": null,
+  "distributions": [
+   "uniform"
+  ],
+  "note": "Conditioning on a continuous variable."
+ },
+ {
+  "id": "c125",
+  "lang": "da",
+  "problem_text": "Lad P være ligefordelt på (0, 1). Givet P = p kastes en mønt, der viser krone med sandsynlighed p, 10 gange uafhængigt.",
+  "stem_text": "Hvad er sandsynligheden for at mønten viser krone præcis 3 gange?",
+  "options": [
+   "1/11",
+   "C(10,3)/2^10",
+   "3/10",
+   "1/10",
+   "1/2"
+  ],
+  "section": "6.3",
+  "acceptable": [],
+  "problem_type": "6.3.integral_total_probability",
+  "distributions": [
+   "uniform",
+   "binomial",
+   "beta"
+  ],
+  "note": "Hard: binomial stem, but needs integral law of total probability."
+ },
+ {
+  "id": "c126",
+  "lang": "da",
+  "problem_text": "Lad X være eksponentialfordelt med rate 1, og givet X = x er Y eksponentialfordelt med rate x.",
+  "stem_text": "Find P(Y > 1).",
+  "options": [
+   "1/2",
+   "e^{−1}",
+   "e^{−2}",
+   "1 − e^{−1}",
+   "1/4"
+  ],
+  "section": "6.3",
+  "acceptable": [],
+  "problem_type": "6.3.integral_total_probability",
+  "distributions": [
+   "exponential"
+  ],
+  "note": "Integral law of total probability."
+ },
+ {
+  "id": "c127",
+  "lang": "en",
+  "problem_text": "X and Y have joint density f(x, y) = x + y for 0 < x < 1, 0 < y < 1.",
+  "stem_text": "Find P (Y < 1/2 | X = 1/2).",
+  "options": [
+   "3/8",
+   "1/2",
+   "1/4",
+   "5/8",
+   "1/3"
+  ],
+  "section": "6.3",
+  "acceptable": [],
+  "problem_type": "6.3.conditional_density",
+  "distributions": [],
+  "note": "Hard: garbled conditional on a continuous value."
+ },
+ {
+  "id": "c128",
+  "lang": "da",
+  "problem_text": "Måleusikkerheden på et instrument antages at være normalfordelt. Lad X være ligefordelt på (0, 2), og givet X = x er målingen Y normalfordelt med middelværdi x og varians 1.",
+  "stem_text": "Find middelværdien af Y.",
+  "options": [
+   "1",
+   "2",
+   "0",
+   "1/2",
+   "Kan ikke bestemmes"
+  ],
+  "section": "6.3",
+  "acceptable": [
+   "6.2"
+  ],
+  "problem_type": null,
+  "distributions": [
+   "uniform",
+   "normal"
+  ],
+  "note": "Hard: normal mentioned, but answer is conditional expectation with a continuous X."
+ },
+ {
+  "id": "c129",
+  "lang": "da",
+  "problem_text": "Det oplyses at Var(X) = 4, Var(Y) = 9 og Cov(X, Y) = −2.",
+  "stem_text": "Find Var(X + 2Y).",
+  "options": [
+   "32",
+   "40",
+   "48",
+   "36",
+   "24"
+  ],
+  "section": "6.4",
+  "acceptable": [],
+  "problem_type": "6.4.variance_with_covariance",
+  "distributions": [],
+  "note": "Variance of sum including covariance."
+ },
+ {
+  "id": "c130",
+  "lang": "en",
+  "problem_text": "The joint distribution of X and Y is: P(X=0,Y=0)=0.4, P(X=0,Y=1)=0.1, P(X=1,Y=0)=0.1, P(X=1,Y=1)=0.4.",
+  "stem_text": "Find the correlation between X and Y.",
+  "options": [
+   "0.6",
+   "0.4",
+   "0.3",
+   "0",
+   "0.15"
+  ],
+  "section": "6.4",
+  "acceptable": [],
+  "problem_type": "6.4.correlation",
+  "distributions": [
+   "bernoulli"
+  ],
+  "note": "Correlation from a joint table."
+ },
+ {
+  "id": "c131",
+  "lang": "da",
+  "problem_text": "10 kugler fordeles tilfældigt og uafhængigt i 4 kasser.",
+  "stem_text": "Find variansen af antallet af tomme kasser.",
+  "options": [
+   "4(3/4)^10 − 16(3/4)^20 + 12(1/2)^10",
+   "4(3/4)^10",
+   "4(3/4)^10(1 − (3/4)^10)",
+   "0",
+   "16(3/4)^20"
+  ],
+  "section": "6.4",
+  "acceptable": [],
+  "problem_type": "6.4.variance_with_covariance",
+  "distributions": [],
+  "note": "Hard: indicators with covariances, no distribution named."
+ },
+ {
+  "id": "c132",
+  "lang": "da",
+  "problem_text": "Lad X være ligefordelt på (−1, 1), og lad Y = X².",
+  "stem_text": "Find korrelationen mellem X og Y.",
+  "options": [
+   "0",
+   "1",
+   "−1",
+   "1/3",
+   "Kan ikke bestemmes"
+  ],
+  "section": "6.4",
+  "acceptable": [],
+  "problem_type": "6.4.correlation",
+  "distributions": [
+   "uniform"
+  ],
+  "note": "Hard: dependent but uncorrelated."
+ },
+ {
+  "id": "c133",
+  "lang": "en",
+  "problem_text": "A sample of 10 balls is drawn without replacement from an urn with 20 red and 30 white balls. Let X be the number of red balls in the sample.",
+  "stem_text": "Find Var(X).",
+  "options": [
+   "10·0.4·0.6·40/49",
+   "10·0.4·0.6",
+   "4",
+   "2.4·49/40",
+   "0.24"
+  ],
+  "section": "6.4",
+  "acceptable": [
+   "2.5"
+  ],
+  "problem_type": "6.4.variance_with_covariance",
+  "distributions": [
+   "hypergeometric"
+  ],
+  "note": "Hard: sampling text but variance needs covariance of indicators."
+ },
+ {
+  "id": "c134",
+  "lang": "da",
+  "problem_text": "Karaktererne X og Y i to fag for en tilfældig studerende antages at være todimensionalt normalfordelt med spredninger 2 og 3 og korrelation 0.5.",
+  "stem_text": "Find Var(X + Y).",
+  "options": [
+   "19",
+   "13",
+   "16",
+   "25",
+   "10"
+  ],
+  "section": "6.4",
+  "acceptable": [
+   "6.5"
+  ],
+  "problem_type": "6.4.variance_with_covariance",
+  "distributions": [
+   "bivariate_normal"
+  ],
+  "note": "Hard: bivariate normal text, but only Var of a sum with covariance is needed."
+ },
+ {
+  "id": "c135",
+  "lang": "da",
+  "problem_text": "Lad X og Y være todimensionalt normalfordelte med middelværdier 0, varianser 1 og korrelation 0.6.",
+  "stem_text": "Find E(Y | X = 2).",
+  "options": [
+   "1.2",
+   "0.6",
+   "2",
+   "0",
+   "0.36"
+  ],
+  "section": "6.5",
+  "acceptable": [],
+  "problem_type": "6.5.conditional_normal",
+  "distributions": [
+   "bivariate_normal"
+  ],
+  "note": "Conditional mean ρx."
+ },
+ {
+  "id": "c136",
+  "lang": "en",
+  "problem_text": "The heights of fathers and sons are bivariate normal, each with mean 175 cm and standard deviation 7 cm, and correlation 0.5.",
+  "stem_text": "Given that a father is 185 cm tall, what is the probability that his son is taller than 185 cm?",
+  "options": [
+   "1 − Φ(5/(7√0.75))",
+   "1 − Φ(10/7)",
+   "1 − Φ(5/7)",
+   "Φ(5/(7√0.75))",
+   "1/2"
+  ],
+  "section": "6.5",
+  "acceptable": [],
+  "problem_type": "6.5.conditional_normal",
+  "distributions": [
+   "bivariate_normal"
+  ],
+  "note": "Conditional distribution in bivariate normal."
+ },
+ {
+  "id": "c137",
+  "lang": "da",
+  "problem_text": "Lad (X, Y) være todimensionalt normalfordelt med E(X) = 1, E(Y) = 0, Var(X) = Var(Y) = 1 og korrelation ρ = 0.5.",
+  "stem_text": "Find P (X − Y > 1).",
+  "options": [
+   "1/2",
+   "1 − Φ(1)",
+   "Φ(1)",
+   "1 − Φ(1/√2)",
+   "0"
+  ],
+  "section": "6.5",
+  "acceptable": [
+   "6.4",
+   "5.3"
+  ],
+  "problem_type": "6.5.linear_combination_bivariate",
+  "distributions": [
+   "bivariate_normal"
+  ],
+  "note": "Linear combination of bivariate normal."
+ },
+ {
+  "id": "c138",
+  "lang": "da",
+  "problem_text": "Lad X og Y være standardnormalfordelte og todimensionalt normalfordelte med korrelation ρ = 0.",
+  "stem_text": "Hvilket af følgende udsagn er korrekt?",
+  "options": [
+   "X og Y er uafhængige",
+   "X og Y er afhængige",
+   "X + Y er ikke normalfordelt",
+   "Var(X+Y) = 0",
+   "P(X > Y) = 0"
+  ],
+  "section": "6.5",
+  "acceptable": [],
+  "problem_type": "6.5.independence_rho",
+  "distributions": [
+   "bivariate_normal",
+   "normal"
+  ],
+  "note": "Independence iff ρ = 0 for bivariate normal."
+ },
+ {
+  "id": "c139",
+  "lang": "en",
+  "problem_text": "Let X and Y be standard bivariate normal with correlation ρ = 1/2.",
+  "stem_text": "Find P(X > 0, Y > 0).",
+  "options": [
+   "1/3",
+   "1/4",
+   "1/2",
+   "1/6",
+   "3/4"
+  ],
+  "section": "6.5",
+  "acceptable": [],
+  "problem_type": null,
+  "distributions": [
+   "bivariate_normal"
+  ],
+  "note": "Hard: rotational symmetry argument in bivariate normal."
+ },
+ {
+  "id": "c140",
+  "lang": "da",
+  "problem_text": "Lad (X, Y) være todimensionalt normalfordelt med middelværdier 2 og 1, spredninger 1 og 2 og korrelation −0.25.",
+  "stem_text": "Find fordelingen af Z = 2X − Y.",
+  "options": [
+   "N(3, 9)",
+   "N(3, 7)",
+   "N(3, 8)",
+   "N(1, 9)",
+   "N(3, 3)"
+  ],
+  "section": "6.5",
+  "acceptable": [
+   "6.4"
+  ],
+  "problem_type": "6.5.linear_combination_bivariate",
+  "distributions": [
+   "bivariate_normal"
+  ],
+  "note": "Hard: SD given, Var(2X−Y) uses covariance."
+ }
+]
