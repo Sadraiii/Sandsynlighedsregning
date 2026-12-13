@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Main window: no extra permissions; the UI only talks to the local backend over HTTP.",
+  "windows": ["main"],
+  "permissions": ["core:default"]
+}
