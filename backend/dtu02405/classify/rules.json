@@ -1,0 +1,2664 @@
+{
+ "version": "rules-2",
+ "notes": "Lexicon rules for Pitman sections 1.1-6.5 (Danish+English). Weights: 3 defining, 2 strong, 1 supporting, negative = points to another section. Problem-type patterns add half weight to parent.",
+ "topics": {
+  "1.1": [
+   {
+    "re": "\\blige sandsynlige\\b",
+    "w": 2
+   },
+   {
+    "re": "\\bequally likely\\b",
+    "w": 2
+   },
+   {
+    "re": "\\bterning(er|en|erne)?\\b",
+    "w": 0.7
+   },
+   {
+    "re": "\\bdice\\b|\\bdie\\b",
+    "w": 0.7
+   },
+   {
+    "re": "\\bspillekort|\\bkortspil|\\bkort(et|ene)? (fra|i) (et|en) (sædvanligt |almindeligt )?(spil|bunke)|\\bdeck of cards\\b|\\b52 (kort|cards)\\b",
+    "w": 1.5
+   },
+   {
+    "re": "\\bmønt(en|er|kast)?\\b|\\bcoin\\b|plat (eller|og) krone",
+    "w": 0.7
+   },
+   {
+    "re": "\\budfaldsrum|\\bsample space\\b|\\boutcome space\\b",
+    "w": 1.5
+   },
+   {
+    "re": "\\bgunstige\\b|\\bfavou?rable\\b",
+    "w": 1
+   },
+   {
+    "re": "\\bsymmetri(sk)?\\b",
+    "w": 0.5
+   }
+  ],
+  "1.1.count_ratio": [
+   {
+    "re": "\\bgunstige\\b.*\\bmulige\\b|antal gunstige|favou?rable outcomes",
+    "w": 3
+   },
+   {
+    "re": "\\b(to|two|2) terning(er)?\\b|\\btwo dice\\b|\\bkaster (to|tre|2|3) terning",
+    "w": 2
+   }
+  ],
+  "1.1.odds": [
+   {
+    "re": "\\bodds\\b",
+    "w": 3
+   },
+   {
+    "re": "\\bpayoff odds|\\bfair odds|\\bodds (for|imod|against|in favou?r)",
+    "w": 3
+   }
+  ],
+  "1.2": [
+   {
+    "re": "\\brelativ(e)? hyppighed|\\brelative frequenc",
+    "w": 3
+   },
+   {
+    "re": "\\bsubjektiv sandsynlighed|\\bsubjective probabilit|\\bopinion\\b",
+    "w": 2
+   },
+   {
+    "re": "\\bi det lange l[øo]b|\\bin the long run\\b|\\blong[- ]run\\b",
+    "w": 2
+   },
+   {
+    "re": "\\bfrekvens(en)?\\b",
+    "w": 1
+   },
+   {
+    "re": "\\bgentag(es|ne)? (mange|et stort antal) gange|\\brepeated (many|a large number of) times",
+    "w": 1.5
+   },
+   {
+    "re": "\\bfrekvensfortolkning|\\bfrequency interpretation|\\brelativ(e)? hyppighed|\\blong[- ]run|\\bi det lange løb|\\bin the long run",
+    "w": 4
+   },
+   {
+    "re": "\\bbedste skøn\\b|\\bbest estimate\\b|\\bandel(en)? af\\b.{0,80}\\bsandsynlighed",
+    "w": 1.5
+   }
+  ],
+  "1.2.relative_frequency": [
+   {
+    "re": "\\brelativ(e)? hyppighed|\\brelative frequenc",
+    "w": 3
+   },
+   {
+    "re": "\\bbedste skøn\\b|\\bbest estimate\\b|\\bandel(en)? af\\b.{0,80}\\bsandsynlighed",
+    "w": 3
+   }
+  ],
+  "1.3": [
+   {
+    "re": "p\\s*\\(\\s*a\\s*(∪|u|or|eller)\\s*b\\s*\\)",
+    "w": 2.5
+   },
+   {
+    "re": "∪",
+    "w": 1
+   },
+   {
+    "re": "\\bforeningsm[æa]ngde|\\bunion\\b",
+    "w": 2
+   },
+   {
+    "re": "\\bdisjunkte\\b|\\bdisjoint\\b|\\bmutually exclusive\\b|\\bgensidigt udelukkende\\b",
+    "w": 2
+   },
+   {
+    "re": "\\bkomplement|\\bcomplement\\b",
+    "w": 1.5
+   },
+   {
+    "re": "\\binklusion[- ]?eksklusion|\\binclusion[- ]exclusion\\b",
+    "w": 3
+   },
+   {
+    "re": "\\bmindst (en|én|et|ét|1)\\b|\\bat least one\\b",
+    "w": 1.5
+   },
+   {
+    "re": "\\bfællesm[æa]ngde|\\bintersection\\b|∩",
+    "w": 1
+   },
+   {
+    "re": "\\bhverken\\b|\\bneither\\b",
+    "w": 1
+   },
+   {
+    "re": "\\buden at\\b|\\bbut not\\b|\\bmen ikke\\b|\\bhverken\\b|\\bneither\\b",
+    "w": 1.25
+   }
+  ],
+  "1.3.union_from_parts": [
+   {
+    "re": "p\\s*\\(\\s*a\\s*(∪|u)\\s*b\\s*\\)|\\bunion\\b|\\bforeningsm[æa]ngde|\\binklusion[- ]?eksklusion|\\binclusion[- ]exclusion",
+    "w": 2.5
+   },
+   {
+    "re": "\\b(a eller b|a or b|mindst (en|én) af (de|begge)|at least one of (the|a and b))\\b",
+    "w": 1.5
+   },
+   {
+    "re": "\\buden at\\b|\\bbut not\\b|\\bmen ikke\\b|\\bhverken\\b|\\bneither\\b",
+    "w": 2.5
+   }
+  ],
+  "1.3.complement_at_least_one": [
+   {
+    "re": "\\bmindst (en|én|et|ét|1)\\b|\\bat least one\\b",
+    "w": 2.5
+   },
+   {
+    "re": "\\bingen af\\b|\\bnone of\\b",
+    "w": 1
+   }
+  ],
+  "1.4": [
+   {
+    "re": "\\bbetinget sandsynlighed|\\bconditional probabilit",
+    "w": 3
+   },
+   {
+    "re": "\\bgivet at\\b|\\bgiven that\\b",
+    "w": 1
+   },
+   {
+    "re": "\\btotal sandsynlighed|\\bloven om total|\\blaw of total probabilit|\\brule of average",
+    "w": 2.5
+   },
+   {
+    "re": "\\btr(æ|ae)diagram|\\btree diagram|\\bsandsynlighedstr(æ|ae)",
+    "w": 2.5
+   },
+   {
+    "re": "\\buafh(?:æ|ae)ngige h(?:æ|ae)ndelser|\\bindependent events\\b",
+    "w": 2
+   },
+   {
+    "re": "\\bp\\s*\\(\\s*a\\s*\\|\\s*b\\s*\\)",
+    "w": 1.5
+   },
+   {
+    "re": "\\bmultiplikationsreglen|\\bmultiplication rule",
+    "w": 2
+   },
+   {
+    "re": "\\btilf(æ|ae)ldigt valgt (urne|kasse|æske|mønt)|\\bfrom (a|one) (randomly chosen )?(urn|box)\\b",
+    "w": 1
+   },
+   {
+    "re": "\\bbetinget (t(?:æ|ae)thed|middelv(?:æ|ae)rdi|fordeling|forventning|varians)|\\bconditional (density|expectation|distribution|variance)",
+    "w": -2
+   },
+   {
+    "re": "\\b(givet at|given that)\\b.{0,30}\\b(mindst|at least)\\b",
+    "w": 3
+   },
+   {
+    "re": "\\bh(æ|ae)ndelsen at\\b.{0,200}\\bh(æ|ae)ndelsen at\\b|\\bthe event that\\b.{0,200}\\bthe event that\\b",
+    "w": 1.5,
+    "scope": "all"
+   },
+   {
+    "re": "\\b(når|hvis)\\b.{0,80}\\bmed sandsynlighed\\b.{0,200}\\b(når|hvis|ellers)\\b.{0,80}\\bmed sandsynlighed",
+    "w": 1.5,
+    "scope": "all"
+   },
+   {
+    "re": "\\b(if|when)\\b.{0,80}\\bprobability\\b.{0,200}\\b(if|when|otherwise)\\b.{0,80}\\bprobability",
+    "w": 1.5,
+    "scope": "all"
+   },
+   {
+    "re": "p\\s*\\(\\s*b\\s*\\|\\s*a\\b.*\\bfind p\\s*\\(\\s*b\\s*\\)",
+    "w": 1.5,
+    "scope": "all"
+   },
+   {
+    "re": "\\bhalvdelen af\\b|\\b\\d+ ?% af (befolkningen|kunderne|de studerende|bilerne|emnerne)|\\bhalf of the (population|people)",
+    "w": 0.75
+   },
+   {
+    "re": "p\\s*\\(\\s*(\\w)\\s*\\|\\s*(\\w)\\s*\\).{0,80}p\\s*\\(\\s*\\1\\s*\\|\\s*\\2\\s*(c|ᶜ|\\^c|')",
+    "w": 2.0,
+    "scope": "all"
+   },
+   {
+    "re": "\\bi \\d+[\\d.,]* ?% af (de )?tilf(æ|ae)lde(ne)?,? hvor\\b|\\bin \\d+ ?% of (the )?cases (where|when)\\b",
+    "w": 1.25
+   },
+   {
+    "re": "p\\s*\\(\\s*a\\s*∩\\s*b\\s*\\)\\s*=\\s*p\\s*\\(\\s*a\\s*\\)\\s*[·\\*]?\\s*p\\s*\\(\\s*b\\s*\\)",
+    "w": 2.0
+   }
+  ],
+  "1.4.tree_diagram": [
+   {
+    "re": "\\btr(æ|ae)diagram|\\btree diagram",
+    "w": 3
+   },
+   {
+    "re": "\\bførst\\b.*\\bdernæst\\b|\\bfirst\\b.*\\bthen\\b",
+    "w": 0.5
+   }
+  ],
+  "1.4.total_probability": [
+   {
+    "re": "\\btotal sandsynlighed|\\blaw of total probabilit|\\brule of average",
+    "w": 3
+   },
+   {
+    "re": "\\b(fra|af) (fabrik|maskine|leverandør)(en|er|erne)? (a|b|c)\\b|\\bmachine (a|b|c)\\b|\\bfactory\\b",
+    "w": 1.5
+   },
+   {
+    "re": "\\b(når|hvis)\\b.{0,80}\\bmed sandsynlighed\\b.{0,200}\\b(når|hvis|ellers)\\b.{0,80}\\bmed sandsynlighed",
+    "w": 3,
+    "scope": "all"
+   },
+   {
+    "re": "\\b(if|when)\\b.{0,80}\\bprobability\\b.{0,200}\\b(if|when|otherwise)\\b.{0,80}\\bprobability",
+    "w": 3,
+    "scope": "all"
+   },
+   {
+    "re": "p\\s*\\(\\s*b\\s*\\|\\s*a\\b.*\\bfind p\\s*\\(\\s*b\\s*\\)",
+    "w": 3,
+    "scope": "all"
+   },
+   {
+    "re": "\\bhalvdelen af\\b|\\b\\d+ ?% af (befolkningen|kunderne|de studerende|bilerne|emnerne)|\\bhalf of the (population|people)",
+    "w": 1.5
+   },
+   {
+    "re": "p\\s*\\(\\s*(\\w)\\s*\\|\\s*(\\w)\\s*\\).{0,80}p\\s*\\(\\s*\\1\\s*\\|\\s*\\2\\s*(c|ᶜ|\\^c|')",
+    "w": 4,
+    "scope": "all"
+   },
+   {
+    "re": "\\bi \\d+[\\d.,]* ?% af (de )?tilf(æ|ae)lde(ne)?,? hvor\\b|\\bin \\d+ ?% of (the )?cases (where|when)\\b",
+    "w": 2.5
+   }
+  ],
+  "1.4.independence_check": [
+   {
+    "re": "\\ber (h(?:æ|ae)ndelserne|a og b) uafh(?:æ|ae)ngige|\\bare (the events|a and b) independent|uafh(?:æ|ae)ngige h(?:æ|ae)ndelser",
+    "w": 2.5
+   },
+   {
+    "re": "p\\s*\\(\\s*a\\s*∩\\s*b\\s*\\)\\s*=\\s*p\\s*\\(\\s*a\\s*\\)\\s*[·\\*]?\\s*p\\s*\\(\\s*b\\s*\\)",
+    "w": 4
+   }
+  ],
+  "1.5": [
+   {
+    "re": "\\bbayes\\b",
+    "w": 3
+   },
+   {
+    "re": "\\ba posteriori|\\bposterior\\b|\\bprior\\b|\\ba priori",
+    "w": 2.5
+   },
+   {
+    "re": "\\btesten er positiv|\\btest(en)? (er|viser) (positiv|negativ)|\\bpositiv(e)? test|\\btests positive|\\bpositive test",
+    "w": 2.5
+   },
+   {
+    "re": "\\bsygdom(men)?\\b|\\bdisease\\b|\\bsyg(e)?\\b",
+    "w": 1
+   },
+   {
+    "re": "\\bfalsk(e)? (positiv|negativ)|\\bfalse (positive|negative)",
+    "w": 2
+   },
+   {
+    "re": "\\bscreening",
+    "w": 2
+   },
+   {
+    "re": "\\bhvad er sandsynligheden for at .{0,60}givet at|\\bprobability that .{0,60} given that",
+    "w": 0.5
+   },
+   {
+    "re": "\\b(kom|stammer|kommer|var) fra\\b|\\bproduced by\\b|\\bcame from\\b|\\bwas (chosen|drawn|taken) from\\b|\\bblev valgt\\b",
+    "w": 1.5
+   },
+   {
+    "re": "\\bviser sig at være\\b|\\bis found to be\\b|\\bturns out to be\\b|\\bdet observeres\\b|\\bis observed\\b",
+    "w": 1.0
+   },
+   {
+    "re": "\\b(givet at|given that)\\b.{0,120}\\b(sandsynligheden for at|probability that)\\b.{0,60}\\b(var|was|were|blev|havde|had)\\b",
+    "w": 2.0
+   },
+   {
+    "re": "\\bprobability that .{0,40}\\bwas (picked|chosen|selected|used)|\\bsandsynligheden for at .{0,40}\\b(var|blev) (valgt|brugt|udtrukket)",
+    "w": 2.0
+   },
+   {
+    "re": "^(hvis|når|givet|if|when|given)\\b.{0,120}\\b(sandsynlighed(en)?|probability)\\b",
+    "w": 1.5
+   },
+   {
+    "re": "\\bpå basis af (ovenstående|disse) oplysninger\\b|\\bog (den|denne|personen|vedkommende|kuglen|komponenten|enheden) (er|var|viser)\\b|\\bpositivt udslag\\b|\\btesten? (giver|viser) positiv",
+    "w": 1.25
+   },
+   {
+    "re": "\\b(har|havde) været\\b|\\b(has|had) been\\b",
+    "w": 1.25
+   }
+  ],
+  "1.5.posterior": [
+   {
+    "re": "\\bbayes|\\ba posteriori|\\bposterior",
+    "w": 3
+   },
+   {
+    "re": "\\b(kom|stammer|kommer|var) fra\\b|\\bproduced by\\b|\\bcame from\\b|\\bwas (chosen|drawn|taken) from\\b|\\bblev valgt\\b",
+    "w": 3
+   },
+   {
+    "re": "\\bviser sig at være\\b|\\bis found to be\\b|\\bturns out to be\\b|\\bdet observeres\\b|\\bis observed\\b",
+    "w": 2
+   },
+   {
+    "re": "\\b(givet at|given that)\\b.{0,120}\\b(sandsynligheden for at|probability that)\\b.{0,60}\\b(var|was|were|blev|havde|had)\\b",
+    "w": 4
+   },
+   {
+    "re": "\\bprobability that .{0,40}\\bwas (picked|chosen|selected|used)|\\bsandsynligheden for at .{0,40}\\b(var|blev) (valgt|brugt|udtrukket)",
+    "w": 4
+   },
+   {
+    "re": "^(hvis|når|givet|if|when|given)\\b.{0,120}\\b(sandsynlighed(en)?|probability)\\b",
+    "w": 3
+   },
+   {
+    "re": "\\bpå basis af (ovenstående|disse) oplysninger\\b|\\bog (den|denne|personen|vedkommende|kuglen|komponenten|enheden) (er|var|viser)\\b|\\bpositivt udslag\\b|\\btesten? (giver|viser) positiv",
+    "w": 2.5
+   },
+   {
+    "re": "\\b(har|havde) været\\b|\\b(has|had) been\\b",
+    "w": 2.5
+   }
+  ],
+  "1.5.screening_test": [
+   {
+    "re": "\\btesten er positiv|\\btest(en)? (er|viser) (positiv|negativ)|\\bpositiv(e)? test|\\btests positive|\\bfalsk(e)? positiv|\\bfalse positive|\\bscreening|\\bsensitivitet|\\bsensitivity|\\bspecificitet|\\bspecificity",
+    "w": 3
+   }
+  ],
+  "1.6": [
+   {
+    "re": "\\bf(?:ø|oe|o)dselsdag|\\bbirthday",
+    "w": 3
+   },
+   {
+    "re": "\\b(n|alle|samtlige|hver(t|en)?) (af de )?uafh(?:æ|ae)ngige (forsøg|h(?:æ|ae)ndelser|komponenter)|\\bn independent (trials|events|components)",
+    "w": 2
+   },
+   {
+    "re": "\\bkomponent(er|erne)?\\b|\\bcomponents?\\b",
+    "w": 1
+   },
+   {
+    "re": "\\bseriel(t)?\\b|\\bparallel(t|forbundet)?\\b|\\bin series\\b",
+    "w": 2
+   },
+   {
+    "re": "\\bsystemet (virker|fungerer)|\\bsystem works|\\bsystem functions",
+    "w": 2
+   },
+   {
+    "re": "\\b(alle|alle de) (forskellige|forskellig)|\\ball different\\b",
+    "w": 1.5
+   },
+   {
+    "re": "\\b365\\b",
+    "w": 2
+   },
+   {
+    "re": "\\blevetid|\\blifetime|\\beksponentialfordelt|\\bexponentially distributed",
+    "w": -3,
+    "scope": "all"
+   },
+   {
+    "re": "\\b(alle|all)\\b.{0,40}\\b(forskellig(e|t)?|different|distinct)\\b",
+    "w": 1.5
+   }
+  ],
+  "1.6.birthday_product": [
+   {
+    "re": "\\bf(?:ø|oe|o)dselsdag|\\bbirthday|\\b365\\b",
+    "w": 3
+   },
+   {
+    "re": "\\b(alle|samtlige) (er )?forskellige|\\ball (are )?different",
+    "w": 1.5
+   },
+   {
+    "re": "\\b(alle|all)\\b.{0,40}\\b(forskellig(e|t)?|different|distinct)\\b",
+    "w": 3
+   }
+  ],
+  "1.6.n_independent_events": [
+   {
+    "re": "\\bseriel(t)?\\b|\\bparallel(t|forbundet)?\\b|\\bin series\\b|\\bsystemet (virker|fungerer)|\\bsystem (works|functions)",
+    "w": 3
+   },
+   {
+    "re": "\\bn uafh(?:æ|ae)ngige|\\bn independent",
+    "w": 1.5
+   }
+  ],
+  "1.A": [
+   {
+    "re": "\\bp(?:å|aa|a) hvor mange m(?:å|aa|a)der|\\bhvor mange (forskellige )?m(?:å|aa|a)der|\\bin how many ways|\\bhow many (different )?ways",
+    "w": 3
+   },
+   {
+    "re": "\\bpermutation",
+    "w": 2.5
+   },
+   {
+    "re": "\\bkombination(er)?\\b|\\bcombinations?\\b",
+    "w": 1.5
+   },
+   {
+    "re": "\\bbinomialkoefficient|\\bbinomial coefficient",
+    "w": 2
+   },
+   {
+    "re": "\\bmultinomialkoefficient|\\bmultinomial coefficient",
+    "w": 3
+   },
+   {
+    "re": "\\b(ordnet|uordnet|ordered|unordered) (udtag|stikprøve|sample|selection)",
+    "w": 1.5
+   },
+   {
+    "re": "\\bfakultet|\\bfactorial|\\d!",
+    "w": 1.5
+   },
+   {
+    "re": "\\bopstilles? i (en )?r(?:æ|ae)kke|\\barranged in a row|\\bline up\\b|\\bsidde ved et (rundt )?bord",
+    "w": 2
+   },
+   {
+    "re": "\\bhvor mange (forskellige )?(udfald|kombinationer|hold|grupper|komitéer|udvalg)|\\bhow many (different )?(outcomes|committees|teams|groups)",
+    "w": 2
+   },
+   {
+    "re": "\\banagram|\\bbogstaver(ne)? i ordet|\\bletters (of|in) the word",
+    "w": 3
+   },
+   {
+    "re": "\\bhvor mange (mulige|forskellige|måder)|\\bhow many (ways|different|possible)\\b|\\bantal(let)? (mulige|forskellige) (måder|kombinationer|koder|ord)",
+    "w": 4
+   }
+  ],
+  "1.A.permutations": [
+   {
+    "re": "\\bpermutation|\\bopstilles? i (en )?r(?:æ|ae)kke|\\barranged in a row|\\brækkefølge(r)?\\b|\\border(ings)?\\b.*\\bhow many",
+    "w": 2.5
+   }
+  ],
+  "1.A.combinations": [
+   {
+    "re": "\\budvalg\\b|\\bkomit(é|e)|\\bcommittee|\\bkombination(er)?\\b|\\bcombinations?\\b|\\bbinomialkoefficient|\\bbinomial coefficient",
+    "w": 2.5
+   }
+  ],
+  "1.A.multinomial_coefficient": [
+   {
+    "re": "\\bmultinomialkoefficient|\\bmultinomial coefficient|\\banagram|\\bbogstaver(ne)? i ordet|\\bletters (of|in) the word",
+    "w": 3
+   }
+  ],
+  "2.1": [
+   {
+    "re": "\\bbinomialfordel(t|ingen|ing)|\\bbinomially distributed|\\bbinomial distribution",
+    "w": 3
+   },
+   {
+    "re": "\\bbin\\s*\\(",
+    "w": 2
+   },
+   {
+    "re": "\\b(præcis|netop|eksakt|exactly) \\w+ (gange|plat|krone|seks(ere)?|succes(er)?|times|heads|tails|sixes|successes)\\b",
+    "w": 2
+   },
+   {
+    "re": "\\bbernoulli(-?forsøg| trials)?\\b",
+    "w": 1.5
+   },
+   {
+    "re": "\\buafh(?:æ|ae)ngige (forsøg|kast|gentagelser)|\\bindependent trials\\b",
+    "w": 1.5
+   },
+   {
+    "re": "\\bmest sandsynlige (antal|værdi)|\\bmost likely (number|value)|\\bmode\\b|\\btypetal",
+    "w": 2
+   },
+   {
+    "re": "\\bsucces(sandsynlighed|er)?\\b|\\bsuccess(es)?\\b",
+    "w": 1
+   },
+   {
+    "re": "\\bapproksim|\\btiln(?:æ|ae)rm|\\bapprox",
+    "w": -1
+   },
+   {
+    "re": "(?=.*\\b\\d+ (gange|emner|spørgsmål|personer|kast|forsøg|times|items|trials|questions|throws))(?=.*\\b(uafh(æ|ae)ngig|independent|tilf(æ|ae)ldigt|gætter|guess))(?=.*\\b(præcis|mindst|højst|exactly|at least|at most) \\d+)",
+    "w": 2.5,
+    "scope": "all"
+   },
+   {
+    "re": "(approksim|tiln(æ|ae)rm|approximat)",
+    "w": -1.5,
+    "scope": "all"
+   },
+   {
+    "re": "\\bhver af (værdierne|siderne|øjentallene)\\b|\\beach of the (values|faces|numbers)\\b",
+    "w": -3
+   },
+   {
+    "re": "\\bpræcis \\d+ (rigtige|af|ud af|gange)|\\bexactly \\d+ (out of|of|times)\\b",
+    "w": 1.5
+   },
+   {
+    "re": "(?=.*\\b(uafh(æ|ae)ngig|independent|risiko|tilf(æ|ae)ldigt valgt))(?=.*\\b(højst|højest|mindst|præcis|netop|ingen|nogen|at most|at least|exactly|none)\\b.{0,40}\\b(ud )?af (de )?(\\d+|to|tre|fire|fem|seks|ti)\\b|.*\\bi en (bakke|pakke|kasse|æske) med \\d+)",
+    "w": 1.5,
+    "scope": "all"
+   },
+   {
+    "re": "\\b(et )?(lige|ulige) antal\\b|\\bantal(let)?\\b.{0,30}\\baf de (to|tre|fire|fem|seks|syv|otte|ni|ti|\\d+)\\b|\\bud af \\d+\\b",
+    "w": 1.25
+   },
+   {
+    "re": "\\bhyppigst forekommende\\b|\\bmest sandsynlige værdi\\b|\\bmost (likely|probable) value\\b",
+    "w": 1.5
+   },
+   {
+    "re": "\\b(\\w+|\\d+) (or more|eller flere|eller færre|or fewer)\\b.{0,40}\\b(out of|ud af|af de) \\d+",
+    "w": 1.5
+   }
+  ],
+  "2.1.binomial_pk": [
+   {
+    "re": "\\b(præcis|netop|eksakt|exactly) \\w+ (gange|plat|krone|seks(ere)?|succes(er)?|af dem|times|heads|tails|sixes|successes|of them)\\b",
+    "w": 2.5
+   },
+   {
+    "re": "\\bpræcis \\d+ (rigtige|af|ud af|gange)|\\bexactly \\d+ (out of|of|times)\\b",
+    "w": 3
+   },
+   {
+    "re": "(?=.*\\b(uafh(æ|ae)ngig|independent|risiko|tilf(æ|ae)ldigt valgt))(?=.*\\b(højst|højest|mindst|præcis|netop|ingen|nogen|at most|at least|exactly|none)\\b.{0,40}\\b(ud )?af (de )?(\\d+|to|tre|fire|fem|seks|ti)\\b|.*\\bi en (bakke|pakke|kasse|æske) med \\d+)",
+    "w": 3,
+    "scope": "all"
+   },
+   {
+    "re": "\\b(et )?(lige|ulige) antal\\b|\\bantal(let)?\\b.{0,30}\\baf de (to|tre|fire|fem|seks|syv|otte|ni|ti|\\d+)\\b|\\bud af \\d+\\b",
+    "w": 2.5
+   },
+   {
+    "re": "\\b(\\w+|\\d+) (or more|eller flere|eller færre|or fewer)\\b.{0,40}\\b(out of|ud af|af de) \\d+",
+    "w": 3
+   }
+  ],
+  "2.1.binomial_mode": [
+   {
+    "re": "\\bmest sandsynlige (antal|værdi)|\\bmost likely (number|value)|\\bmode\\b|\\btypetal",
+    "w": 3
+   },
+   {
+    "re": "\\bhyppigst forekommende\\b|\\bmest sandsynlige værdi\\b|\\bmost (likely|probable) value\\b",
+    "w": 3
+   }
+  ],
+  "2.1.binomial_parameters": [
+   {
+    "re": "\\bbestem (n|p)\\b(?!\\s*\\()|\\bfind (n|p)\\b(?!\\s*\\()|\\bparametr(e|ene)(ne)? (n|p)|\\bparameters n and p",
+    "w": 2.5
+   }
+  ],
+  "2.2": [
+   {
+    "re": "\\bnormalapproksimation|\\bnormal approximation|\\bapproksimer(es|et)? (med|ved) (en |den )?normal",
+    "w": 3
+   },
+   {
+    "re": "\\bkontinuitetskorrektion|\\bcontinuity correction|\\bhalv(-| )?korrektion",
+    "w": 3
+   },
+   {
+    "re": "\\b(approksimativ|tiln(?:æ|ae)rmet|tilnærmelsesvis|approximately|approximate)\\b",
+    "w": 1
+   },
+   {
+    "re": "\\bkvadratrodsloven|\\bsquare root law|\\bsquare-root law",
+    "w": 3
+   },
+   {
+    "re": "\\bantal\\b.{0,40}\\bud af\\b|\\bnumber of\\b.{0,40}\\bout of\\b",
+    "w": 1
+   },
+   {
+    "re": "\\b(\\d{3,}|tusind|thousand|million)\\s+(kast|forsøg|gange|personer|tosses|trials|times|people)",
+    "w": 1.5
+   },
+   {
+    "re": "\\bstore tals lov|\\blaw of large numbers|\\blaw of averages",
+    "w": 1.5
+   },
+   {
+    "re": "(?=.*\\b(approksim|tiln(æ|ae)rm|approximat))(?=.*(sandsynlighed|probability) (0[.,][1-9]\\d*|[1-9]\\d ?%))(?=.*\\b(uafh(æ|ae)ngig|independent))(?!.*\\b(summen|the sum|gennemsnit|average)\\b)",
+    "w": 1.5,
+    "scope": "all"
+   },
+   {
+    "re": "\\b(andel(en)?|proportion|fraction)\\b.{0,60}\\b(within|inden for|højst|afviger)\\b",
+    "w": 1.5
+   },
+   {
+    "re": "(?=.*\\b\\d{3,}\\b)(?=.*\\b(højst|højest|mindst|at most|at least|flere end|more than|færre end|fewer than)\\s+\\d+)(?=.*\\d+[\\d.,]* ?%)",
+    "w": 1.5,
+    "scope": "all"
+   },
+   {
+    "re": "\\brimeligt bud\\b|\\bgood judgement\\b|\\btilnærmes bedst\\b|\\beventuelt approksimativt\\b|\\bpossibly approximately\\b|\\bbestemmes eller tilnærmes\\b",
+    "w": 1.5
+   }
+  ],
+  "2.2.continuity_correction": [
+   {
+    "re": "\\bkontinuitetskorrektion|\\bcontinuity correction|\\bhalv(-| )?korrektion",
+    "w": 2.5
+   },
+   {
+    "re": "(?=.*\\b(approksim|tiln(æ|ae)rm|approximat))(?=.*(sandsynlighed|probability) (0[.,][1-9]\\d*|[1-9]\\d ?%))(?=.*\\b(uafh(æ|ae)ngig|independent))(?!.*\\b(summen|the sum|gennemsnit|average)\\b)",
+    "w": 3,
+    "scope": "all"
+   },
+   {
+    "re": "(?=.*\\b\\d{3,}\\b)(?=.*\\b(højst|højest|mindst|at most|at least|flere end|more than|færre end|fewer than)\\s+\\d+)(?=.*\\d+[\\d.,]* ?%)",
+    "w": 3,
+    "scope": "all"
+   }
+  ],
+  "2.2.square_root_law": [
+   {
+    "re": "\\bkvadratrodsloven|\\bsquare[- ]root law|\\b(relativ(e)? )?(hyppighed|andel|frekvens|proportion).{0,60}\\b(inden for|within)\\b",
+    "w": 3
+   },
+   {
+    "re": "\\b(andel(en)?|proportion|fraction)\\b.{0,60}\\b(within|inden for|højst|afviger)\\b",
+    "w": 3
+   }
+  ],
+  "2.3": [
+   {
+    "re": "\\bmest sandsynlige (antal|værdi)\\b.{0,60}\\b(store|stort|large)\\b",
+    "w": 1.5
+   },
+   {
+    "re": "\\bsandsynlighed(en)? for (et|en) (bestemt|enkelt) (antal|værdi)|\\bprobability of (a|one) particular (number|value)",
+    "w": 1.5
+   },
+   {
+    "re": "\\bsqrt\\s*\\(\\s*2\\s*π|1\\s*/\\s*sqrt\\s*\\(\\s*2\\s*π\\s*n|√\\s*\\(?\\s*2\\s*π",
+    "w": 1.5
+   },
+   {
+    "re": "\\b(central(e)?|midterste|central term|centralt led)\\b",
+    "w": 1
+   },
+   {
+    "re": "\\bstirling",
+    "w": 3
+   },
+   {
+    "re": "\\bhvor mange standardafvigelser|\\bhow many standard deviations",
+    "w": 1
+   },
+   {
+    "re": "p\\s*\\(\\s*k\\s*\\)\\s*/\\s*p\\s*\\(\\s*k\\s*[-−]\\s*1",
+    "w": 5
+   },
+   {
+    "re": "\\bconsecutive\\b|\\bp\\s*\\(\\s*k\\s*\\+\\s*1\\s*\\)\\s*/\\s*p\\s*\\(\\s*k",
+    "w": 3
+   }
+  ],
+  "2.4": [
+   {
+    "re": "\\bpoissonapproksimation|\\bpoisson approximation|\\bapproksimer(es|et)? (med|ved) (en |den )?poisson",
+    "w": 3
+   },
+   {
+    "re": "\\bsj(?:æ|ae)ld(ne|en)? h(?:æ|ae)ndelse|\\brare events?\\b",
+    "w": 2.5
+   },
+   {
+    "re": "\\b(lille|små|small) (sandsynlighed|p)\\b.{0,60}\\b(stor(t|e)?|large) n\\b|\\bn (stor|large).{0,40}p (lille|small)",
+    "w": 3
+   },
+   {
+    "re": "\\b1\\s*/\\s*\\d{3,}\\b|\\b0[.,]00\\d+",
+    "w": 0.5
+   },
+   {
+    "re": "\\b(lotteri|lodseddel|lottery|ticket)",
+    "w": 1
+   },
+   {
+    "re": "\\bpoisson\\b",
+    "w": 0.5
+   },
+   {
+    "re": "(?=.*\\b(approksim|tiln(æ|ae)rm|approximat))(?=.*(\\b0[.,]0\\d+|\\b0[.,]\\d+ ?%|\\b1/\\d{3,}|\\b1 ?‰))(?=.*\\b\\d{3,}\\b)(?!.*\\b(andel(en)?|proportion|fraction)\\b)",
+    "w": 1.75,
+    "scope": "all"
+   },
+   {
+    "re": "\\btrykfejl|\\bmisprint|\\bfordelt tilf(æ|ae)ldigt over\\b|\\bdistributed at random over\\b",
+    "w": 1.5
+   }
+  ],
+  "2.4.rare_events": [
+   {
+    "re": "\\bpoissonapproksimation|\\bpoisson approximation|\\bsj(?:æ|ae)ld(ne|en)? h(?:æ|ae)ndelse|\\brare events?",
+    "w": 3
+   },
+   {
+    "re": "\\b(approksim|tiln(?:æ|ae)rm|approx)\\w*.{0,60}\\bpoisson|\\bpoisson.{0,60}\\b(approksim|tiln(?:æ|ae)rm|approx)",
+    "w": 2.5
+   },
+   {
+    "re": "(?=.*\\b(approksim|tiln(æ|ae)rm|approximat))(?=.*(\\b0[.,]0\\d+|\\b0[.,]\\d+ ?%|\\b1/\\d{3,}|\\b1 ?‰))(?=.*\\b\\d{3,}\\b)(?!.*\\b(andel(en)?|proportion|fraction)\\b)",
+    "w": 3.5,
+    "scope": "all"
+   },
+   {
+    "re": "\\btrykfejl|\\bmisprint|\\bfordelt tilf(æ|ae)ldigt over\\b|\\bdistributed at random over\\b",
+    "w": 3
+   }
+  ],
+  "2.5": [
+   {
+    "re": "\\buden tilbagel(?:æ|ae)gning|\\bwithout replacement",
+    "w": 3
+   },
+   {
+    "re": "\\bmed tilbagel(?:æ|ae)gning|\\bwith replacement",
+    "w": 2
+   },
+   {
+    "re": "\\bhypergeometrisk|\\bhypergeometric",
+    "w": 3
+   },
+   {
+    "re": "\\bmultinomial(fordel|fordeling| distribution)",
+    "w": 3
+   },
+   {
+    "re": "\\burne(n|r)?\\b|\\burn\\b|\\bkugler\\b|\\bkuglerne\\b|\\bballs\\b|\\bkasse med|\\bbox (contains|with)",
+    "w": 1.5
+   },
+   {
+    "re": "\\bstikpr(?:ø|oe|o)ve(n)?\\b|\\bsample\\b|\\budtager\\b|\\budtages\\b|\\bdraws?\\b|\\btr(?:æ|ae)kkes\\b|\\bdrawn\\b",
+    "w": 1
+   },
+   {
+    "re": "\\b(defekte|defective|fejlbeh(?:æ|ae)ftede|r(?:ø|oe|o)de|hvide|sorte|red|white|black)\\b",
+    "w": 0.5
+   },
+   {
+    "re": "\\b(kan antages at være |er )?uafh(æ|ae)ngige\\b|\\bindependent(ly)?\\b",
+    "w": -1
+   },
+   {
+    "re": "\\bhver af (værdierne|siderne|øjentallene)\\b|\\beach of the (values|faces|numbers)\\b|\\bmultinomial",
+    "w": 2.0
+   },
+   {
+    "re": "\\blotto|\\blottery\\b|\\blotteri",
+    "w": 1.5
+   },
+   {
+    "re": "\\bbridgeh(å|aa)nd|\\bpokerh(å|aa)nd|\\bpoker hand|\\bbridge hand|\\buddeles\\b|\\bdealt\\b",
+    "w": 1.5
+   },
+   {
+    "re": "\\b(præcis|exactly) \\d+ \\w+ og (præcis )?\\d+ \\w+|\\bexactly \\d+ \\w+ and (exactly )?\\d+ \\w+",
+    "w": 1.5
+   }
+  ],
+  "2.5.hypergeometric": [
+   {
+    "re": "\\buden tilbagel(?:æ|ae)gning|\\bwithout replacement|\\bhypergeometrisk|\\bhypergeometric",
+    "w": 3
+   },
+   {
+    "re": "\\blotto|\\blottery\\b|\\blotteri",
+    "w": 3
+   },
+   {
+    "re": "\\bbridgeh(å|aa)nd|\\bpokerh(å|aa)nd|\\bpoker hand|\\bbridge hand|\\buddeles\\b|\\bdealt\\b",
+    "w": 3
+   }
+  ],
+  "2.5.with_replacement": [
+   {
+    "re": "\\bmed tilbagel(?:æ|ae)gning|\\bwith replacement",
+    "w": 3
+   }
+  ],
+  "2.5.multinomial": [
+   {
+    "re": "\\bmultinomial|\\b(tre|3|three|fire|four) (kategorier|typer|farver|categories|types|colou?rs)",
+    "w": 2.5
+   },
+   {
+    "re": "\\bhver af (værdierne|siderne|øjentallene)\\b|\\beach of the (values|faces|numbers)\\b|\\bmultinomial",
+    "w": 4
+   },
+   {
+    "re": "\\b(præcis|exactly) \\d+ \\w+ og (præcis )?\\d+ \\w+|\\bexactly \\d+ \\w+ and (exactly )?\\d+ \\w+",
+    "w": 3
+   }
+  ],
+  "3.1": [
+   {
+    "re": "\\bsimultan(e)? (fordeling|punktsandsynlighed|sandsynlighedsfunktion)|\\bjoint (distribution|probability (mass )?function|pmf)",
+    "w": 3
+   },
+   {
+    "re": "\\bmarginal(e)? fordeling|\\bmarginalfordeling|\\bmarginal distribution",
+    "w": 2
+   },
+   {
+    "re": "\\bp\\s*\\(\\s*x\\s*=\\s*\\w+\\s*,\\s*y\\s*=",
+    "w": 2.5
+   },
+   {
+    "re": "\\btabel(len)?\\b|\\btable\\b",
+    "w": 1
+   },
+   {
+    "re": "\\bstokastisk(e)? variabel|\\brandom variable",
+    "w": 0.5
+   },
+   {
+    "re": "\\bfordelingen af (x\\s*\\+\\s*y|max|min|summen)|\\bdistribution of (x\\s*\\+\\s*y|the sum)",
+    "w": 1
+   },
+   {
+    "re": "\\b(t(?:æ|ae)thed|density)",
+    "w": -0.5
+   },
+   {
+    "re": "\\b[zwuv]\\s*(=|angiver|betegner|denotes?|er)\\b.{0,60}\\b(forskel(len)?|summen|maksimum|minimum|difference|sum|max|min|produkt(et)?|product)\\b",
+    "w": 1.5
+   }
+  ],
+  "3.1.function_of_xy": [
+   {
+    "re": "\\bp\\s*\\(\\s*(x\\s*\\+\\s*y|x\\s*-\\s*y|xy|max|min)\\s*=|\\bfordelingen af (x\\s*\\+\\s*y|x\\s*-\\s*y|xy)\\b|\\bdistribution of (x\\s*\\+\\s*y|xy)",
+    "w": 2.5
+   },
+   {
+    "re": "\\b[zwuv]\\s*(=|angiver|betegner|denotes?|er)\\b.{0,60}\\b(forskel(len)?|summen|maksimum|minimum|difference|sum|max|min|produkt(et)?|product)\\b",
+    "w": 3
+   }
+  ],
+  "3.1.marginal_from_joint": [
+   {
+    "re": "\\bmarginal(e)? fordeling|\\bmarginalfordeling|\\bmarginal distribution",
+    "w": 3
+   }
+  ],
+  "3.2": [
+   {
+    "re": "\\bmiddelv(?:æ|ae)rdi(en)?\\b|\\bforventede? v(?:æ|ae)rdi|\\bforventning(en)?\\b|\\bexpectation\\b|\\bexpected value|\\be\\s*\\(\\s*[a-z]",
+    "w": 1
+   },
+   {
+    "re": "\\bindikator|\\bindicator",
+    "w": 3
+   },
+   {
+    "re": "\\bforventede antal|\\bexpected number",
+    "w": 3
+   },
+   {
+    "re": "\\bmarkovs? ulighed|\\bmarkov'?s inequality|\\bmarkov inequality",
+    "w": 3
+   },
+   {
+    "re": "\\blinearitet|\\blinearity of expectation|\\bsummen af (middelværdierne|forventningerne)",
+    "w": 2
+   },
+   {
+    "re": "\\be\\s*\\(\\s*(x|y)\\s*\\^?\\s*2\\s*\\)|\\be\\s*\\(\\s*(g|h)\\s*\\(|\\be\\s*\\(\\s*1\\s*/",
+    "w": 1
+   },
+   {
+    "re": "\\bgennemsnitlig(e)? antal|\\baverage number",
+    "w": 1.5
+   },
+   {
+    "re": "\\bforvent(et|ede) (gevinst|tab|værdi)|\\bexpected (gain|winnings|payoff|profit|loss)|\\bgennemsnitlig(e)? gevinst",
+    "w": 1.5
+   },
+   {
+    "re": "\\bforvent(et|ede) antal|\\bexpected number\\b|\\bmiddelv(æ|ae)rdi(en)? af antal(let)?\\b",
+    "w": 1.0
+   },
+   {
+    "re": "\\b(bedste )?øvre grænse|\\b(best )?upper bound|\\balene (ud )?fra (denne|disse) oplysning|\\bikke (givet )?(yderligere )?oplysninger om fordelingen|\\bnothing (else )?is known about the distribution",
+    "w": 2.0
+   },
+   {
+    "re": "\\bkan maksimalt være\\b|\\bhøjst kan være\\b|\\bcan at most be\\b",
+    "w": 2.0
+   },
+   {
+    "re": "(?=.*\\b[uvwz]\\s*=\\s*\\d*\\s*x\\s*[-+−])(?=.*\\be\\s*\\(\\s*[uvwz]\\s*\\))",
+    "w": 4,
+    "scope": "all"
+   }
+  ],
+  "3.2.indicator_method": [
+   {
+    "re": "\\bindikator|\\bindicator",
+    "w": 3
+   },
+   {
+    "re": "\\bforventede antal|\\bexpected number",
+    "w": 2.5
+   },
+   {
+    "re": "\\bforvent(et|ede) antal|\\bexpected number\\b|\\bmiddelv(æ|ae)rdi(en)? af antal(let)?\\b",
+    "w": 1.5
+   }
+  ],
+  "3.2.markov_bound": [
+   {
+    "re": "\\bmarkovs? ulighed|\\bmarkov'?s inequality|\\bmarkov inequality",
+    "w": 3
+   },
+   {
+    "re": "\\b(bedste )?øvre grænse|\\b(best )?upper bound|\\balene (ud )?fra (denne|disse) oplysning|\\bikke (givet )?(yderligere )?oplysninger om fordelingen|\\bnothing (else )?is known about the distribution",
+    "w": 4
+   },
+   {
+    "re": "\\bkan maksimalt være\\b|\\bhøjst kan være\\b|\\bcan at most be\\b",
+    "w": 4
+   }
+  ],
+  "3.2.expectation_of_function": [
+   {
+    "re": "\\be\\s*\\(\\s*(x|y)\\s*\\^?\\s*2\\s*\\)|\\be\\s*\\(\\s*(g|h)\\s*\\(|\\be\\s*\\(\\s*1\\s*/|\\be\\s*\\(\\s*(x|y)\\s*\\^?\\s*3|\\be\\s*\\(\\s*e\\s*\\^",
+    "w": 2.5
+   },
+   {
+    "re": "\\bforvent(et|ede) (gevinst|tab|værdi)|\\bexpected (gain|winnings|payoff|profit|loss)|\\bgennemsnitlig(e)? gevinst",
+    "w": 3
+   }
+  ],
+  "3.3": [
+   {
+    "re": "\\bvarians(en)?\\b|\\bvariance\\b|\\bvar\\s*\\(",
+    "w": 1.5
+   },
+   {
+    "re": "\\bspredning(en)?\\b|\\bstandardafvigelse(n)?\\b|\\bstandard deviation|\\bsd\\s*\\(",
+    "w": 1
+   },
+   {
+    "re": "\\bchebyshevs?|\\btjebysjov|\\bchebychev|\\btchebyshev",
+    "w": 3
+   },
+   {
+    "re": "\\bden centrale gr(?:æ|ae)nsev(?:æ|ae)rdis(?:æ|ae)tning|\\bcentrale gr(?:æ|ae)nsev(?:æ|ae)rdi|\\bcentral limit theorem|\\bclt\\b",
+    "w": 3
+   },
+   {
+    "re": "\\bvar\\s*\\(\\s*\\d*\\s*x\\s*[-+−]\\s*\\d*\\s*y\\s*\\)",
+    "w": 2
+   },
+   {
+    "re": "\\b(summen|gennemsnittet) af\\b.{0,40}\\b(\\d{2,}|mange|n)\\b.{0,40}\\buafh(?:æ|ae)ngige|\\bsum of\\b.{0,40}\\b(\\d{2,}|many|n)\\b.{0,20}\\bindependent",
+    "w": 2
+   },
+   {
+    "re": "\\b(i\\.?i\\.?d|iid)\\b",
+    "w": 1
+   },
+   {
+    "re": "\\bstore tals lov|\\blaw of large numbers",
+    "w": 1.5
+   },
+   {
+    "re": "\\bkovarians|\\bcovariance|\\bcov\\s*\\(|\\bkorrelation",
+    "w": -1.5
+   },
+   {
+    "re": "(?=.*\\b(approksim|tiln(æ|ae)rm|approximat))(?=.*\\b(summen|gennemsnittet|samlede|the sum|total|the average|sample mean)\\b)",
+    "w": 1.75,
+    "scope": "all"
+   },
+   {
+    "re": "(?=.*\\b(approksim|tiln(æ|ae)rm|approximat))(?=.*\\b(spredning|standard deviation|sd)\\b)(?=.*\\b\\d+ (personer|people|stk|items|kunder|customers))",
+    "w": 1.5,
+    "scope": "all"
+   },
+   {
+    "re": "\\bstandard ?afvigelse",
+    "w": 1
+   },
+   {
+    "re": "(?=.*\\b(øvre grænse|upper bound|maksimalt være|højst kan være|at most be))(?=.*\\b(varians|variance|spredning|standard ?afvigelse|standard deviation|sd)\\b)",
+    "w": 2.5,
+    "scope": "all"
+   },
+   {
+    "re": "(?=.*\\b[uvwz]\\s*=\\s*\\d*\\s*x\\s*[-+−])(?=.*\\b(var|sd)\\s*\\(\\s*[uvwz]\\s*\\))",
+    "w": 2.0,
+    "scope": "all"
+   }
+  ],
+  "3.3.variance_linear_combination": [
+   {
+    "re": "\\bvar\\s*\\(\\s*\\d*\\s*x\\s*[-+−]\\s*\\d*\\s*y\\s*\\)|\\bvar\\s*\\(\\s*\\d+\\s*x\\s*\\)|\\bvariansen af (\\d+\\s*x|x\\s*[-+−]\\s*y)",
+    "w": 2.5
+   },
+   {
+    "re": "(?=.*\\b[uvwz]\\s*=\\s*\\d*\\s*x\\s*[-+−])(?=.*\\b(var|sd)\\s*\\(\\s*[uvwz]\\s*\\))",
+    "w": 4,
+    "scope": "all"
+   }
+  ],
+  "3.3.chebyshev_bound": [
+   {
+    "re": "\\bchebyshevs?|\\btjebysjov|\\bchebychev|\\btchebyshev",
+    "w": 3
+   },
+   {
+    "re": "(?=.*\\b(øvre grænse|upper bound|maksimalt være|højst kan være|at most be))(?=.*\\b(varians|variance|spredning|standard ?afvigelse|standard deviation|sd)\\b)",
+    "w": 5,
+    "scope": "all"
+   }
+  ],
+  "3.3.clt_sum": [
+   {
+    "re": "\\bden centrale gr(?:æ|ae)nsev(?:æ|ae)rdis(?:æ|ae)tning|\\bcentrale gr(?:æ|ae)nsev(?:æ|ae)rdi|\\bcentral limit theorem|\\bclt\\b",
+    "w": 3
+   },
+   {
+    "re": "\\b(summen|gennemsnittet) af\\b.{0,40}\\b(\\d{2,}|mange)\\b|\\b(sum|average) of\\b.{0,40}\\b(\\d{2,}|many)\\b",
+    "w": 1.5
+   },
+   {
+    "re": "(?=.*\\b(approksim|tiln(æ|ae)rm|approximat))(?=.*\\b(summen|gennemsnittet|samlede|the sum|total|the average|sample mean)\\b)",
+    "w": 3.5,
+    "scope": "all"
+   },
+   {
+    "re": "(?=.*\\b(approksim|tiln(æ|ae)rm|approximat))(?=.*\\b(spredning|standard deviation|sd)\\b)(?=.*\\b\\d+ (personer|people|stk|items|kunder|customers))",
+    "w": 3,
+    "scope": "all"
+   }
+  ],
+  "3.4": [
+   {
+    "re": "\\bgeometrisk(t)? fordelt|\\bgeometrisk(e)? fordeling|\\bgeometrically distributed|\\bgeometric distribution|\\bgeom(etric)?\\s*\\(",
+    "w": 3
+   },
+   {
+    "re": "\\bnegativ(t)? binomial|\\bnegative binomial",
+    "w": 3
+   },
+   {
+    "re": "\\bf(?:ø|oe|o)rste (succes|gang|sekser|seks|plat|krone)|\\bfirst (success|time|six|head)",
+    "w": 2
+   },
+   {
+    "re": "\\bindtil\\b.{0,40}\\b(f(?:ø|oe|o)rste|r'?te|k'?te|\\w+ende)\\b|\\buntil the (first|r-?th|k-?th|\\w+th)\\b",
+    "w": 1.5
+   },
+   {
+    "re": "\\bantal (kast|forsøg)\\b.{0,30}\\b(indtil|f(?:ø|oe|o)r)|\\bnumber of (tosses|trials)\\b.{0,30}\\b(until|before|needed)",
+    "w": 2
+   },
+   {
+    "re": "\\b(r|k)'?te succes|\\b(r|k)-?th success|\\b(anden|tredje|second|third) (succes|success|sekser|six)",
+    "w": 2
+   },
+   {
+    "re": "\\b(første|first)\\b.{0,10}\\b(six|sekser|succes|success|head|krone|plat|gang)\\b",
+    "w": 1.0
+   },
+   {
+    "re": "\\b(until|indtil|needed to|before|før)\\b.{0,40}\\b(første|first)\\b",
+    "w": 1.0
+   }
+  ],
+  "3.4.first_success": [
+   {
+    "re": "\\bf(?:ø|oe|o)rste (succes|gang|sekser|seks|plat|krone)|\\bfirst (success|time|six|head)|\\bgeometrisk|\\bgeometric",
+    "w": 2.5
+   },
+   {
+    "re": "\\b(første|first)\\b.{0,10}\\b(six|sekser|succes|success|head|krone|plat|gang)\\b",
+    "w": 2
+   },
+   {
+    "re": "\\b(until|indtil|needed to|before|før)\\b.{0,40}\\b(første|first)\\b",
+    "w": 2
+   }
+  ],
+  "3.4.rth_success": [
+   {
+    "re": "\\bnegativ(t)? binomial|\\bnegative binomial|\\b(r|k)'?te succes|\\b(r|k)-?th success|\\b(anden|tredje|second|third|femte|fifth) (succes|success|sekser|six)",
+    "w": 3
+   }
+  ],
+  "3.5": [
+   {
+    "re": "\\bpoissonfordel(t|ingen|ing)|\\bpoisson-?fordelt|\\bpoisson distributed|\\bpoisson distribution|\\bpoisson\\s*\\(\\s*(λ|\\d)",
+    "w": 3
+   },
+   {
+    "re": "\\bpoisson\\b",
+    "w": 1.5
+   },
+   {
+    "re": "\\bantal(let)? (af )?(fejl|ulykker|opkald|kunder|biler|hændelser|trykfejl|stjerner|partikler|bakterier|rosiner)\\b|\\bnumber of (errors|accidents|calls|customers|cars|events|misprints|particles|raisins)",
+    "w": 1.5
+   },
+   {
+    "re": "\\bpr\\.? (time|dag|minut|uge|år|side|m2|km)|\\bper (hour|day|minute|week|year|page|unit)",
+    "w": 1
+   },
+   {
+    "re": "\\bpoisson-?spredning|\\bpoisson scatter|\\bspredt tilf(?:æ|ae)ldigt|\\bscattered at random",
+    "w": 3
+   },
+   {
+    "re": "\\bsummen af (to|tre|uafh(?:æ|ae)ngige) poisson|\\bsum of (two|three|independent) poisson",
+    "w": 2.5
+   },
+   {
+    "re": "\\bventetid|\\bwaiting time|\\beksponential|\\bexponential",
+    "w": -1
+   },
+   {
+    "re": "\\bhomogen|\\bforekommer tilf(æ|ae)ldigt\\b|\\btilf(æ|ae)ldigt (spredt|fordelt|placeret) (på|i|over)\\b|\\bscattered at random\\b|\\bgennemsnit(lig(t)?)?\\b.{0,40}\\b\\d+[\\d.,]*\\s*(per|pr\\.?)\\b|\\bon average\\b.{0,30}\\bper\\b",
+    "w": 2.0
+   },
+   {
+    "re": "\\b\\d+[\\d.,]*\\s*(per|pr\\.?)\\s*(km|m|cm|kvadrat|liter|time|år|minut|dag|side|hour|year|minute|day|page)|\\bfordeler sig tilf(æ|ae)ldigt\\b|\\bdistributed randomly\\b",
+    "w": 1.5
+   }
+  ],
+  "3.5.poisson_count": [
+   {
+    "re": "\\bpoissonfordel|\\bpoisson distributed|\\bpoisson distribution|\\bpoisson\\s*\\(",
+    "w": 2
+   },
+   {
+    "re": "\\bantal(let)? (af )?(fejl|ulykker|opkald|kunder|biler|hændelser|trykfejl)\\b|\\bnumber of (errors|accidents|calls|customers|cars|events|misprints)",
+    "w": 1
+   }
+  ],
+  "3.5.poisson_sum": [
+   {
+    "re": "\\bsummen af (to|tre|de |uafh(?:æ|ae)ngige )?(\\w+ )?poisson|\\bsum of (two|three|the |independent )?(\\w+ )?poisson|\\bx\\s*\\+\\s*y\\b.{0,40}poisson|poisson.{0,60}\\bx\\s*\\+\\s*y\\b",
+    "w": 2.5
+   }
+  ],
+  "3.5.poisson_scatter": [
+   {
+    "re": "\\bpoisson-?spredning|\\bpoisson scatter|\\bspredt tilf(?:æ|ae)ldigt|\\bscattered at random|\\brosiner|\\braisins|\\bstjerner|\\bstars\\b",
+    "w": 3
+   },
+   {
+    "re": "\\bhomogen|\\bforekommer tilf(æ|ae)ldigt\\b|\\btilf(æ|ae)ldigt (spredt|fordelt|placeret) (på|i|over)\\b|\\bscattered at random\\b|\\bgennemsnit(lig(t)?)?\\b.{0,40}\\b\\d+[\\d.,]*\\s*(per|pr\\.?)\\b|\\bon average\\b.{0,30}\\bper\\b",
+    "w": 4
+   },
+   {
+    "re": "\\b\\d+[\\d.,]*\\s*(per|pr\\.?)\\s*(km|m|cm|kvadrat|liter|time|år|minut|dag|side|hour|year|minute|day|page)|\\bfordeler sig tilf(æ|ae)ldigt\\b|\\bdistributed randomly\\b",
+    "w": 3
+   }
+  ],
+  "3.6": [
+   {
+    "re": "\\bombyttelig|\\bexchangeab",
+    "w": 3
+   },
+   {
+    "re": "\\bsymmetri(argument)?\\b|\\bsymmetry\\b|\\bby symmetry",
+    "w": 2
+   },
+   {
+    "re": "\\b(anden|tredje|sidste|k'?te|second|third|last|k-?th) (kort|kugle|card|ball|trukne)",
+    "w": 2
+   },
+   {
+    "re": "\\btr(?:æ|ae)kkes (et|en) (efter|ad gangen)|\\bone (at a time|by one)|\\b(en|et) ad gangen",
+    "w": 1.5
+   },
+   {
+    "re": "\\bkovarians(en)? (mellem|af) (indikator|antal)|\\bvariansen af antallet|\\bvariance of the number",
+    "w": 2
+   },
+   {
+    "re": "\\buden tilbagel(?:æ|ae)gning",
+    "w": 0.5
+   },
+   {
+    "re": "\\ber den (største|mindste) af\\b|\\bis the (largest|smallest) of\\b",
+    "w": 2
+   },
+   {
+    "re": "\\b(det|den|the) (femte|fjerde|tredje|anden|andet|sidste|tiende|\\d+\\.|\\w+th|second|third|last) (kort|kugle|card|ball|draw|trukne|udtrukne|person)\\b",
+    "w": 1.75
+   },
+   {
+    "re": "\\ber den (største|mindste) af\\b|\\bis the (largest|smallest) of\\b",
+    "w": 2.25
+   }
+  ],
+  "3.6.exchangeable": [
+   {
+    "re": "\\bombyttelig|\\bexchangeab|\\b(anden|tredje|sidste|k'?te|second|third|last) (kort|kugle|card|ball|trukne)",
+    "w": 3
+   },
+   {
+    "re": "\\b(det|den|the) (femte|fjerde|tredje|anden|andet|sidste|tiende|\\d+\\.|\\w+th|second|third|last) (kort|kugle|card|ball|draw|trukne|udtrukne|person)\\b",
+    "w": 3.5
+   },
+   {
+    "re": "\\ber den (største|mindste) af\\b|\\bis the (largest|smallest) of\\b",
+    "w": 4.5
+   }
+  ],
+  "4.1": [
+   {
+    "re": "\\bt(?:æ|ae)thed(en|sfunktion(en)?)?\\b|\\bprobability density|\\bdensity\\b|\\bf\\s*\\(\\s*x\\s*\\)\\s*=",
+    "w": 1.5
+   },
+   {
+    "re": "\\bstandardnormal|\\bstandard normal|\\bn\\s*\\(\\s*0\\s*,\\s*1\\s*\\)",
+    "w": 2.5
+   },
+   {
+    "re": "\\bnormalfordel(t|ingen|ing)|\\bnormally distributed|\\bnormal distribution|\\bn\\s*\\(\\s*[-\\dμ]",
+    "w": 1.5
+   },
+   {
+    "re": "\\bligefordelt|\\bjævnt fordelt|\\buniform(ly)? (distributed|on|fordelt)|\\buniform\\s*\\(|\\bu\\s*\\(\\s*\\d",
+    "w": 1
+   },
+   {
+    "re": "\\bφ\\s*\\(|\\bphi\\s*\\(|\\bz\\s*=\\s*\\(",
+    "w": 1.5
+   },
+   {
+    "re": "\\bkonstant(en)? c\\b|\\bthe constant c\\b|\\bbestem c\\b|\\bfind c\\b|\\bnormeringskonstant|\\bnormalizing constant",
+    "w": 2
+   },
+   {
+    "re": "\\bkvartil|\\bmedian(en)?\\b|\\bpercentil|\\bquantile|\\bfraktil",
+    "w": 1
+   },
+   {
+    "re": "\\bsimultan|\\bjoint\\b|\\btodimensional|\\bbivariat|\\bbivariate",
+    "w": -1.5
+   },
+   {
+    "re": "\\b(ligefordelt|uniformt fordelt|uniformly distributed|uniform) (på|on|over|i) (intervallet |the interval )?[\\(\\[]",
+    "w": 1.5,
+    "scope": "all"
+   },
+   {
+    "re": "\\bfind e\\s*\\(\\s*x\\s*(\\^?\\d|²)",
+    "w": 1.0
+   },
+   {
+    "re": "\\btæthed(en|sfunktion(en)?)?\\s*(er\\s*)?(givet ved\\s*)?f\\s*\\(\\s*x\\s*\\)\\s*=|\\bdensity( function)?\\s*(is\\s*)?f\\s*\\(\\s*x\\s*\\)\\s*=",
+    "w": 0.7
+   },
+   {
+    "re": "\\[\\s*t\\s*,\\s*t\\s*\\+\\s*(dt|δ|ε|∆t|∆)",
+    "w": 1.25
+   }
+  ],
+  "4.1.density_interval": [
+   {
+    "re": "\\bp\\s*\\(\\s*[\\d.,]+\\s*<\\s*x\\s*<\\s*[\\d.,]+\\s*\\)|\\bp\\s*\\(\\s*a\\s*<\\s*x\\s*<\\s*b",
+    "w": 2
+   },
+   {
+    "re": "\\bkonstant(en)? c\\b|\\bbestem c\\b|\\bfind c\\b|\\bthe constant c\\b",
+    "w": 2
+   },
+   {
+    "re": "\\btæthed(en|sfunktion(en)?)?\\s*(er\\s*)?(givet ved\\s*)?f\\s*\\(\\s*x\\s*\\)\\s*=|\\bdensity( function)?\\s*(is\\s*)?f\\s*\\(\\s*x\\s*\\)\\s*=",
+    "w": 4
+   },
+   {
+    "re": "\\[\\s*t\\s*,\\s*t\\s*\\+\\s*(dt|δ|ε|∆t|∆)",
+    "w": 2.5
+   }
+  ],
+  "4.1.density_moments": [
+   {
+    "re": "\\b(t(?:æ|ae)thed|density)\\b.{0,120}\\b(middelv(?:æ|ae)rdi|varians|e\\s*\\(\\s*x|var\\s*\\(|expectation|variance|mean)",
+    "w": 2.5
+   },
+   {
+    "re": "\\bfind e\\s*\\(\\s*x\\s*(\\^?\\d|²)",
+    "w": 2
+   }
+  ],
+  "4.1.normal_standardise": [
+   {
+    "re": "\\bstandardnormal|\\bstandard normal|\\bφ\\s*\\(|\\bphi\\s*\\(|\\bstandardiser|\\bstandardi[sz]e",
+    "w": 2.5
+   },
+   {
+    "re": "\\bnormalfordel(t|ingen)?\\b.{0,80}\\bmiddelv(?:æ|ae)rdi|\\bnormal(ly distributed)?\\b.{0,60}\\bmean\\b",
+    "w": 1.5
+   }
+  ],
+  "4.2": [
+   {
+    "re": "\\beksponentialfordel(t|ingen|ing)|\\beksponentielt fordelt|\\bexponentially distributed|\\bexponential distribution|\\bexp\\s*\\(\\s*(λ|\\d)|\\beksponential\\s*\\(",
+    "w": 3
+   },
+   {
+    "re": "\\bhukommelsesl(?:ø|oe|o)s|\\bglemsom|\\bmemoryless|\\black of memory|\\bmemory ?less",
+    "w": 3
+   },
+   {
+    "re": "\\bpoisson-?proces(sen)?|\\bpoisson process|\\bpoissonstrøm",
+    "w": 3
+   },
+   {
+    "re": "\\bventetid(en)?|\\bwaiting time|\\blevetid(en)?|\\blifetime|\\blevetiden|\\bholdbarhed",
+    "w": 1.5
+   },
+   {
+    "re": "\\bgammafordel(t|ingen|ing)|\\bgamma distribut|\\bgamma\\s*\\(\\s*(r|\\d)",
+    "w": 3
+   },
+   {
+    "re": "\\b(k|r|n)'?te (ankomst|hændelse|kunde)|\\b(k|r|n)-?th (arrival|event|customer)|\\b(anden|tredje|femte|tiende) (ankomst|kunde|hændelse|bil)|\\b(second|third|fifth|tenth) (arrival|customer|event)",
+    "w": 2.5
+   },
+   {
+    "re": "\\bankomst(er|tid|tider|erne)?\\b|\\barrivals?\\b|\\bankommer\\b|\\barrive",
+    "w": 1
+   },
+   {
+    "re": "\\b(gennemsnitlig|i gennemsnit|on average)\\b.{0,40}\\b(minutter|timer|år|dage|minutes|hours|years|days)",
+    "w": 1
+   },
+   {
+    "re": "\\bintensitet(en)?\\b|\\brate\\b",
+    "w": 0.5
+   },
+   {
+    "re": "\\b(det )?første\\b.{0,30}\\b(uheld|ankomst|hændelse|kunde|fejl|jordskælv|arrival|event|accident|customer)\\b",
+    "w": 1.5
+   }
+  ],
+  "4.2.memoryless": [
+   {
+    "re": "\\bhukommelsesl(?:ø|oe|o)s|\\bglemsom|\\bmemoryless|\\black of memory",
+    "w": 3
+   },
+   {
+    "re": "\\b(allerede|har (allerede )?(virket|ventet|levet))\\b.{0,60}\\b(yderligere|mere|endnu)|\\balready\\b.{0,60}\\b(additional|more|another)|\\bgivet at\\b.{0,40}\\bx\\s*>\\s*\\w",
+    "w": 2
+   }
+  ],
+  "4.2.poisson_process_arrivals": [
+   {
+    "re": "\\bpoisson-?proces(sen)?|\\bpoisson process|\\bpoissonstrøm",
+    "w": 3
+   },
+   {
+    "re": "\\b(det )?første\\b.{0,30}\\b(uheld|ankomst|hændelse|kunde|fejl|jordskælv|arrival|event|accident|customer)\\b",
+    "w": 3
+   }
+  ],
+  "4.2.gamma_waiting_time": [
+   {
+    "re": "\\bgammafordel|\\bgamma distribut|\\b(k|r|n)'?te (ankomst|hændelse|kunde)|\\b(k|r|n)-?th (arrival|event)|\\b(anden|tredje|femte|tiende) (ankomst|kunde|hændelse|bil)|\\b(second|third|fifth|tenth) (arrival|customer|event)",
+    "w": 3
+   }
+  ],
+  "4.3": [
+   {
+    "re": "\\bhasard(rate|funktion)?\\b|\\bhazard(s)?\\b|\\bhazard rate|\\bfejlrate|\\bfailure rate|\\bfejlintensitet|\\bd(?:ø|oe|o)dsintensitet|\\bdødsrate",
+    "w": 3
+   },
+   {
+    "re": "\\boverlevelses(funktion|sandsynlighed)|\\bsurvival (function|probabilit)|\\bsurvivor function",
+    "w": 3
+   },
+   {
+    "re": "\\bλ\\s*\\(\\s*t\\s*\\)|\\bg\\s*\\(\\s*t\\s*\\)\\s*=\\s*\\w+\\s*\\(\\s*t\\s*\\)\\s*/",
+    "w": 2
+   },
+   {
+    "re": "\\bweibull",
+    "w": 3
+   },
+   {
+    "re": "\\bintensitet(en)? (λ|lambda)\\s*\\(\\s*t|\\bintensitetsfunktion",
+    "w": 2.5
+   },
+   {
+    "re": "\\bp\\s*\\(\\s*t\\s*>\\s*t\\s*\\)|\\bg\\s*\\(\\s*t\\s*\\)",
+    "w": 1
+   },
+   {
+    "re": "\\bstigende|\\bincreasing|\\bald(rende|ring)|\\baging|\\bwear",
+    "w": 0.5
+   },
+   {
+    "re": "\\bha[sz]ard ?rate|\\bhasardfunktion|\\bfejlrate|\\bfailure rate|\\bλ\\s*\\(\\s*t\\s*\\)\\s*=",
+    "w": 3
+   },
+   {
+    "re": "\\bopnået (en )?alder(en)?\\b|\\bhar overlevet\\b|\\bsurvived (to|until)\\b|\\breached (the )?age\\b",
+    "w": 4
+   }
+  ],
+  "4.3.hazard_from_density": [
+   {
+    "re": "\\bhasard(rate|funktion)?\\b|\\bhazard\\b|\\bhazard rate|\\bfejlrate|\\bfailure rate|\\bfejlintensitet|\\bd(?:ø|oe|o)dsintensitet",
+    "w": 3
+   }
+  ],
+  "4.3.expectation_from_survival": [
+   {
+    "re": "\\b(integral|∫).{0,40}\\bp\\s*\\(\\s*t\\s*>|\\be\\s*\\(\\s*t\\s*\\)\\s*=\\s*∫|\\boverlevelsesfunktion.{0,80}middelv(?:æ|ae)rdi|\\bsurvival function.{0,80}(expect|mean)",
+    "w": 3
+   }
+  ],
+  "4.4": [
+   {
+    "re": "\\by\\s*=\\s*(g\\s*\\(|x\\s*\\^|x\\s*2|e\\s*\\^|exp|ln|log|sqrt|1\\s*/|-\\s*ln|√|\\d+\\s*x|x\\s*/)",
+    "w": 2
+   },
+   {
+    "re": "\\bt(?:æ|ae)thed(en)? (for|af) y\\b|\\bdensity of y\\b|\\bf\\s*_?\\s*y\\s*\\(\\s*y\\s*\\)",
+    "w": 2.5
+   },
+   {
+    "re": "\\btransformation|\\bvariabelskift|\\bchange of variable|\\bmonoton",
+    "w": 2
+   },
+   {
+    "re": "\\bt(?:æ|ae)thed(en|sfunktion(en)?)? (for|af) (x\\s*\\^?\\s*2|x2|e\\s*\\^|ln|√|sqrt|1\\s*/\\s*x|−?\\s*ln|log)|\\bdensity of (x\\s*\\^?\\s*2|x2|e\\s*\\^|ln|log|1\\s*/\\s*x)",
+    "w": 3
+   },
+   {
+    "re": "\\bjacobi|\\bjacobian|\\b\\|\\s*dx\\s*/\\s*dy\\s*\\|",
+    "w": 2
+   },
+   {
+    "re": "\\bfordelingsfunktion(en)? (for|af) y\\b|\\bcdf of y\\b",
+    "w": 1.5
+   },
+   {
+    "re": "\\bx\\s*\\+\\s*y\\b|\\bsummen\\b|\\bsum\\b",
+    "w": -1
+   },
+   {
+    "re": "\\bhvilken fordeling har y\\b|\\bwhat is the distribution of y\\b|\\b(tætheden|density) (for|af|of) y\\b",
+    "w": 1
+   },
+   {
+    "re": "(?=.*\\b(danner|definerer|indfører|lad|let|define|forms?)\\b.{0,25}\\b[yzwv]\\s*=)(?=.*\\b(tæthed(en)?|density|fordelingsfunktion|cdf))(?!.*\\b(simultane? tæthed|joint density))(?!.*\\b[zwv]\\s*=.{0,15}\\b[xy]\\b.{0,10}\\b[xy]\\b)",
+    "w": 2.0,
+    "scope": "all"
+   },
+   {
+    "re": "\\bf\\s*[yzw]\\s*\\(\\s*[yzw]\\s*\\)\\s*(for|af|of)?",
+    "w": 0.75
+   }
+  ],
+  "4.4.density_of_function": [
+   {
+    "re": "\\bt(?:æ|ae)thed(en|sfunktion(en)?)? (for|af) (y|x\\s*\\^?\\s*2|x2|e\\s*\\^|ln|√|sqrt|1\\s*/\\s*x|log)|\\bdensity of (y|x\\s*\\^?\\s*2|x2|e\\s*\\^|ln|log|1\\s*/\\s*x)\\b|\\bf\\s*_?\\s*y\\s*\\(\\s*y\\s*\\)",
+    "w": 3
+   },
+   {
+    "re": "\\bhvilken fordeling har y\\b|\\bwhat is the distribution of y\\b|\\b(tætheden|density) (for|af|of) y\\b",
+    "w": 1.5
+   },
+   {
+    "re": "(?=.*\\b(danner|definerer|indfører|lad|let|define|forms?)\\b.{0,25}\\b[yzwv]\\s*=)(?=.*\\b(tæthed(en)?|density|fordelingsfunktion|cdf))(?!.*\\b(simultane? tæthed|joint density))(?!.*\\b[zwv]\\s*=.{0,15}\\b[xy]\\b.{0,10}\\b[xy]\\b)",
+    "w": 4,
+    "scope": "all"
+   },
+   {
+    "re": "\\bf\\s*[yzw]\\s*\\(\\s*[yzw]\\s*\\)\\s*(for|af|of)?",
+    "w": 1.5
+   }
+  ],
+  "4.5": [
+   {
+    "re": "\\bfordelingsfunktion(en)?\\b|\\bcumulative distribution|\\bcdf\\b|\\bdistribution function|\\bf\\s*\\(\\s*x\\s*\\)\\s*=\\s*p\\s*\\(\\s*x\\s*(≤|<=)",
+    "w": 2
+   },
+   {
+    "re": "\\b(maksimum|maximum|max)\\b|\\bst(?:ø|oe|o)rste\\b|\\blargest\\b|\\bmaksimal",
+    "w": 1.5
+   },
+   {
+    "re": "\\b(minimum|min)\\b|\\bmindste\\b|\\bsmallest\\b|\\bf(?:ø|oe|o)rste (af|til at)\\b.{0,30}\\b(fejle|svigte|bryde|fail)",
+    "w": 1.5
+   },
+   {
+    "re": "\\bkvantil|\\bquantile|\\bfraktil|\\bmedian(en)?\\b|\\bpercentil|\\binvers(e)? (fordelings|cdf|distribution)",
+    "w": 1.5
+   },
+   {
+    "re": "\\b(simuler|simulate|simulering|simulation)\\b.{0,80}\\b(ligefordelt|uniform)|\\bf\\s*\\^?\\s*-\\s*1\\s*\\(\\s*u",
+    "w": 2.5
+   },
+   {
+    "re": "\\bf\\s*'\\s*\\(|\\bdifferentier|\\bdifferentiate|\\bderivative",
+    "w": 1
+   },
+   {
+    "re": "\\b(k|r)'?te mindste|\\b(k|r)-?th smallest|\\bordnede|\\bordningsvariabel|\\border statistic|\\b(anden|tredje|second|third) (mindste|største|smallest|largest)",
+    "w": -1.5
+   },
+   {
+    "re": "\\ber den (største|mindste) af\\b|\\bis the (largest|smallest) of\\b",
+    "w": -2
+   },
+   {
+    "re": "\\b(max|min)\\s*\\(\\s*x\\s*1|\\b(den )?(største|mindste) (af|værdi af)\\b|\\b(maximum|minimum) of\\b",
+    "w": 3
+   },
+   {
+    "re": "\\bfordelingsfunktion(en)?\\b.{0,120}\\b(find|bestem)\\b.{0,20}\\btæthed|\\b(cdf|distribution function)\\b.{0,120}\\b(find|determine)\\b.{0,20}\\bdensity",
+    "w": 1.75,
+    "scope": "all"
+   },
+   {
+    "re": "\\bså snart (en|én) af\\b|\\bas soon as (one|any) of\\b|\\bseriekobl|\\bin series\\b|\\bparallelkobl|\\bin parallel\\b|\\bså længe (mindst )?(en|én) af\\b|\\bas long as (at least )?one of\\b",
+    "w": 1.75
+   },
+   {
+    "re": "\\b(tallest|largest|smallest|shortest|longest|højeste|laveste|længste|korteste|hurtigste|fastest|first to fail|sidste|last to)\\b",
+    "w": 1.25
+   },
+   {
+    "re": "\\bvinder(tiden|en)?\\b|\\bhurtigst(e)?\\b|\\blangsomst(e)?\\b|\\bwinner\\b|\\bfastest\\b|\\bslowest\\b",
+    "w": 1.5
+   },
+   {
+    "re": "\\bmaksimalt være\\b|\\bmaxim(al|um) ?værdi(en)?\\b|\\bmaksimal(e)? værdi\\b",
+    "w": -2.5
+   }
+  ],
+  "4.5.cdf_max_min": [
+   {
+    "re": "\\b(max|min|maks|maksimum|minimum)\\s*\\(\\s*x\\s*_?\\s*1|\\b(max|min|maks|maksimum|minimum|st(?:ø|oe|o)rste|mindste|largest|smallest)\\b.{0,40}\\b(uafh(?:æ|ae)ngige|independent|i\\.?i\\.?d|af de|of the)\\b",
+    "w": 3
+   },
+   {
+    "re": "\\bså snart (en|én) af\\b|\\bas soon as (one|any) of\\b|\\bseriekobl|\\bin series\\b|\\bparallelkobl|\\bin parallel\\b|\\bså længe (mindst )?(en|én) af\\b|\\bas long as (at least )?one of\\b",
+    "w": 3.5
+   },
+   {
+    "re": "\\b(tallest|largest|smallest|shortest|longest|højeste|laveste|længste|korteste|hurtigste|fastest|first to fail|sidste|last to)\\b",
+    "w": 2.5
+   },
+   {
+    "re": "\\bvinder(tiden|en)?\\b|\\bhurtigst(e)?\\b|\\blangsomst(e)?\\b|\\bwinner\\b|\\bfastest\\b|\\bslowest\\b",
+    "w": 3
+   }
+  ],
+  "4.5.quantile": [
+   {
+    "re": "\\bkvantil|\\bquantile|\\bfraktil|\\bmedian(en)?\\b|\\bpercentil|\\bf\\s*\\^?\\s*-\\s*1|\\binvers(e)?",
+    "w": 2.5
+   }
+  ],
+  "4.5.cdf_to_density": [
+   {
+    "re": "\\bfordelingsfunktion(en)?\\b.{0,120}\\bt(?:æ|ae)thed|\\b(cdf|distribution function)\\b.{0,120}\\bdensity|\\bf\\s*\\(\\s*x\\s*\\)\\s*=\\s*1\\s*-\\s*e",
+    "w": 2.5
+   },
+   {
+    "re": "\\bfordelingsfunktion(en)?\\b.{0,120}\\b(find|bestem)\\b.{0,20}\\btæthed|\\b(cdf|distribution function)\\b.{0,120}\\b(find|determine)\\b.{0,20}\\bdensity",
+    "w": 3.5,
+    "scope": "all"
+   }
+  ],
+  "4.6": [
+   {
+    "re": "\\bordnede|\\bordningsvariabel|\\bordningsstatistik|\\border statistic|\\bordnet stikprøve",
+    "w": 3
+   },
+   {
+    "re": "\\b(k|r|j)'?te mindste|\\b(k|r|j)-?th smallest|\\b(k|r|j)'?te største|\\b(k|r|j)-?th largest|\\b(anden|tredje|næstmindste|næststørste|second|third) (mindste|største|smallest|largest)|\\bnæst(mindste|største)",
+    "w": 3
+   },
+   {
+    "re": "\\bbetafordel(t|ingen|ing)|\\bbeta distribut|\\bbeta\\s*\\(\\s*(r|\\d)",
+    "w": 2.5
+   },
+   {
+    "re": "\\bmedian(en)? af (\\d+|tre|fem|tre uafh|three|five)|\\bsample median|\\bmedianen af stikpr",
+    "w": 2.5
+   },
+   {
+    "re": "\\bx\\s*_?\\s*\\(\\s*(k|r|\\d)\\s*\\)",
+    "w": 2
+   },
+   {
+    "re": "\\b(ligefordelt|uniform)\\b.{0,60}\\b(0\\s*,\\s*1|\\[0|enhedsinterval|unit interval)",
+    "w": 0.5
+   },
+   {
+    "re": "\\b(second|third|fourth|fifth|\\d+(st|nd|rd|th)|anden|andet|tredje|fjerde|femte|\\d+\\.|\\w+'te) (smallest|largest|mindste|største)\\b",
+    "w": 2.0
+   }
+  ],
+  "4.6.kth_order_statistic": [
+   {
+    "re": "\\bordnede|\\bordningsvariabel|\\border statistic|\\b(k|r|j)'?te (mindste|største)|\\b(k|r|j)-?th (smallest|largest)|\\bnæst(mindste|største)|\\b(second|third) (smallest|largest)|\\b(anden|tredje) (mindste|største)",
+    "w": 3
+   },
+   {
+    "re": "\\b(second|third|fourth|fifth|\\d+(st|nd|rd|th)|anden|andet|tredje|fjerde|femte|\\d+\\.|\\w+'te) (smallest|largest|mindste|største)\\b",
+    "w": 4
+   }
+  ],
+  "5.1": [
+   {
+    "re": "\\b(ligefordelt|jævnt fordelt|uniformt fordelt|tilf(?:æ|ae)ldigt valgt|uniform(ly)?( distributed| at random| chosen)?)\\b.{0,60}\\b(enhedskvadrat|kvadrat(et)?|cirkel|cirklen|trekant(en)?|rektangel|rektanglet|skive(n)?|disk|square|circle|triangle|rectangle|region|område)",
+    "w": 3
+   },
+   {
+    "re": "\\benhedskvadrat|\\bunit square|\\benhedscirkel|\\bunit (circle|disk|disc)",
+    "w": 2.5
+   },
+   {
+    "re": "\\bareal(et)?\\b|\\barea\\b",
+    "w": 1.5
+   },
+   {
+    "re": "\\bpunkt(et)?\\b.{0,40}\\b(tilf(?:æ|ae)ldigt|ligefordelt|uniform)|\\bpoint\\b.{0,40}\\b(at random|uniform)|\\btilf(?:æ|ae)ldigt punkt|\\brandom point",
+    "w": 2
+   },
+   {
+    "re": "\\bp\\s*\\(\\s*x\\s*<\\s*y\\s*\\)|\\bp\\s*\\(\\s*y\\s*<\\s*x\\s*\\)|\\bp\\s*\\(\\s*x\\s*>\\s*y\\s*\\)",
+    "w": 1
+   },
+   {
+    "re": "\\b(to|two|2) uafh(?:æ|ae)ngige (ligefordelte|uniforme)|\\btwo independent uniform",
+    "w": 2
+   },
+   {
+    "re": "\\bm(?:ø|oe|o)des?\\b.{0,60}\\b(inden for|within)\\b|\\bmeet\\b.{0,60}\\bwithin\\b",
+    "w": 2
+   },
+   {
+    "re": "(?=.*\\b(ligefordelt|uniform))(?=.*\\b(uafh(æ|ae)ngig|independent))(?=.*\\b(mødes|meet|venter|waits))",
+    "w": 2.0,
+    "scope": "all"
+   },
+   {
+    "re": "\\bpunkt(et)? vælges tilf(æ|ae)ldigt|\\bpoint is chosen (uniformly )?at random|\\bcirkelskive|\\b(disc|disk) of radius",
+    "w": 1,
+    "scope": "all"
+   },
+   {
+    "re": "(?=.*\\b(uafh(æ|ae)ngige|independent)\\b.{0,40}\\b(ligefordelt|uniform))(?=.*p\\s*\\(\\s*[xy]\\s*[<>≤≥]\\s*[\\d.]*\\s*[xy])",
+    "w": 2.0,
+    "scope": "all"
+   },
+   {
+    "re": "\\bbrækkes|\\bbroken at\\b|\\bpind(en)? .{0,20}(deles|brækkes)|\\bstick\\b",
+    "w": 1.5
+   },
+   {
+    "re": "uniform\\s*\\(.{0,80}uniform\\s*\\(",
+    "w": 2,
+    "scope": "all"
+   }
+  ],
+  "5.1.area_ratio": [
+   {
+    "re": "\\bareal(et)?\\b|\\barea\\b|\\benhedskvadrat|\\bunit square",
+    "w": 2.5
+   },
+   {
+    "re": "(?=.*\\b(ligefordelt|uniform))(?=.*\\b(uafh(æ|ae)ngig|independent))(?=.*\\b(mødes|meet|venter|waits))",
+    "w": 4,
+    "scope": "all"
+   },
+   {
+    "re": "\\bpunkt(et)? vælges tilf(æ|ae)ldigt|\\bpoint is chosen (uniformly )?at random|\\bcirkelskive|\\b(disc|disk) of radius",
+    "w": 2,
+    "scope": "all"
+   },
+   {
+    "re": "(?=.*\\b(uafh(æ|ae)ngige|independent)\\b.{0,40}\\b(ligefordelt|uniform))(?=.*p\\s*\\(\\s*[xy]\\s*[<>≤≥]\\s*[\\d.]*\\s*[xy])",
+    "w": 4,
+    "scope": "all"
+   },
+   {
+    "re": "\\bbrækkes|\\bbroken at\\b|\\bpind(en)? .{0,20}(deles|brækkes)|\\bstick\\b",
+    "w": 3
+   }
+  ],
+  "5.2": [
+   {
+    "re": "\\bsimultan(e)? t(?:æ|ae)thed|\\bsimultan t(?:æ|ae)thedsfunktion|\\bjoint (probability )?density|\\bjoint pdf|\\bf\\s*\\(\\s*x\\s*,\\s*y\\s*\\)",
+    "w": 3
+   },
+   {
+    "re": "\\bmarginal(e)? t(?:æ|ae)thed|\\bmarginalt(?:æ|ae)thed|\\bmarginal density",
+    "w": 2.5
+   },
+   {
+    "re": "\\bdobbeltintegral|\\bdouble integral|∫\\s*∫|∬",
+    "w": 2
+   },
+   {
+    "re": "\\b0\\s*<\\s*x\\s*<\\s*y\\s*<\\s*1|\\b0\\s*(≤|<)\\s*y\\s*(≤|<)\\s*x|\\bx\\s*>\\s*0\\s*,\\s*y\\s*>\\s*0|\\bfor\\s*0\\s*<\\s*x\\s*<\\s*1\\s*,\\s*0\\s*<\\s*y",
+    "w": 1.5
+   },
+   {
+    "re": "\\bp\\s*\\(\\s*x\\s*<\\s*y\\s*\\)|\\bp\\s*\\(\\s*x\\s*>\\s*y\\s*\\)|\\bp\\s*\\(\\s*x\\s*\\+\\s*y\\s*<",
+    "w": 1
+   },
+   {
+    "re": "\\btodimensional normal|\\bbivariat|\\bbivariate normal|\\bbetinget t(?:æ|ae)thed|\\bconditional density",
+    "w": -1.5
+   },
+   {
+    "re": "uniform\\s*\\(.{0,80}uniform\\s*\\(",
+    "w": 2,
+    "scope": "all"
+   }
+  ],
+  "5.2.integrate_region": [
+   {
+    "re": "\\bp\\s*\\(\\s*x\\s*<\\s*y\\s*\\)|\\bp\\s*\\(\\s*x\\s*>\\s*y\\s*\\)|\\bp\\s*\\(\\s*x\\s*\\+\\s*y\\s*(<|≤)|\\bp\\s*\\(\\s*y\\s*>\\s*\\d*\\s*x|\\bdobbeltintegral|\\bdouble integral",
+    "w": 2.5
+   }
+  ],
+  "5.2.marginal_density": [
+   {
+    "re": "\\bmarginal(e)? t(?:æ|ae)thed|\\bmarginalt(?:æ|ae)thed|\\bmarginal density|\\bt(?:æ|ae)theden (for|af) x\\b",
+    "w": 3
+   }
+  ],
+  "5.3": [
+   {
+    "re": "\\b(to|two|2|tre|three) uafh(?:æ|ae)ngige (standard)?normal(fordelte)?|\\btwo independent (standard )?normal|\\bindependent (standard )?normal",
+    "w": 2.5
+   },
+   {
+    "re": "\\brayleigh",
+    "w": 3
+   },
+   {
+    "re": "\\bchi[- ]?i[- ]?anden|\\bchi[- ]?square|\\bχ\\s*\\^?\\s*2|\\bchi2",
+    "w": 3
+   },
+   {
+    "re": "\\bafstand(en)? (til|fra) (origo|nulpunktet|centrum|centeret|midten)|\\bdistance (from|to) the (origin|center|centre)|\\bradius\\b|\\bpolær|\\bpolar",
+    "w": 2.5
+   },
+   {
+    "re": "\\bx\\s*\\^?\\s*2\\s*\\+\\s*y\\s*\\^?\\s*2|\\bsqrt\\s*\\(\\s*x\\s*\\^?\\s*2\\s*\\+|√\\s*\\(?\\s*x\\s*\\^?\\s*2\\s*\\+",
+    "w": 2.5
+   },
+   {
+    "re": "\\b(skive|skydeskive|target|dart|skud|shot)\\b",
+    "w": 1.5
+   },
+   {
+    "re": "\\bsummen af (to|tre|n) uafh(?:æ|ae)ngige normal|\\bsum of (two|three|n) independent normal|\\b\\w*\\s*x\\s*[-+−]\\s*\\d*\\s*y\\b.{0,60}\\bnormal",
+    "w": 2
+   },
+   {
+    "re": "\\btodimensional normal|\\bbivariat|\\bbivariate|\\bkorrelation|\\bcorrelation|\\bρ\\b",
+    "w": -1.5
+   },
+   {
+    "re": "\\bvælges tilf(æ|ae)ldigt\\b|\\bchosen (uniformly )?at random\\b|\\bcirkelskive",
+    "w": -3,
+    "scope": "all"
+   },
+   {
+    "re": "\\b[zxy]\\s*1?\\s*(\\^?2|²)\\s*\\+\\s*[zxy]\\s*2?\\s*(\\^?2|²)",
+    "w": 2.0
+   },
+   {
+    "re": "(?=.*\\b(standardnormal|standard normal|normalfordelt|normally distributed))(?=.*\\b(afstand|distance|radius|origo|origin|centrum))",
+    "w": 2.0,
+    "scope": "all"
+   },
+   {
+    "re": "(?=.*\\b(normalfordelt|normally distributed|normal distribution))(?=.*\\b(uafh(æ|ae)ngig|independent))(?=.*\\b(summen|total|samlede|sum|tilsammen|together|differencen|difference)\\b)(?!.*\\b(approksim|tiln(æ|ae)rm|approximat))",
+    "w": 2.0,
+    "scope": "all"
+   }
+  ],
+  "5.3.distance_from_origin": [
+   {
+    "re": "\\brayleigh|\\bafstand(en)? (til|fra) (origo|nulpunktet|centrum|centeret|midten)|\\bdistance (from|to) the (origin|center|centre)|\\bradius\\b|\\bsqrt\\s*\\(\\s*x\\s*\\^?\\s*2\\s*\\+|√\\s*\\(?\\s*x\\s*\\^?\\s*2\\s*\\+",
+    "w": 3
+   },
+   {
+    "re": "(?=.*\\b(standardnormal|standard normal|normalfordelt|normally distributed))(?=.*\\b(afstand|distance|radius|origo|origin|centrum))",
+    "w": 4,
+    "scope": "all"
+   }
+  ],
+  "5.3.sum_of_squares": [
+   {
+    "re": "\\bchi[- ]?i[- ]?anden|\\bchi[- ]?square|\\bχ\\s*\\^?\\s*2|\\bchi2|\\bsummen af kvadrat|\\bsum of (the )?squares|\\bx\\s*\\^?\\s*2\\s*\\+\\s*y\\s*\\^?\\s*2(?!\\s*\\))",
+    "w": 3
+   },
+   {
+    "re": "\\b[zxy]\\s*1?\\s*(\\^?2|²)\\s*\\+\\s*[zxy]\\s*2?\\s*(\\^?2|²)",
+    "w": 4
+   }
+  ],
+  "5.3.linear_combination_normals": [
+   {
+    "re": "\\bsummen af (to|tre|n|de) (uafh(?:æ|ae)ngige )?normal|\\bsum of (two|three|n|the) (independent )?normal|\\b(\\d+\\s*)?x\\s*[-+−]\\s*\\d*\\s*y\\b.{0,80}\\bnormal|\\bnormal.{0,120}\\b(\\d+\\s*)?x\\s*[-+−]\\s*\\d*\\s*y\\b",
+    "w": 2.5
+   },
+   {
+    "re": "(?=.*\\b(normalfordelt|normally distributed|normal distribution))(?=.*\\b(uafh(æ|ae)ngig|independent))(?=.*\\b(summen|total|samlede|sum|tilsammen|together|differencen|difference)\\b)(?!.*\\b(approksim|tiln(æ|ae)rm|approximat))",
+    "w": 4,
+    "scope": "all"
+   }
+  ],
+  "5.4": [
+   {
+    "re": "\\bfoldning|\\bconvolution|\\bkonvolution",
+    "w": 3
+   },
+   {
+    "re": "\\bt(?:æ|ae)thed(en|sfunktion(en)?)? (for|af) (x\\s*\\+\\s*y|summen|s\\b|z\\s*=\\s*x\\s*\\+\\s*y)|\\bdensity of (x\\s*\\+\\s*y|the sum|s\\b|z\\s*=\\s*x\\s*\\+\\s*y)",
+    "w": 3
+   },
+   {
+    "re": "\\bx\\s*/\\s*y\\b|\\by\\s*/\\s*x\\b|\\bkvotient(en)?\\b|\\bforhold(et)? (mellem|x\\s*/\\s*y)|\\bratio\\b",
+    "w": 1.5
+   },
+   {
+    "re": "\\bcauchy",
+    "w": 2.5
+   },
+   {
+    "re": "\\bz\\s*=\\s*x\\s*\\+\\s*y|\\bs\\s*=\\s*x\\s*\\+\\s*y|\\bx\\s*\\+\\s*y\\b",
+    "w": 1
+   },
+   {
+    "re": "\\bfordelingsfunktion(en)? (for|af) (x\\s*\\+\\s*y|summen)|\\bcdf of (x\\s*\\+\\s*y|the sum)",
+    "w": 2
+   },
+   {
+    "re": "\\bsummen af (to|tre) uafh(?:æ|ae)ngige (eksponential|ligefordel|gamma)|\\bsum of (two|three) independent (exponential|uniform|gamma)",
+    "w": 2.5
+   },
+   {
+    "re": "\\b(tætheden|density|fordelingen|distribution) (for|af|of) [zsw]\\s*=\\s*x\\s*\\+\\s*y",
+    "w": 2.0
+   },
+   {
+    "re": "\\b[zsw]\\s*=\\s*x\\s*\\+\\s*y\\b",
+    "w": 1.5,
+    "scope": "all"
+   },
+   {
+    "re": "\\b[zwr]\\s*=\\s*x\\s*/\\s*y\\b",
+    "w": 2.0,
+    "scope": "all"
+   },
+   {
+    "re": "\\b[zwv]\\s*=\\s*(x\\s*[·\\*/]\\s*y|y\\s*[·\\*/]\\s*x|x\\s*y|y\\s*x)\\b",
+    "w": 4,
+    "scope": "all"
+   },
+   {
+    "re": "\\bproduktet\\b|\\bkvotienten\\b|\\bthe product\\b|\\bthe quotient\\b",
+    "w": 2
+   },
+   {
+    "re": "\\bf\\s*z\\s*\\(\\s*z\\s*\\)",
+    "w": 1.5
+   }
+  ],
+  "5.4.convolution": [
+   {
+    "re": "\\bfoldning|\\bconvolution|\\bkonvolution|\\bt(?:æ|ae)thed(en|sfunktion(en)?)? (for|af) (x\\s*\\+\\s*y|summen)|\\bdensity of (x\\s*\\+\\s*y|the sum)",
+    "w": 3
+   },
+   {
+    "re": "\\b(tætheden|density|fordelingen|distribution) (for|af|of) [zsw]\\s*=\\s*x\\s*\\+\\s*y",
+    "w": 4
+   },
+   {
+    "re": "\\b[zsw]\\s*=\\s*x\\s*\\+\\s*y\\b",
+    "w": 3,
+    "scope": "all"
+   }
+  ],
+  "5.4.ratio_density": [
+   {
+    "re": "\\bx\\s*/\\s*y\\b|\\by\\s*/\\s*x\\b|\\bkvotient(en)?\\b|\\bratio\\b|\\bcauchy",
+    "w": 3
+   },
+   {
+    "re": "\\b[zwr]\\s*=\\s*x\\s*/\\s*y\\b",
+    "w": 4,
+    "scope": "all"
+   }
+  ],
+  "6.1": [
+   {
+    "re": "\\bbetinget (fordeling|punktsandsynlighed|sandsynlighedsfunktion)|\\bconditional distribution|\\bconditional (pmf|probability mass)",
+    "w": 2.5
+   },
+   {
+    "re": "\\bgivet (summen|at summen|x\\s*\\+\\s*y\\s*=|at n\\s*=|n\\s*=)|\\bgiven (the sum|that the sum|x\\s*\\+\\s*y\\s*=|n\\s*=)",
+    "w": 3
+   },
+   {
+    "re": "\\bp\\s*\\(\\s*x\\s*=\\s*\\w+\\s*\\|\\s*(x\\s*\\+\\s*y|n|y)\\s*=",
+    "w": 2.5
+   },
+   {
+    "re": "\\b(poisson|binomial)\\w*\\b.{0,120}\\bgivet\\b|\\b(poisson|binomial)\\w*\\b.{0,120}\\bgiven\\b",
+    "w": 1.5
+   },
+   {
+    "re": "\\bved at betinge|\\bconditioning on|\\bbetinget af",
+    "w": 1
+   },
+   {
+    "re": "\\btilf(?:æ|ae)ldigt (antal|n)\\b|\\brandom number of\\b",
+    "w": 1
+   },
+   {
+    "re": "\\bt(?:æ|ae)thed|\\bdensity",
+    "w": -1
+   },
+   {
+    "re": "p\\s*\\(\\s*[xyzn]\\s*=\\s*\\d+\\s*\\|\\s*[xyzn]\\s*=\\s*\\d",
+    "w": 3
+   },
+   {
+    "re": "p\\s*\\(\\s*y\\s*=\\s*y\\s*\\|\\s*x\\s*=\\s*x\\s*\\)",
+    "w": 2.5
+   }
+  ],
+  "6.1.conditional_given_sum": [
+   {
+    "re": "\\bgivet (summen|at summen|x\\s*\\+\\s*y\\s*=)|\\bgiven (the sum|that the sum|x\\s*\\+\\s*y\\s*=)|\\|\\s*x\\s*\\+\\s*y\\s*=",
+    "w": 3
+   }
+  ],
+  "6.1.marginal_by_conditioning": [
+   {
+    "re": "\\b(n|antallet)\\b.{0,40}\\bpoisson\\w*\\b.{0,120}\\b(hver|each)\\b.{0,60}\\b(sandsynlighed|probability)|\\bthinning|\\bfortynd",
+    "w": 3
+   }
+  ],
+  "6.2": [
+   {
+    "re": "\\bbetinget middelv(?:æ|ae)rdi|\\bbetinget forventning|\\bconditional expectation|\\bconditional mean|\\be\\s*\\(\\s*\\w\\s*\\|\\s*\\w",
+    "w": 3
+   },
+   {
+    "re": "\\bbetinget varians|\\bconditional variance|\\bvar\\s*\\(\\s*\\w\\s*\\|",
+    "w": 2.5
+   },
+   {
+    "re": "\\be\\s*\\(\\s*e\\s*\\(|\\btower|\\bdobbelt forventning|\\bloven om itereret|\\blaw of (total|iterated) expectation",
+    "w": 3
+   },
+   {
+    "re": "\\btilf(?:æ|ae)ldig(t)? (antal|sum)|\\brandom (number|sum)\\b|\\bsummen af (et )?tilf(?:æ|ae)ldigt antal|\\bs\\s*=\\s*x\\s*_?\\s*1\\s*\\+\\s*\\.{2,}\\s*\\+\\s*x\\s*_?\\s*n\\b.{0,60}\\bn\\b",
+    "w": 2.5
+   },
+   {
+    "re": "\\bforventede (antal|værdi)\\b.{0,60}\\bgivet\\b|\\bexpected\\b.{0,60}\\bgiven\\b",
+    "w": 1.5
+   },
+   {
+    "re": "\\bså mange gange som\\b|\\bas many times as\\b|\\bet tilf(æ|ae)ldigt antal\\b|\\ba random number of\\b|\\bantal(let)? (af )?\\w+ er (selv )?(poisson|binomial|geometrisk)",
+    "w": 2.5,
+    "scope": "all"
+   },
+   {
+    "re": "\\bså mange gange som\\b|\\bas many times as\\b",
+    "w": 1.0
+   },
+   {
+    "re": "\\bx\\s*1\\s*\\+\\s*(\\.\\.\\.|…|·+)\\s*\\+\\s*x\\s*n\\b",
+    "w": 2.5,
+    "scope": "all"
+   },
+   {
+    "re": "(?=.*\\b(antallet|number)\\b.{0,40}\\bn\\b)(?=.*\\b(hver|each)\\b)(?=.*\\b(samlede|total)\\b)",
+    "w": 2.0,
+    "scope": "all"
+   },
+   {
+    "re": "\\be\\s*\\(\\s*[a-z]\\s*\\|\\s*[a-z]\\s*\\)",
+    "w": 2.0
+   }
+  ],
+  "6.2.tower_rule": [
+   {
+    "re": "\\be\\s*\\(\\s*e\\s*\\(|\\btower|\\blaw of (total|iterated) expectation|\\bloven om itereret|\\bbetinget middelv(?:æ|ae)rdi|\\bconditional expectation",
+    "w": 2.5
+   },
+   {
+    "re": "\\be\\s*\\(\\s*[a-z]\\s*\\|\\s*[a-z]\\s*\\)",
+    "w": 4
+   }
+  ],
+  "6.2.random_sum": [
+   {
+    "re": "\\btilf(?:æ|ae)ldig(t)? (antal|sum)\\b|\\brandom (number|sum)\\b|\\bsummen af (et )?tilf(?:æ|ae)ldigt antal",
+    "w": 3
+   },
+   {
+    "re": "\\bså mange gange som\\b|\\bas many times as\\b|\\bet tilf(æ|ae)ldigt antal\\b|\\ba random number of\\b|\\bantal(let)? (af )?\\w+ er (selv )?(poisson|binomial|geometrisk)",
+    "w": 5,
+    "scope": "all"
+   },
+   {
+    "re": "\\bså mange gange som\\b|\\bas many times as\\b",
+    "w": 2
+   },
+   {
+    "re": "\\bx\\s*1\\s*\\+\\s*(\\.\\.\\.|…|·+)\\s*\\+\\s*x\\s*n\\b",
+    "w": 5,
+    "scope": "all"
+   },
+   {
+    "re": "(?=.*\\b(antallet|number)\\b.{0,40}\\bn\\b)(?=.*\\b(hver|each)\\b)(?=.*\\b(samlede|total)\\b)",
+    "w": 4,
+    "scope": "all"
+   }
+  ],
+  "6.3": [
+   {
+    "re": "\\bbetinget t(?:æ|ae)thed|\\bconditional density|\\bf\\s*\\(\\s*y\\s*\\|\\s*x|\\bf\\s*_?\\s*y\\s*\\|\\s*x",
+    "w": 3
+   },
+   {
+    "re": "\\bgivet (at )?x\\s*=\\s*[\\w.,]+|\\bgiven (that )?x\\s*=\\s*[\\w.,]+",
+    "w": 2
+   },
+   {
+    "re": "\\bp\\s*\\(\\s*\\w\\s*(<|>|≤|≥)\\s*[\\w.,]+\\s*\\|\\s*\\w\\s*=",
+    "w": 2
+   },
+   {
+    "re": "\\b(ligefordelt|uniform(ly distributed)?)\\b.{0,20}\\b(på|on)\\s*\\(?\\s*\\[?\\s*0\\s*,\\s*x\\b",
+    "w": 2
+   },
+   {
+    "re": "\\bmønt(en)? med (ukendt|tilfældig) (sandsynlighed|p)|\\bcoin with (unknown|random) (probability|p)|\\bp\\b.{0,20}\\b(ligefordelt|uniform)\\b",
+    "w": 2
+   },
+   {
+    "re": "\\b(integral|integrer)\\w*\\b.{0,60}\\bbetinge|\\bintegrating over",
+    "w": 1
+   },
+   {
+    "re": "(?=.*\\b(tæthed|density))(?=.*\\|\\s*[xy]\\s*=)",
+    "w": 2.0,
+    "scope": "all"
+   },
+   {
+    "re": "\\bbetinget(e)? tæthed|\\bconditional density",
+    "w": 2.0
+   },
+   {
+    "re": "\\bgivet\\s+[a-z]\\s*=\\s*[a-z]\\b|\\bgiven\\s+[a-z]\\s*=\\s*[a-z]\\b",
+    "w": 2.0
+   },
+   {
+    "re": "(?=.*\\b(tæthed|density))(?=.*\\b(givet|given)\\s+[xy]\\s*=)",
+    "w": 2.0,
+    "scope": "all"
+   },
+   {
+    "re": "(?=.*\\b(ligefordelt|uniform|tæthed|density|eksponentialfordelt|exponential))(?=.*\\b(givet|given)\\s+[a-z]\\s*=\\s*[a-z]\\b)",
+    "w": 1.5,
+    "scope": "all"
+   },
+   {
+    "re": "\\bp\\s*\\(\\s*[xyutv]\\s*[<>]\\s*[xyutv]\\s*\\)|\\b[xyutv] er (større|mindre) end [xyutv]\\b|\\b[xyutv] (exceeds|is (greater|larger|less|smaller) than) [xyutv]\\b",
+    "w": 1.0
+   },
+   {
+    "re": "\\b(den )?betingede fordeling af [a-z] givet [a-z]\\b|\\bconditional distribution of [a-z] given [a-z]\\b",
+    "w": 1.25
+   },
+   {
+    "re": "\\b(for givet|for fast|givet|given) [a-z]\\b,? (følger|er|har|is|has|follows)\\b",
+    "w": 2.5
+   },
+   {
+    "re": "(?=.*p\\s*\\(\\s*y\\s*=\\s*y\\s*\\|\\s*x\\s*=\\s*x\\s*\\))(?=.*\\b(exp\\s*\\(|gamma|beta|uniform|ligefordelt|normal|tæthed|density|kontinuert|continuous))",
+    "w": 4,
+    "scope": "all"
+   }
+  ],
+  "6.3.conditional_density": [
+   {
+    "re": "\\bbetinget t(?:æ|ae)thed|\\bconditional density|\\bf\\s*\\(\\s*y\\s*\\|\\s*x|\\bf\\s*_?\\s*y\\s*\\|\\s*x",
+    "w": 3
+   },
+   {
+    "re": "(?=.*\\b(tæthed|density))(?=.*\\|\\s*[xy]\\s*=)",
+    "w": 4,
+    "scope": "all"
+   },
+   {
+    "re": "\\bbetinget(e)? tæthed|\\bconditional density",
+    "w": 4
+   },
+   {
+    "re": "(?=.*\\b(tæthed|density))(?=.*\\b(givet|given)\\s+[xy]\\s*=)",
+    "w": 4,
+    "scope": "all"
+   }
+  ],
+  "6.3.integral_total_probability": [
+   {
+    "re": "\\b(ligefordelt|uniform(ly distributed)?)\\b.{0,20}\\b(på|on)\\s*\\(?\\s*\\[?\\s*0\\s*,\\s*x\\b|\\bmønt(en)? med (ukendt|tilfældig)|\\bcoin with (unknown|random)|\\bp\\b.{0,20}\\b(ligefordelt|uniform)\\b",
+    "w": 3
+   },
+   {
+    "re": "\\bgivet\\s+[a-z]\\s*=\\s*[a-z]\\b|\\bgiven\\s+[a-z]\\s*=\\s*[a-z]\\b",
+    "w": 4
+   },
+   {
+    "re": "(?=.*\\b(ligefordelt|uniform|tæthed|density|eksponentialfordelt|exponential))(?=.*\\b(givet|given)\\s+[a-z]\\s*=\\s*[a-z]\\b)",
+    "w": 3,
+    "scope": "all"
+   },
+   {
+    "re": "\\bp\\s*\\(\\s*[xyutv]\\s*[<>]\\s*[xyutv]\\s*\\)|\\b[xyutv] er (større|mindre) end [xyutv]\\b|\\b[xyutv] (exceeds|is (greater|larger|less|smaller) than) [xyutv]\\b",
+    "w": 2
+   },
+   {
+    "re": "\\b(den )?betingede fordeling af [a-z] givet [a-z]\\b|\\bconditional distribution of [a-z] given [a-z]\\b",
+    "w": 2.5
+   }
+  ],
+  "6.4": [
+   {
+    "re": "\\bkovarians(en)?\\b|\\bcovariance|\\bcov\\s*\\(",
+    "w": 3
+   },
+   {
+    "re": "\\bkorrelation(en|skoefficient(en)?)?\\b|\\bcorrelation( coefficient)?|\\bcorr\\s*\\(|\\bρ\\s*\\(",
+    "w": 3
+   },
+   {
+    "re": "\\be\\s*\\(\\s*xy\\s*\\)|\\be\\s*\\(\\s*x\\s*\\*?\\s*y\\s*\\)",
+    "w": 2
+   },
+   {
+    "re": "\\bukorrelerede|\\buncorrelated",
+    "w": 2.5
+   },
+   {
+    "re": "\\bvar\\s*\\(\\s*\\d*\\s*x\\s*[-+−]\\s*\\d*\\s*y\\s*\\)",
+    "w": 1
+   },
+   {
+    "re": "\\bafh(?:æ|ae)ngige\\b|\\bdependent\\b|\\bikke uafh(?:æ|ae)ngige|\\bnot independent",
+    "w": 1
+   },
+   {
+    "re": "\\btodimensional normal|\\bbivariat(e)? normal",
+    "w": -1
+   },
+   {
+    "re": "\\bvarians(en)? af antal(let)?\\b|\\bvariance of the number\\b",
+    "w": 1
+   },
+   {
+    "re": "(?=.*\\bcov\\s*\\()(?=.*\\bvar\\s*\\()",
+    "w": 1.5,
+    "scope": "all"
+   },
+   {
+    "re": "\\bvarians(en)? af antal(let)?\\b|\\bvariance of the number\\b",
+    "w": 1.25
+   },
+   {
+    "re": "\\bto-?dimensional(t|e)?\\b.{0,30}normal|\\btwo-?dimensional\\b.{0,30}normal|\\bbivariat(e)? normal",
+    "w": -2,
+    "scope": "all"
+   }
+  ],
+  "6.4.variance_with_covariance": [
+   {
+    "re": "\\bvar\\s*\\(\\s*\\d*\\s*x\\s*[-+−]\\s*\\d*\\s*y\\s*\\).{0,120}\\b(cov|kovarians|korrelation|correlation|ρ)|\\b(cov|kovarians|korrelation|correlation|ρ).{0,120}\\bvar\\s*\\(\\s*\\d*\\s*x\\s*[-+−]\\s*\\d*\\s*y\\s*\\)|\\bvariansen af (summen|x\\s*\\+\\s*y).{0,80}\\b(kovarians|korrel)",
+    "w": 3
+   },
+   {
+    "re": "(?=.*\\bcov\\s*\\()(?=.*\\bvar\\s*\\()",
+    "w": 3,
+    "scope": "all"
+   },
+   {
+    "re": "\\bvarians(en)? af antal(let)?\\b|\\bvariance of the number\\b",
+    "w": 2.5
+   }
+  ],
+  "6.4.correlation": [
+   {
+    "re": "\\bkorrelation(en|skoefficient(en)?)?\\b|\\bcorrelation( coefficient)?|\\bcorr\\s*\\(",
+    "w": 3
+   }
+  ],
+  "6.5": [
+   {
+    "re": "\\btodimensional(e|t)? normal|\\bbivariat(e)? normal|\\bbivariate normal|\\bbinormal|\\bsimultant normalfordelt|\\bjointly normal|\\bstandard bivariate",
+    "w": 3
+   },
+   {
+    "re": "\\bmultivariat(e)? normal|\\bmultivariate normal|\\bflerdimensional normal",
+    "w": 2.5
+   },
+   {
+    "re": "\\bkorrelation(en|skoefficient(en)?)?\\b.{0,60}\\bnormal|\\bnormal.{0,100}\\bkorrelation|\\bcorrelation\\b.{0,60}\\bnormal|\\bnormal.{0,100}\\bcorrelation",
+    "w": 2
+   },
+   {
+    "re": "\\bρ\\s*=\\s*[-−]?\\s*[\\d.,]+|\\brho\\s*=",
+    "w": 1.5
+   },
+   {
+    "re": "\\bbetinget (fordeling|middelv(?:æ|ae)rdi)\\b.{0,60}\\bnormal|\\bconditional (distribution|expectation)\\b.{0,60}\\bnormal",
+    "w": 1.5
+   },
+   {
+    "re": "\\bregressionslinje|\\bregression line|\\bbedste lineære|\\bbest linear predict",
+    "w": 2
+   },
+   {
+    "re": "\\btodimensional(t|e)? normalfordel",
+    "w": 4
+   },
+   {
+    "re": "(?=.*(todimensional|bivariat|bivariate))(?=.*\\|)",
+    "w": 1.75,
+    "scope": "all"
+   },
+   {
+    "re": "\\bto-?dimensional(t|e)?\\b.{0,30}normal|\\btwo-?dimensional\\b.{0,30}normal|\\bbivariat(e)? normal",
+    "w": 5
+   }
+  ],
+  "6.5.conditional_normal": [
+   {
+    "re": "\\b(todimensional|bivariat|bivariate|jointly normal)\\b.{0,200}\\b(givet|given)\\b|\\b(givet|given)\\b.{0,120}\\b(todimensional|bivariat|bivariate)",
+    "w": 3
+   },
+   {
+    "re": "\\bregressionslinje|\\bregression line",
+    "w": 2
+   },
+   {
+    "re": "(?=.*(todimensional|bivariat|bivariate))(?=.*\\|)",
+    "w": 3.5,
+    "scope": "all"
+   }
+  ],
+  "6.5.linear_combination_bivariate": [
+   {
+    "re": "\\b(todimensional|bivariat|bivariate|jointly normal)\\b.{0,200}\\b(\\d*\\s*x\\s*[-+−]\\s*\\d*\\s*y|ax\\s*\\+\\s*by)\\b",
+    "w": 3
+   }
+  ],
+  "6.5.independence_rho": [
+   {
+    "re": "\\b(todimensional|bivariat|bivariate|jointly normal)\\b.{0,200}\\b(uafh(?:æ|ae)ngig|independen|ukorrelerede|uncorrelated)|\\bρ\\s*=\\s*0\\b|\\brho\\s*=\\s*0\\b",
+    "w": 3
+   }
+  ]
+ },
+ "tags": {
+  "distribution:discrete_uniform": [
+   {
+    "re": "\\bdiskret(e)? ligefordel|\\bdiscrete uniform|\\bterning(er|en)?\\b|\\bfair die\\b|\\bdice\\b|\\blige sandsynlig",
+    "w": 2
+   }
+  ],
+  "distribution:bernoulli": [
+   {
+    "re": "\\bbernoulli",
+    "w": 2
+   },
+   {
+    "re": "\\bindikator(variabel)?|\\bindicator",
+    "w": 1
+   }
+  ],
+  "distribution:binomial": [
+   {
+    "re": "\\bbinomialfordel|\\bbinomial(ly)? distribut|\\bbinomial\\s*\\(|\\bbin\\s*\\(\\s*n|\\bbin\\s*\\(\\s*\\d",
+    "w": 2
+   }
+  ],
+  "distribution:hypergeometric": [
+   {
+    "re": "\\bhypergeometri",
+    "w": 2
+   },
+   {
+    "re": "\\buden tilbagel(?:æ|ae)gning|\\bwithout replacement",
+    "w": 1.5
+   }
+  ],
+  "distribution:multinomial": [
+   {
+    "re": "\\bmultinomial",
+    "w": 2
+   }
+  ],
+  "distribution:geometric": [
+   {
+    "re": "\\bgeometrisk(t)? fordel|\\bgeometrisk(e)? fordeling|\\bgeometric(ally)? distribut|\\bgeometrisk\\s*\\(|\\bgeom(etric)?\\s*\\(",
+    "w": 2
+   }
+  ],
+  "distribution:negative_binomial": [
+   {
+    "re": "\\bnegativ(t)? binomial|\\bnegative binomial",
+    "w": 2
+   }
+  ],
+  "distribution:poisson": [
+   {
+    "re": "\\bpoisson",
+    "w": 2
+   }
+  ],
+  "distribution:uniform": [
+   {
+    "re": "\\bligefordel|\\bjævnt fordelt|\\buniform(t)? fordelt|\\buniform(ly)? distribut|\\buniform\\s*\\(|\\buniform(ly)? (on|over|at random)|\\bu\\s*\\(\\s*[-\\d]",
+    "w": 2
+   }
+  ],
+  "distribution:normal": [
+   {
+    "re": "\\bnormalfordel|\\bnormally distributed|\\bnormal distribution|\\bstandardnormal|\\bstandard normal|\\bn\\s*\\(\\s*[-\\dμ]",
+    "w": 2
+   },
+   {
+    "re": "\\bφ\\s*\\(|\\bphi\\s*\\(",
+    "w": 1
+   }
+  ],
+  "distribution:exponential": [
+   {
+    "re": "\\beksponentialfordel|\\beksponentielt fordelt|\\bexponential(ly)? distribut|\\bexponential\\s*\\(|\\bexp\\s*\\(\\s*(λ|\\d+(?:[.,]\\d+)?\\s*\\))|\\beksponential\\s*\\(",
+    "w": 2
+   },
+   {
+    "re": "\\bhukommelsesl|\\bmemoryless",
+    "w": 1
+   }
+  ],
+  "distribution:gamma": [
+   {
+    "re": "\\bgammafordel|\\bgamma(-| )?(distribut|fordeling)|\\bgamma\\s*\\(\\s*(r|\\d|n)",
+    "w": 2
+   }
+  ],
+  "distribution:beta": [
+   {
+    "re": "\\bbetafordel|\\bbeta(-| )?(distribut|fordeling)|\\bbeta\\s*\\(\\s*(r|\\d|a|α)",
+    "w": 2
+   }
+  ],
+  "distribution:chi_square": [
+   {
+    "re": "\\bchi[- ]?i[- ]?anden|\\bchi[- ]?square|\\bχ\\s*\\^?\\s*2|\\bchi2",
+    "w": 2
+   }
+  ],
+  "distribution:rayleigh": [
+   {
+    "re": "\\brayleigh",
+    "w": 2
+   }
+  ],
+  "distribution:bivariate_normal": [
+   {
+    "re": "\\btodimensional(e|t)? normal|\\bbivariat(e)? normal|\\bbivariate normal|\\bbinormal|\\bsimultant normalfordelt|\\bjointly normal",
+    "w": 2
+   }
+  ],
+  "distribution:cauchy": [
+   {
+    "re": "\\bcauchy",
+    "w": 2
+   }
+  ],
+  "method:complement": [
+   {
+    "re": "\\bmindst (en|én|et|ét|1)\\b|\\bat least one\\b|\\bkomplement|\\bcomplement|\\b1\\s*[-−]\\s*p\\s*\\(",
+    "w": 2
+   },
+   {
+    "re": "\\bingen\\b|\\bnone\\b",
+    "w": 0.5
+   }
+  ],
+  "method:conditioning": [
+   {
+    "re": "\\bbetinget|\\bconditional|\\bconditioning|\\bgivet at\\b|\\bgiven that\\b|\\btotal sandsynlighed|\\btotal probability|\\|",
+    "w": 2
+   }
+  ],
+  "method:indicators": [
+   {
+    "re": "\\bindikator|\\bindicator",
+    "w": 2
+   },
+   {
+    "re": "\\bforventede antal|\\bexpected number",
+    "w": 1.5
+   }
+  ],
+  "method:change_of_variable": [
+   {
+    "re": "\\btransformation|\\bvariabelskift|\\bchange of variable|\\bjacobi|\\bt(?:æ|ae)thed(en)? (for|af) y\\b|\\bdensity of y\\b|\\by\\s*=\\s*(g\\s*\\(|x\\s*\\^|e\\s*\\^|ln|sqrt|√|1\\s*/)",
+    "w": 2
+   }
+  ],
+  "method:convolution": [
+   {
+    "re": "\\bfoldning|\\bconvolution|\\bkonvolution|\\bt(?:æ|ae)thed(en)? (for|af) (x\\s*\\+\\s*y|summen)|\\bdensity of (x\\s*\\+\\s*y|the sum)",
+    "w": 2
+   }
+  ],
+  "method:symmetry": [
+   {
+    "re": "\\bsymmetri|\\bsymmetry|\\bsymmetric|\\bombyttelig|\\bexchangeab",
+    "w": 2
+   }
+  ],
+  "method:counting": [
+   {
+    "re": "\\bp(?:å|aa|a) hvor mange m(?:å|aa|a)der|\\bhvor mange (forskellige )?m(?:å|aa|a)der|\\bhow many (different )?ways|\\bpermutation|\\bkombination|\\bcombination|\\bbinomialkoefficient|\\bbinomial coefficient|\\bgunstige|\\bfavou?rable",
+    "w": 2
+   },
+   {
+    "re": "\\buden tilbagel(?:æ|ae)gning|\\bwithout replacement|\\bkort\\b|\\bcards\\b",
+    "w": 0.5
+   }
+  ],
+  "method:integration": [
+   {
+    "re": "\\bt(?:æ|ae)thed(en|sfunktion(en)?)?\\b|\\bdensity\\b|∫|\\bintegral|\\bintegrer|\\bintegrat|\\bf\\s*\\(\\s*x\\s*(,\\s*y\\s*)?\\)\\s*=",
+    "w": 2
+   }
+  ],
+  "method:standardise": [
+   {
+    "re": "\\bφ\\s*\\(|\\bphi\\s*\\(|\\bstandardnormal|\\bstandard normal|\\bstandardiser|\\bstandardi[sz]e|\\bnormalapproksimation|\\bnormal approximation|\\bcentrale gr(?:æ|ae)nsev|\\bcentral limit",
+    "w": 2
+   },
+   {
+    "re": "\\bnormalfordel|\\bnormally distributed",
+    "w": 1
+   }
+  ],
+  "method:linearity": [
+   {
+    "re": "\\blinearitet|\\blinearity|\\be\\s*\\(\\s*\\d*\\s*x\\s*[-+−]\\s*\\d*\\s*y\\s*\\)|\\be\\s*\\(\\s*x\\s*_?\\s*1\\s*\\+|\\bmiddelv(?:æ|ae)rdien af summen|\\bexpected value of the sum|\\bexpectation of the sum",
+    "w": 2
+   },
+   {
+    "re": "\\bvar\\s*\\(\\s*\\d*\\s*x\\s*[-+−]\\s*\\d*\\s*y\\s*\\)",
+    "w": 1
+   }
+  ],
+  "method:inequality_bound": [
+   {
+    "re": "\\bmarkovs? ulighed|\\bmarkov'?s? inequality|\\bchebyshev|\\btjebysjov|\\bchebychev|\\bulighed|\\binequality|\\bøvre gr(?:æ|ae)nse|\\bupper bound|\\bnedre gr(?:æ|ae)nse|\\blower bound|\\bh(?:ø|oe|o)jst\\b|\\bat most\\b",
+    "w": 2
+   }
+  ],
+  "method:bayes": [
+   {
+    "re": "\\bbayes|\\ba posteriori|\\bposterior|\\btesten er positiv|\\btest(en)? (er|viser) positiv|\\bpositive test|\\btests positive",
+    "w": 2
+   }
+  ],
+  "answer_form:number": [
+   {
+    "re": "\\b\\d+[.,]\\d+\\b",
+    "w": 1
+   }
+  ],
+  "answer_form:closed_form": [
+   {
+    "re": "\\be\\s*\\^\\s*\\(?\\s*[-−]|\\bexp\\s*\\(\\s*[-−]|\\bsqrt\\s*\\(|√|\\bln\\s*\\(|\\blog\\s*\\(|\\(\\s*\\d+\\s*(choose|over)\\s*\\d+\\s*\\)|\\bbinom\\s*\\(|\\bc\\s*\\(\\s*\\d+\\s*,\\s*\\d+\\s*\\)|π",
+    "w": 2
+   }
+  ],
+  "answer_form:phi_expression": [
+   {
+    "re": "φ\\s*\\(|\\bphi\\s*\\(",
+    "w": 2
+   }
+  ],
+  "answer_form:cannot_determine": [
+   {
+    "re": "\\bkan ikke (bestemmes|afgøres|beregnes)|\\bcannot be (determined|computed|calculated)|\\bikke nok information|\\bnot enough information|\\binsufficient information|\\bkan ikke udregnes|\\bikke muligt at (bestemme|beregne)",
+    "w": 2
+   }
+  ],
+  "trap:rate_vs_mean": [
+   {
+    "re": "\\b(eksponential|exponential|poisson)\\w*\\b.{0,160}\\b(gennemsnitlig|i gennemsnit|middelv(?:æ|ae)rdi|forventede|mean|average|on average)\\b|\\b(gennemsnitlig|i gennemsnit|middelv(?:æ|ae)rdi|mean|average|on average)\\b.{0,160}\\b(eksponential|exponential|poisson)",
+    "w": 2
+   },
+   {
+    "re": "\\b(eksponential|exponential|poisson)\\w*\\b.{0,160}\\b(rate|intensitet|parameter λ|λ\\s*=)|\\b(rate|intensitet)\\b.{0,160}\\b(eksponential|exponential|poisson)",
+    "w": 2
+   },
+   {
+    "re": "\\bventetid|\\bwaiting time|\\blevetid|\\blifetime",
+    "w": 0.5
+   }
+  ],
+  "trap:variance_vs_sd": [
+   {
+    "re": "\\b(spredning|standardafvigelse|standard deviation|sd)\\b.{0,300}\\b(varians|variance|var\\s*\\()|\\b(varians|variance|var\\s*\\()\\b.{0,300}\\b(spredning|standardafvigelse|standard deviation)",
+    "w": 2
+   },
+   {
+    "re": "\\bn\\s*\\(\\s*[-\\d.,μ]+\\s*,\\s*[\\d.,σ]+\\s*\\^?\\s*2?\\s*\\)",
+    "w": 1
+   }
+  ],
+  "trap:independence_not_given": [
+   {
+    "re": "\\bikke (n(?:ø|oe|o)dvendigvis )?uafh(?:æ|ae)ngige|\\bnot (necessarily )?independent|\\buden (at antage )?uafh(?:æ|ae)ngighed|\\bwithout (assuming )?independence|\\bafh(?:æ|ae)ngige\\b|\\bdependent\\b",
+    "w": 2
+   },
+   {
+    "re": "\\bkovarians|\\bcovariance|\\bkorrelation|\\bcorrelation|\\bρ",
+    "w": 1
+   },
+   {
+    "re": "\\bkan ikke (bestemmes|afgøres)|\\bcannot be determined|\\bikke nok information",
+    "w": 1
+   }
+  ],
+  "trap:continuity_correction": [
+   {
+    "re": "\\bkontinuitetskorrektion|\\bcontinuity correction|\\bhalv(-| )?korrektion",
+    "w": 2
+   },
+   {
+    "re": "\\bnormalapproksimation|\\bnormal approximation|\\b(approksim|tiln(?:æ|ae)rm|approx)\\w*\\b.{0,80}\\b(binomial|antal|number)",
+    "w": 1.5
+   }
+  ],
+  "trap:geometric_support": [
+   {
+    "re": "\\bgeometri(sk|c)",
+    "w": 1
+   },
+   {
+    "re": "\\bantal (fiaskoer|mislykkede|nederlag)\\s*(før|inden)|\\bnumber of failures before|\\bf(?:ø|oe|o)r (den )?f(?:ø|oe|o)rste succes|\\bbefore the first success|\\binklusiv(e)? (den )?(sidste|succes)|\\bincluding the (last|success)|\\bp\\s*\\(\\s*\\w\\s*=\\s*0\\s*\\)",
+    "w": 2
+   }
+  ]
+ }
+}

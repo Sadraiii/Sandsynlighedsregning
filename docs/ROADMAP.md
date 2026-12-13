@@ -11,7 +11,9 @@ Each phase ends with a check against the real course material before the next st
 - [x] Desktop shell: Search, Question, Exam archive, Library, Import
 
 ## Phase 2: exam-time search quality
-- Classify every exam question by Pitman section (rule-based first, reviewed by hand) and filter by topic
+- [x] Classify every exam question by Pitman section, problem type, distribution and method (rule-based, confidence, review flag, manual override)
+- [x] Exam statistics data: topic frequency per year, descriptive only
+- Filter search by topic (search thread)
 - Link each question to its worked-solution section precisely (not just the page)
 - [x] Local embedding model for semantic search ("same kind of problem", not just same words), fully offline
 - [x] Hybrid ranking (keyword + vectors + math concepts), metadata filters, similar-question search with a method check
