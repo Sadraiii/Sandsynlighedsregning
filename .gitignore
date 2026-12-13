@@ -21,4 +21,5 @@ app/src-tauri/gen/schemas/
 *.sqlite3-*
 sources/
 data/
+!backend/dtu02405/reference/data/
 app/tsconfig.tsbuildinfo

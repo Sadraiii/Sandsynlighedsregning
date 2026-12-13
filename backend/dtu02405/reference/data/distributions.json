@@ -1,0 +1,1420 @@
+{
+ "kind": "distribution",
+ "source": "Pitman, Probability (1993). Sections cited; page numbers left out until checked against the book.",
+ "entries": [
+  {
+   "slug": "bernoulli",
+   "name_en": "Bernoulli distribution",
+   "name_da": "Bernoulli-fordeling",
+   "aliases": [
+    "indicator",
+    "indikator",
+    "success failure",
+    "0-1 variable"
+   ],
+   "family": "discrete",
+   "notation": "\\text{Bernoulli}(p)",
+   "parameters": [
+    {
+     "symbol": "p",
+     "name": "success probability",
+     "constraint": "0 \\le p \\le 1"
+    }
+   ],
+   "support": "\\{0, 1\\}",
+   "formulas": [
+    {
+     "label": "PMF",
+     "latex": "P(X=1)=p,\\qquad P(X=0)=q=1-p"
+    },
+    {
+     "label": "MGF",
+     "latex": "M(t)=q+pe^{t}"
+    }
+   ],
+   "mean": "p",
+   "variance": "pq = p(1-p)",
+   "sd": "\\sqrt{pq}",
+   "conditions": [
+    "One trial with two outcomes.",
+    "X is the indicator $I_A$ of an event A with $P(A)=p$."
+   ],
+   "uses": [
+    "Building block for counts: write a count as a sum of indicators and use linearity of expectation.",
+    "Any yes/no event: $E(I_A)=P(A)$."
+   ],
+   "example": {
+    "problem": "A die is rolled. Let X = 1 if it shows a six, else 0. Find E(X) and Var(X).",
+    "steps": [
+     "X is an indicator, so X ~ Bernoulli(p) with $p = 1/6$.",
+     "$E(X)=p=1/6$.",
+     "$Var(X)=pq=\\frac16\\cdot\\frac56=\\frac{5}{36}$."
+    ],
+    "answer": "E(X) = 1/6, Var(X) = 5/36"
+   },
+   "mistakes": [
+    "Using $Var = p$ instead of $p(1-p)$.",
+    "Forgetting $E(I_A^2)=E(I_A)=p$, which is what makes the variance $p-p^2$."
+   ],
+   "related": [
+    "binomial",
+    "indicator-method",
+    "linearity-expectation"
+   ],
+   "pitman": [
+    {
+     "section": "3.2",
+     "note": "indicators and their expectation"
+    },
+    {
+     "section": "2.1",
+     "note": "Bernoulli trials"
+    }
+   ],
+   "sympy": {
+    "type": "discrete",
+    "symbols": {
+     "p": "probability"
+    },
+    "x": "k",
+    "density": "p**k*(1-p)**(1-k)",
+    "support": [
+     0,
+     1
+    ],
+    "mean": "p",
+    "variance": "p*(1-p)"
+   }
+  },
+  {
+   "slug": "binomial",
+   "name_en": "Binomial distribution",
+   "name_da": "Binomialfordeling",
+   "aliases": [
+    "binomialfordelt",
+    "number of successes",
+    "antal succeser",
+    "bin"
+   ],
+   "family": "discrete",
+   "notation": "\\text{binomial}(n,p)",
+   "parameters": [
+    {
+     "symbol": "n",
+     "name": "number of independent trials",
+     "constraint": "n\\in\\{1,2,\\dots\\}"
+    },
+    {
+     "symbol": "p",
+     "name": "success probability per trial",
+     "constraint": "0\\le p\\le 1"
+    }
+   ],
+   "support": "\\{0,1,\\dots,n\\}",
+   "formulas": [
+    {
+     "label": "PMF",
+     "latex": "P(X=k)=\\binom{n}{k}p^{k}q^{\\,n-k},\\qquad q=1-p"
+    },
+    {
+     "label": "Mode",
+     "latex": "m=\\lfloor (n+1)p \\rfloor"
+    },
+    {
+     "label": "MGF",
+     "latex": "M(t)=(q+pe^{t})^{n}"
+    }
+   ],
+   "mean": "np",
+   "variance": "npq = np(1-p)",
+   "sd": "\\sqrt{npq}",
+   "conditions": [
+    "A fixed number n of trials.",
+    "Trials are independent.",
+    "Same success probability p on every trial (sampling WITH replacement)."
+   ],
+   "uses": [
+    "Number of successes in n independent trials.",
+    "Sampling with replacement from a population.",
+    "Large n: approximate with Normal($np$, $npq$) or, if p is small, Poisson($np$)."
+   ],
+   "example": {
+    "problem": "A multiple-choice exam has 30 questions, each with 5 real options. A student guesses on every question. Find the probability of exactly 8 correct, and the expected number correct.",
+    "steps": [
+     "Each question is an independent trial with success probability $p=1/5$, and there are $n=30$ trials, so X ~ binomial(30, 1/5).",
+     "$P(X=8)=\\binom{30}{8}(0.2)^8(0.8)^{22}\\approx 0.1106$.",
+     "$E(X)=np=30\\cdot 0.2=6$."
+    ],
+    "answer": "P(X = 8) ≈ 0.111, E(X) = 6"
+   },
+   "mistakes": [
+    "Using the binomial for sampling WITHOUT replacement (that is hypergeometric).",
+    "Forgetting the $\\binom{n}{k}$ factor.",
+    "Using $P(X\\le k)$ when the question says 'more than k' (that is $1-P(X\\le k)$)."
+   ],
+   "related": [
+    "bernoulli",
+    "hypergeometric",
+    "poisson",
+    "normal-approximation-binomial",
+    "poisson-approximation-binomial",
+    "negative-binomial"
+   ],
+   "pitman": [
+    {
+     "section": "2.1",
+     "note": "binomial distribution"
+    },
+    {
+     "section": "3.2",
+     "note": "mean np via indicators"
+    },
+    {
+     "section": "3.3",
+     "note": "variance npq"
+    }
+   ],
+   "sympy": {
+    "type": "discrete",
+    "symbols": {
+     "n": "positive_integer",
+     "p": "probability"
+    },
+    "x": "k",
+    "density": "binomial(n,k)*p**k*(1-p)**(n-k)",
+    "support": [
+     0,
+     "n"
+    ],
+    "check_at": [
+     {
+      "n": 1,
+      "p": "1/3"
+     },
+     {
+      "n": 5,
+      "p": "1/3"
+     },
+     {
+      "n": 12,
+      "p": "3/4"
+     }
+    ],
+    "mean": "n*p",
+    "variance": "n*p*(1-p)"
+   }
+  },
+  {
+   "slug": "hypergeometric",
+   "name_en": "Hypergeometric distribution",
+   "name_da": "Hypergeometrisk fordeling",
+   "aliases": [
+    "sampling without replacement",
+    "uden tilbagelægning",
+    "good and bad",
+    "gode og dårlige",
+    "stikprøve"
+   ],
+   "family": "discrete",
+   "notation": "\\text{hypergeometric}(n,N,G)",
+   "parameters": [
+    {
+     "symbol": "N",
+     "name": "population size",
+     "constraint": "N\\in\\{1,2,\\dots\\}"
+    },
+    {
+     "symbol": "G",
+     "name": "number of good elements in the population",
+     "constraint": "0\\le G\\le N"
+    },
+    {
+     "symbol": "n",
+     "name": "sample size (drawn without replacement)",
+     "constraint": "0\\le n\\le N"
+    }
+   ],
+   "support": "\\max(0,\\,n-(N-G))\\le g\\le \\min(n,G)",
+   "formulas": [
+    {
+     "label": "PMF",
+     "latex": "P(X=g)=\\frac{\\binom{G}{g}\\binom{N-G}{n-g}}{\\binom{N}{n}}"
+    },
+    {
+     "label": "Finite population correction",
+     "latex": "Var(X)=npq\\cdot\\frac{N-n}{N-1},\\quad p=\\frac{G}{N}"
+    }
+   ],
+   "mean": "n\\frac{G}{N}",
+   "variance": "n\\frac{G}{N}\\left(1-\\frac{G}{N}\\right)\\frac{N-n}{N-1}",
+   "conditions": [
+    "Sample of size n drawn WITHOUT replacement.",
+    "Every subset of size n equally likely.",
+    "Population split into G good and N−G bad."
+   ],
+   "uses": [
+    "Quality control: defective items in a sample.",
+    "Cards: number of aces in a hand.",
+    "When $n \\ll N$ it is close to binomial(n, G/N)."
+   ],
+   "example": {
+    "problem": "A 5-card hand is dealt from a standard deck. Find the probability of exactly 2 aces and the expected number of aces.",
+    "steps": [
+     "Drawing without replacement: N = 52, G = 4 aces, n = 5, so X ~ hypergeometric(5, 52, 4).",
+     "$P(X=2)=\\binom42\\binom{48}{3}/\\binom{52}{5}=6\\cdot17296/2598960\\approx0.0399$.",
+     "$E(X)=nG/N=5\\cdot4/52=5/13\\approx0.385$ (same as with replacement)."
+    ],
+    "answer": "P(X = 2) ≈ 0.040, E(X) = 5/13"
+   },
+   "mistakes": [
+    "Using the binomial (with replacement) formula.",
+    "Forgetting the correction factor $(N-n)/(N-1)$ in the variance; the mean has no correction.",
+    "Mixing up n (sample) and N (population)."
+   ],
+   "related": [
+    "binomial",
+    "counting",
+    "indicator-method",
+    "variance-of-sum"
+   ],
+   "pitman": [
+    {
+     "section": "2.5",
+     "note": "sampling without replacement, hypergeometric formula"
+    },
+    {
+     "section": "3.2",
+     "note": "mean via indicators"
+    },
+    {
+     "section": "6.4",
+     "note": "variance via covariances of indicators"
+    }
+   ],
+   "sympy": {
+    "type": "discrete",
+    "symbols": {
+     "n": "positive_integer",
+     "N": "positive_integer",
+     "G": "positive_integer"
+    },
+    "x": "g",
+    "density": "binomial(G,g)*binomial(N-G,n-g)/binomial(N,n)",
+    "support": [
+     0,
+     "n"
+    ],
+    "check_at": [
+     {
+      "N": 10,
+      "G": 4,
+      "n": 3
+     },
+     {
+      "N": 52,
+      "G": 4,
+      "n": 5
+     },
+     {
+      "N": 20,
+      "G": 15,
+      "n": 12
+     }
+    ],
+    "mean": "n*G/N",
+    "variance": "n*G/N*(1-G/N)*(N-n)/(N-1)"
+   }
+  },
+  {
+   "slug": "poisson",
+   "name_en": "Poisson distribution",
+   "name_da": "Poissonfordeling",
+   "aliases": [
+    "poissonfordelt",
+    "rare events",
+    "sjældne hændelser",
+    "counts per interval",
+    "antal"
+   ],
+   "family": "discrete",
+   "notation": "\\text{Poisson}(\\mu)",
+   "parameters": [
+    {
+     "symbol": "\\mu",
+     "name": "mean number of events (Pitman's μ; in a Poisson process μ = λt)",
+     "constraint": "\\mu>0"
+    }
+   ],
+   "support": "\\{0,1,2,\\dots\\}",
+   "formulas": [
+    {
+     "label": "PMF",
+     "latex": "P(N=k)=e^{-\\mu}\\frac{\\mu^{k}}{k!}"
+    },
+    {
+     "label": "Sum of independent Poissons",
+     "latex": "N_1+N_2\\sim\\text{Poisson}(\\mu_1+\\mu_2)"
+    },
+    {
+     "label": "MGF",
+     "latex": "M(t)=e^{\\mu(e^{t}-1)}"
+    }
+   ],
+   "mean": "\\mu",
+   "variance": "\\mu",
+   "sd": "\\sqrt{\\mu}",
+   "conditions": [
+    "Counts of events that occur independently at a constant average rate.",
+    "Approximates binomial(n, p) when n is large and p small, with $\\mu=np$."
+   ],
+   "uses": [
+    "Number of arrivals in a time interval of a Poisson process: $N(t)\\sim$ Poisson($\\lambda t$).",
+    "Rare events: misprints per page, accidents per year.",
+    "Thinning: each event kept with probability p gives Poisson($\\mu p$)."
+   ],
+   "example": {
+    "problem": "Calls arrive at rate 3 per hour (Poisson process). Find the probability of at most 1 call in 40 minutes.",
+    "steps": [
+     "The count in time t is Poisson($\\lambda t$), with $\\lambda=3$ per hour and $t=2/3$ hour, so $\\mu=2$.",
+     "$P(N\\le1)=e^{-2}(1+2)=3e^{-2}$.",
+     "$3e^{-2}\\approx0.406$."
+    ],
+    "answer": "3e^{-2} ≈ 0.406"
+   },
+   "mistakes": [
+    "Not scaling μ to the interval asked for ($\\mu=\\lambda t$).",
+    "Forgetting $k=0$ in 'at most' sums.",
+    "Some books write Poisson(λ); Pitman's parameter μ is the mean, and λ is the process rate."
+   ],
+   "related": [
+    "binomial",
+    "poisson-process",
+    "exponential",
+    "gamma",
+    "poisson-approximation-binomial"
+   ],
+   "pitman": [
+    {
+     "section": "3.5",
+     "note": "Poisson distribution, mean and variance, sums"
+    },
+    {
+     "section": "2.4",
+     "note": "Poisson approximation to the binomial"
+    },
+    {
+     "section": "4.2",
+     "note": "Poisson process"
+    }
+   ],
+   "sympy": {
+    "type": "discrete",
+    "symbols": {
+     "mu": "positive"
+    },
+    "x": "k",
+    "density": "exp(-mu)*mu**k/factorial(k)",
+    "support": [
+     0,
+     "oo"
+    ],
+    "mean": "mu",
+    "variance": "mu"
+   }
+  },
+  {
+   "slug": "geometric",
+   "name_en": "Geometric distribution (trials until first success)",
+   "name_da": "Geometrisk fordeling",
+   "aliases": [
+    "geometrisk",
+    "waiting time",
+    "ventetid",
+    "first success",
+    "første succes",
+    "number of trials"
+   ],
+   "family": "discrete",
+   "notation": "\\text{geometric}(p)\\ \\text{on}\\ \\{1,2,\\dots\\}",
+   "parameters": [
+    {
+     "symbol": "p",
+     "name": "success probability per trial",
+     "constraint": "0<p\\le1"
+    }
+   ],
+   "support": "\\{1,2,3,\\dots\\}",
+   "formulas": [
+    {
+     "label": "PMF",
+     "latex": "P(T=k)=q^{k-1}p,\\qquad q=1-p"
+    },
+    {
+     "label": "Tail",
+     "latex": "P(T>k)=q^{k}"
+    },
+    {
+     "label": "Memoryless",
+     "latex": "P(T>k+m\\mid T>k)=P(T>m)"
+    }
+   ],
+   "mean": "\\frac{1}{p}",
+   "variance": "\\frac{q}{p^{2}}",
+   "sd": "\\frac{\\sqrt{q}}{p}",
+   "conditions": [
+    "Independent trials with the same success probability p.",
+    "T counts trials up to AND including the first success."
+   ],
+   "uses": [
+    "How many rolls until the first six.",
+    "Discrete analogue of the exponential: the only memoryless distribution on {1,2,...}."
+   ],
+   "example": {
+    "problem": "A die is rolled until the first six. Find the probability that more than 4 rolls are needed, and the expected number of rolls.",
+    "steps": [
+     "T = number of rolls including the six, so T ~ geometric(1/6) on {1,2,...}.",
+     "More than 4 rolls means the first 4 rolls all fail: $P(T>4)=(5/6)^4\\approx0.482$.",
+     "$E(T)=1/p=6$."
+    ],
+    "answer": "P(T > 4) ≈ 0.482, E(T) = 6"
+   },
+   "mistakes": [
+    "Mixing up trials (mean 1/p) and failures (mean q/p): read whether the success itself is counted.",
+    "Using $P(T>k)=q^{k-1}$; the tail is $q^k$.",
+    "Taking a formula from the 02402 sheet without checking its convention."
+   ],
+   "related": [
+    "geometric-0",
+    "negative-binomial",
+    "exponential",
+    "memoryless"
+   ],
+   "pitman": [
+    {
+     "section": "3.4",
+     "note": "geometric distribution on {1,2,...}, mean and variance"
+    }
+   ],
+   "other_conventions": [
+    {
+     "source": "02402 distribution sheet (fordelinger02402.pdf)",
+     "severity": "warning",
+     "text": "The 02402 sheet's geometric distribution does not match Pitman's (the research pass flagged it). Pitman's geometric(p) counts TRIALS up to and including the first success, on {1, 2, ...}, with mean 1/p. The version on {0, 1, ...} counts FAILURES before the first success, with mean q/p. Check which one the exam question means before using a formula from the 02402 sheet."
+    }
+   ],
+   "sympy": {
+    "type": "discrete",
+    "symbols": {
+     "p": "probability_open"
+    },
+    "x": "k",
+    "density": "(1-p)**(k-1)*p",
+    "support": [
+     1,
+     "oo"
+    ],
+    "mean": "1/p",
+    "variance": "(1-p)/p**2"
+   }
+  },
+  {
+   "slug": "geometric-0",
+   "name_en": "Geometric distribution (failures before first success)",
+   "name_da": "Geometrisk fordeling på {0,1,...}",
+   "aliases": [
+    "geometrisk",
+    "number of failures",
+    "antal fiaskoer"
+   ],
+   "family": "discrete",
+   "notation": "\\text{geometric}(p)\\ \\text{on}\\ \\{0,1,\\dots\\}",
+   "parameters": [
+    {
+     "symbol": "p",
+     "name": "success probability per trial",
+     "constraint": "0<p\\le1"
+    }
+   ],
+   "support": "\\{0,1,2,\\dots\\}",
+   "formulas": [
+    {
+     "label": "PMF",
+     "latex": "P(F=k)=q^{k}p"
+    },
+    {
+     "label": "Relation",
+     "latex": "F=T-1,\\quad T\\sim\\text{geometric}(p)\\text{ on }\\{1,2,\\dots\\}"
+    }
+   ],
+   "mean": "\\frac{q}{p}",
+   "variance": "\\frac{q}{p^{2}}",
+   "conditions": [
+    "Independent trials with success probability p.",
+    "F counts only the failures before the first success."
+   ],
+   "uses": [
+    "Number of failures before the first success.",
+    "Variance is the same as the {1,2,...} version, because F = T − 1."
+   ],
+   "example": {
+    "problem": "A basketball player hits a free throw with probability 0.8. Find the expected number of misses before the first hit.",
+    "steps": [
+     "F = misses before the first hit ~ geometric(0.8) on {0,1,...}.",
+     "$E(F)=q/p=0.2/0.8=0.25$."
+    ],
+    "answer": "0.25"
+   },
+   "mistakes": [
+    "Using mean 1/p (that counts the success too)."
+   ],
+   "related": [
+    "geometric",
+    "negative-binomial"
+   ],
+   "pitman": [
+    {
+     "section": "3.4",
+     "note": "geometric distribution on {0,1,2,...}"
+    }
+   ],
+   "other_conventions": [
+    {
+     "source": "02402 distribution sheet (fordelinger02402.pdf)",
+     "severity": "warning",
+     "text": "The 02402 sheet's geometric distribution does not match Pitman's (the research pass flagged it). Pitman's geometric(p) counts TRIALS up to and including the first success, on {1, 2, ...}, with mean 1/p. The version on {0, 1, ...} counts FAILURES before the first success, with mean q/p. Check which one the exam question means before using a formula from the 02402 sheet."
+    }
+   ],
+   "sympy": {
+    "type": "discrete",
+    "symbols": {
+     "p": "probability_open"
+    },
+    "x": "k",
+    "density": "(1-p)**k*p",
+    "support": [
+     0,
+     "oo"
+    ],
+    "mean": "(1-p)/p",
+    "variance": "(1-p)/p**2"
+   }
+  },
+  {
+   "slug": "negative-binomial",
+   "name_en": "Negative binomial distribution",
+   "name_da": "Negativ binomialfordeling",
+   "aliases": [
+    "r-th success",
+    "r'te succes",
+    "waiting for r successes"
+   ],
+   "family": "discrete",
+   "notation": "\\text{negative binomial}(r,p)",
+   "parameters": [
+    {
+     "symbol": "r",
+     "name": "number of successes waited for",
+     "constraint": "r\\in\\{1,2,\\dots\\}"
+    },
+    {
+     "symbol": "p",
+     "name": "success probability per trial",
+     "constraint": "0<p\\le1"
+    }
+   ],
+   "support": "T_r\\in\\{r,r+1,\\dots\\}",
+   "formulas": [
+    {
+     "label": "PMF (trial number of the r-th success)",
+     "latex": "P(T_r=k)=\\binom{k-1}{r-1}p^{r}q^{\\,k-r}"
+    },
+    {
+     "label": "Failures before r-th success",
+     "latex": "F_r=T_r-r,\\quad E(F_r)=\\frac{rq}{p}"
+    }
+   ],
+   "mean": "\\frac{r}{p}",
+   "variance": "\\frac{rq}{p^{2}}",
+   "conditions": [
+    "Independent trials with success probability p.",
+    "$T_r$ is a sum of r independent geometric(p) variables on {1,2,...}."
+   ],
+   "uses": [
+    "Trial on which the r-th success occurs.",
+    "Discrete analogue of the gamma(r, λ) distribution."
+   ],
+   "example": {
+    "problem": "A coin is tossed until the 3rd head. Find the probability that this happens on toss 5.",
+    "steps": [
+     "$T_3$ ~ negative binomial(3, 1/2).",
+     "Toss 5 must be a head, and exactly 2 of the first 4 are heads.",
+     "$P(T_3=5)=\\binom42(1/2)^3(1/2)^2=6/32=3/16$."
+    ],
+    "answer": "3/16"
+   },
+   "mistakes": [
+    "Using $\\binom{k}{r}$ instead of $\\binom{k-1}{r-1}$: the last trial is fixed as a success."
+   ],
+   "related": [
+    "geometric",
+    "binomial",
+    "gamma"
+   ],
+   "pitman": [
+    {
+     "section": "3.4",
+     "note": "negative binomial distribution"
+    }
+   ],
+   "sympy": {
+    "type": "discrete",
+    "symbols": {
+     "r": "positive_integer",
+     "p": "probability_open"
+    },
+    "x": "k",
+    "density": "binomial(k-1,r-1)*p**r*(1-p)**(k-r)",
+    "support": [
+     "r",
+     "oo"
+    ],
+    "check_at": [
+     {
+      "r": 1,
+      "p": "1/3"
+     },
+     {
+      "r": 3,
+      "p": "1/2"
+     },
+     {
+      "r": 4,
+      "p": "2/5"
+     }
+    ],
+    "mean": "r/p",
+    "variance": "r*(1-p)/p**2"
+   }
+  },
+  {
+   "slug": "uniform",
+   "name_en": "Uniform distribution (continuous)",
+   "name_da": "Ligefordeling (kontinuert)",
+   "aliases": [
+    "ligefordelt",
+    "rektangulær",
+    "uniform",
+    "random point"
+   ],
+   "family": "continuous",
+   "notation": "\\text{uniform}(a,b)",
+   "parameters": [
+    {
+     "symbol": "a",
+     "name": "left end",
+     "constraint": "a<b"
+    },
+    {
+     "symbol": "b",
+     "name": "right end",
+     "constraint": "b>a"
+    }
+   ],
+   "support": "(a,b)",
+   "formulas": [
+    {
+     "label": "PDF",
+     "latex": "f(x)=\\frac{1}{b-a},\\quad a<x<b"
+    },
+    {
+     "label": "CDF",
+     "latex": "F(x)=\\frac{x-a}{b-a},\\quad a\\le x\\le b"
+    },
+    {
+     "label": "Interval probability",
+     "latex": "P(c<X<d)=\\frac{d-c}{b-a}\\quad(a\\le c<d\\le b)"
+    }
+   ],
+   "mean": "\\frac{a+b}{2}",
+   "variance": "\\frac{(b-a)^{2}}{12}",
+   "sd": "\\frac{b-a}{\\sqrt{12}}",
+   "conditions": [
+    "Probability proportional to length."
+   ],
+   "uses": [
+    "Random point on an interval, rounding errors, random arrival within a time window.",
+    "Order statistics of uniform(0,1) samples are beta distributed."
+   ],
+   "example": {
+    "problem": "A bus comes at a time uniform on (0, 20) minutes. Find the probability of waiting more than 15 minutes and the SD of the wait.",
+    "steps": [
+     "X ~ uniform(0,20).",
+     "$P(X>15)=(20-15)/20=1/4$.",
+     "$SD=20/\\sqrt{12}\\approx5.77$ minutes."
+    ],
+    "answer": "1/4, SD ≈ 5.77"
+   },
+   "mistakes": [
+    "Variance $(b-a)^2/12$, not $(b-a)/12$ or $(b-a)^2/4$."
+   ],
+   "related": [
+    "beta",
+    "order-statistics",
+    "max-min-independent",
+    "normal"
+   ],
+   "pitman": [
+    {
+     "section": "4.1",
+     "note": "uniform distribution on an interval"
+    }
+   ],
+   "sympy": {
+    "type": "continuous",
+    "symbols": {
+     "a": "real",
+     "b": "real"
+    },
+    "x": "x",
+    "density": "1/(b-a)",
+    "support": [
+     "a",
+     "b"
+    ],
+    "mean": "(a+b)/2",
+    "variance": "(b-a)**2/12"
+   }
+  },
+  {
+   "slug": "exponential",
+   "name_en": "Exponential distribution",
+   "name_da": "Eksponentialfordeling",
+   "aliases": [
+    "eksponentialfordelt",
+    "lifetime",
+    "levetid",
+    "ventetid",
+    "waiting time",
+    "rate",
+    "intensitet"
+   ],
+   "family": "continuous",
+   "notation": "\\text{exponential}(\\lambda)",
+   "parameters": [
+    {
+     "symbol": "\\lambda",
+     "name": "rate (events per unit time); the mean is 1/λ",
+     "constraint": "\\lambda>0"
+    }
+   ],
+   "support": "t\\ge 0",
+   "formulas": [
+    {
+     "label": "PDF",
+     "latex": "f(t)=\\lambda e^{-\\lambda t},\\quad t\\ge0"
+    },
+    {
+     "label": "CDF",
+     "latex": "F(t)=1-e^{-\\lambda t}"
+    },
+    {
+     "label": "Survival",
+     "latex": "P(T>t)=e^{-\\lambda t}"
+    },
+    {
+     "label": "Memoryless",
+     "latex": "P(T>s+t\\mid T>s)=P(T>t)"
+    },
+    {
+     "label": "Minimum of independent exponentials",
+     "latex": "\\min(T_1,\\dots,T_n)\\sim\\text{exponential}(\\lambda_1+\\dots+\\lambda_n)"
+    },
+    {
+     "label": "MGF",
+     "latex": "M(s)=\\frac{\\lambda}{\\lambda-s},\\quad s<\\lambda"
+    }
+   ],
+   "mean": "\\frac{1}{\\lambda}",
+   "variance": "\\frac{1}{\\lambda^{2}}",
+   "sd": "\\frac{1}{\\lambda}",
+   "conditions": [
+    "Constant hazard rate λ (no ageing).",
+    "Waiting time to the first event of a Poisson process with rate λ."
+   ],
+   "uses": [
+    "Lifetimes of components without wear, waiting times between arrivals.",
+    "Half-life / median: $\\ln 2/\\lambda$.",
+    "The sum of r independent exponential(λ) is gamma(r, λ)."
+   ],
+   "example": {
+    "problem": "A component's lifetime is exponential with mean 4 years. Find the probability it lasts more than 6 years, given it has lasted 2.",
+    "steps": [
+     "Pitman's parameter is the RATE: mean 4 means $\\lambda=1/4$ per year.",
+     "By memorylessness $P(T>6\\mid T>2)=P(T>4)$.",
+     "$P(T>4)=e^{-4/4}=e^{-1}\\approx0.368$."
+    ],
+    "answer": "e^{-1} ≈ 0.368"
+   },
+   "mistakes": [
+    "Using the mean as the parameter: 'exponential with mean 4' means λ = 1/4 in Pitman.",
+    "Writing $e^{-t/\\lambda}$; with rate λ it is $e^{-\\lambda t}$.",
+    "Forgetting that SD equals the mean."
+   ],
+   "related": [
+    "gamma",
+    "poisson",
+    "poisson-process",
+    "memoryless",
+    "hazard-rate",
+    "geometric",
+    "max-min-independent"
+   ],
+   "pitman": [
+    {
+     "section": "4.2",
+     "note": "exponential distribution, rate λ, memoryless property"
+    },
+    {
+     "section": "4.3",
+     "note": "constant hazard rate"
+    },
+    {
+     "section": "4.5",
+     "note": "minimum of independent exponentials"
+    }
+   ],
+   "other_conventions": [
+    {
+     "source": "02402 distribution sheet (fordelinger02402.pdf)",
+     "severity": "warning",
+     "text": "The 02402 sheet parameterises the exponential by its MEAN β: $f(x)=\\frac1\\beta e^{-x/\\beta}$, $E=\\beta$, $Var=\\beta^2$. Pitman (and this course) use the RATE λ = 1/β: $f(t)=\\lambda e^{-\\lambda t}$, $E=1/\\lambda$, $Var=1/\\lambda^2$."
+    }
+   ],
+   "sympy": {
+    "type": "continuous",
+    "symbols": {
+     "lam": "positive"
+    },
+    "x": "t",
+    "density": "lam*exp(-lam*t)",
+    "support": [
+     0,
+     "oo"
+    ],
+    "mean": "1/lam",
+    "variance": "1/lam**2",
+    "cdf": "1-exp(-lam*t)"
+   }
+  },
+  {
+   "slug": "gamma",
+   "name_en": "Gamma distribution",
+   "name_da": "Gammafordeling",
+   "aliases": [
+    "gammafordelt",
+    "erlang",
+    "r-th arrival",
+    "r'te ankomst",
+    "sum of exponentials",
+    "sum af eksponentialfordelte"
+   ],
+   "family": "continuous",
+   "notation": "\\text{gamma}(r,\\lambda)",
+   "parameters": [
+    {
+     "symbol": "r",
+     "name": "shape (number of arrivals, need not be an integer)",
+     "constraint": "r>0"
+    },
+    {
+     "symbol": "\\lambda",
+     "name": "rate",
+     "constraint": "\\lambda>0"
+    }
+   ],
+   "support": "t\\ge0",
+   "formulas": [
+    {
+     "label": "PDF",
+     "latex": "f(t)=\\frac{\\lambda^{r}t^{\\,r-1}e^{-\\lambda t}}{\\Gamma(r)},\\quad t\\ge0"
+    },
+    {
+     "label": "Gamma function",
+     "latex": "\\Gamma(r)=\\int_0^\\infty x^{r-1}e^{-x}\\,dx,\\quad \\Gamma(r)=(r-1)!\\ \\text{for integer } r,\\quad \\Gamma(\\tfrac12)=\\sqrt\\pi"
+    },
+    {
+     "label": "Integer r: CDF via Poisson",
+     "latex": "P(T_r>t)=P(N_t<r)=\\sum_{k=0}^{r-1}e^{-\\lambda t}\\frac{(\\lambda t)^k}{k!}"
+    },
+    {
+     "label": "Sums",
+     "latex": "\\text{gamma}(r,\\lambda)+\\text{gamma}(s,\\lambda)=\\text{gamma}(r+s,\\lambda)\\ \\text{(independent)}"
+    }
+   ],
+   "mean": "\\frac{r}{\\lambda}",
+   "variance": "\\frac{r}{\\lambda^{2}}",
+   "sd": "\\frac{\\sqrt r}{\\lambda}",
+   "conditions": [
+    "For integer r: time of the r-th arrival in a Poisson process with rate λ, i.e. the sum of r independent exponential(λ) times.",
+    "Sums need the SAME rate λ."
+   ],
+   "uses": [
+    "Waiting time until the r-th event.",
+    "Chi-square with n degrees of freedom is gamma(n/2, 1/2).",
+    "Integrals of the form $\\int t^{r-1}e^{-\\lambda t}dt$: recognise a gamma density."
+   ],
+   "example": {
+    "problem": "Customers arrive as a Poisson process with rate 2 per minute. Find the probability that the 3rd customer arrives after 1 minute.",
+    "steps": [
+     "$T_3$ ~ gamma(3, 2): sum of 3 independent exponential(2) gaps.",
+     "$T_3>1$ exactly when fewer than 3 arrivals occur in [0,1]: $N_1$ ~ Poisson(2).",
+     "$P(N_1\\le2)=e^{-2}(1+2+2^2/2)=5e^{-2}\\approx0.677$."
+    ],
+    "answer": "5e^{-2} ≈ 0.677"
+   },
+   "mistakes": [
+    "Using a scale parameter θ = 1/λ (as some sheets do) inside Pitman's formula.",
+    "Writing $\\Gamma(r)=r!$; it is $(r-1)!$.",
+    "Adding gammas with different rates."
+   ],
+   "related": [
+    "exponential",
+    "poisson",
+    "poisson-process",
+    "chi-square",
+    "negative-binomial",
+    "convolution"
+   ],
+   "pitman": [
+    {
+     "section": "4.2",
+     "note": "gamma distribution, r-th arrival time of a Poisson process"
+    },
+    {
+     "section": "5.4",
+     "note": "sums of independent gamma variables"
+    }
+   ],
+   "other_conventions": [
+    {
+     "source": "02402 distribution sheet (fordelinger02402.pdf)",
+     "severity": "warning",
+     "text": "The 02402 sheet's gamma distribution does not use Pitman's gamma(r, λ) form (the research pass flagged it). Pitman's density is $\\lambda^r t^{r-1}e^{-\\lambda t}/\\Gamma(r)$ with RATE λ, mean $r/\\lambda$ and variance $r/\\lambda^2$. If a sheet writes the second parameter as a scale β (mean $r\\beta$), convert with λ = 1/β before using Pitman's formulas."
+    }
+   ],
+   "sympy": {
+    "type": "continuous",
+    "symbols": {
+     "r": "positive",
+     "lam": "positive"
+    },
+    "x": "t",
+    "density": "lam**r*t**(r-1)*exp(-lam*t)/gamma(r)",
+    "support": [
+     0,
+     "oo"
+    ],
+    "mean": "r/lam",
+    "variance": "r/lam**2"
+   }
+  },
+  {
+   "slug": "normal",
+   "name_en": "Normal distribution",
+   "name_da": "Normalfordeling",
+   "aliases": [
+    "normalfordelt",
+    "gaussian",
+    "gauss",
+    "bell curve",
+    "standard normal",
+    "standardnormal",
+    "phi",
+    "z-score"
+   ],
+   "family": "continuous",
+   "notation": "\\text{Normal}(\\mu,\\sigma^{2})",
+   "parameters": [
+    {
+     "symbol": "\\mu",
+     "name": "mean",
+     "constraint": "\\mu\\in\\mathbb R"
+    },
+    {
+     "symbol": "\\sigma",
+     "name": "standard deviation (the second parameter is the VARIANCE σ²)",
+     "constraint": "\\sigma>0"
+    }
+   ],
+   "support": "\\mathbb{R}",
+   "formulas": [
+    {
+     "label": "PDF",
+     "latex": "f(x)=\\frac{1}{\\sigma\\sqrt{2\\pi}}e^{-\\frac12\\left(\\frac{x-\\mu}{\\sigma}\\right)^2}"
+    },
+    {
+     "label": "Standardise",
+     "latex": "Z=\\frac{X-\\mu}{\\sigma}\\sim\\text{Normal}(0,1),\\qquad P(a<X<b)=\\Phi\\!\\left(\\frac{b-\\mu}{\\sigma}\\right)-\\Phi\\!\\left(\\frac{a-\\mu}{\\sigma}\\right)"
+    },
+    {
+     "label": "Symmetry",
+     "latex": "\\Phi(-z)=1-\\Phi(z)"
+    },
+    {
+     "label": "Key values",
+     "latex": "P(|Z|<1)\\approx0.683,\\ P(|Z|<2)\\approx0.954,\\ P(|Z|<3)\\approx0.997,\\ \\Phi(1.96)=0.975"
+    },
+    {
+     "label": "MGF",
+     "latex": "M(t)=e^{\\mu t+\\frac12\\sigma^2t^2}"
+    }
+   ],
+   "mean": "\\mu",
+   "variance": "\\sigma^{2}",
+   "sd": "\\sigma",
+   "conditions": [
+    "Linear functions of normals are normal; sums of INDEPENDENT normals are normal."
+   ],
+   "uses": [
+    "Measurement errors, heights.",
+    "Approximation for sums and averages (CLT) and for binomial(n,p) with large npq.",
+    "Use the Φ table in Pitman's appendix."
+   ],
+   "example": {
+    "problem": "X ~ Normal(10, 4). Find P(X > 13).",
+    "steps": [
+     "The second parameter is the variance, so $\\sigma=2$.",
+     "Standardise: $P(X>13)=P(Z>(13-10)/2)=1-\\Phi(1.5)$.",
+     "$1-0.9332=0.0668$."
+    ],
+    "answer": "≈ 0.067"
+   },
+   "mistakes": [
+    "Reading Normal(10, 4) as SD 4: Pitman's second parameter is σ².",
+    "Adding standard deviations of independent normals instead of variances.",
+    "Forgetting $\\Phi(-z)=1-\\Phi(z)$ when z is negative."
+   ],
+   "related": [
+    "clt",
+    "normal-approximation-binomial",
+    "linear-combination-normal",
+    "bivariate-normal",
+    "chi-square"
+   ],
+   "pitman": [
+    {
+     "section": "2.2",
+     "note": "normal curve, Φ table, approximation to the binomial"
+    },
+    {
+     "section": "4.1",
+     "note": "normal density with mean μ and SD σ"
+    },
+    {
+     "section": "5.3",
+     "note": "independent normals, sums"
+    }
+   ],
+   "sympy": {
+    "type": "continuous",
+    "symbols": {
+     "mu": "real",
+     "sigma": "positive"
+    },
+    "x": "x",
+    "density": "exp(-(x-mu)**2/(2*sigma**2))/(sigma*sqrt(2*pi))",
+    "support": [
+     "-oo",
+     "oo"
+    ],
+    "mean": "mu",
+    "variance": "sigma**2"
+   }
+  },
+  {
+   "slug": "chi-square",
+   "name_en": "Chi-square distribution",
+   "name_da": "Chi-i-anden-fordeling",
+   "aliases": [
+    "chi squared",
+    "chi2",
+    "χ²",
+    "chi-i-anden",
+    "sum of squared normals",
+    "sum af kvadrerede normalfordelte"
+   ],
+   "family": "continuous",
+   "notation": "\\chi^{2}_{n}",
+   "parameters": [
+    {
+     "symbol": "n",
+     "name": "degrees of freedom",
+     "constraint": "n\\in\\{1,2,\\dots\\}"
+    }
+   ],
+   "support": "x\\ge0",
+   "formulas": [
+    {
+     "label": "PDF",
+     "latex": "f(x)=\\frac{x^{n/2-1}e^{-x/2}}{2^{n/2}\\Gamma(n/2)},\\quad x\\ge0"
+    },
+    {
+     "label": "Definition",
+     "latex": "\\chi^2_n=Z_1^2+\\dots+Z_n^2,\\quad Z_i\\ \\text{i.i.d. Normal}(0,1)"
+    },
+    {
+     "label": "As a gamma",
+     "latex": "\\chi^2_n=\\text{gamma}\\!\\left(\\tfrac n2,\\tfrac12\\right)"
+    },
+    {
+     "label": "n = 2",
+     "latex": "\\chi^2_2=\\text{exponential}(\\tfrac12)"
+    }
+   ],
+   "mean": "n",
+   "variance": "2n",
+   "conditions": [
+    "Sum of squares of n INDEPENDENT standard normals."
+   ],
+   "uses": [
+    "Squared distance from the origin of a random normal point: $R^2=X^2+Y^2\\sim\\chi^2_2$, so R is Rayleigh.",
+    "Recognise gamma(n/2, 1/2) integrals."
+   ],
+   "example": {
+    "problem": "(X, Y) are independent Normal(0,1). Find P(X² + Y² > 4).",
+    "steps": [
+     "$X^2+Y^2\\sim\\chi^2_2$, which is exponential with rate 1/2.",
+     "$P(X^2+Y^2>4)=e^{-4/2}=e^{-2}\\approx0.135$."
+    ],
+    "answer": "e^{-2} ≈ 0.135"
+   },
+   "mistakes": [
+    "Forgetting to standardise before squaring: only squares of Normal(0,1) give χ².",
+    "Using rate 2 instead of 1/2 in the gamma form."
+   ],
+   "related": [
+    "normal",
+    "gamma",
+    "exponential",
+    "change-of-variable"
+   ],
+   "pitman": [
+    {
+     "section": "5.3",
+     "note": "chi-square distribution, Rayleigh distribution"
+    },
+    {
+     "section": "4.4",
+     "note": "Z² has the gamma(1/2,1/2) distribution"
+    }
+   ],
+   "sympy": {
+    "type": "continuous",
+    "symbols": {
+     "n": "positive_integer"
+    },
+    "x": "x",
+    "density": "x**(n/2-1)*exp(-x/2)/(2**(n/2)*gamma(n/2))",
+    "support": [
+     0,
+     "oo"
+    ],
+    "mean": "n",
+    "variance": "2*n"
+   }
+  },
+  {
+   "slug": "beta",
+   "name_en": "Beta distribution",
+   "name_da": "Betafordeling",
+   "aliases": [
+    "betafordelt",
+    "order statistic of uniforms",
+    "ordnede observationer"
+   ],
+   "family": "continuous",
+   "notation": "\\text{beta}(r,s)",
+   "parameters": [
+    {
+     "symbol": "r",
+     "name": "first shape",
+     "constraint": "r>0"
+    },
+    {
+     "symbol": "s",
+     "name": "second shape",
+     "constraint": "s>0"
+    }
+   ],
+   "support": "0<x<1",
+   "formulas": [
+    {
+     "label": "PDF",
+     "latex": "f(x)=\\frac{\\Gamma(r+s)}{\\Gamma(r)\\Gamma(s)}x^{r-1}(1-x)^{s-1},\\quad 0<x<1"
+    },
+    {
+     "label": "Order statistic",
+     "latex": "U_{(k)}\\sim\\text{beta}(k,\\,n-k+1)\\ \\text{for } n \\text{ i.i.d. uniform}(0,1)"
+    }
+   ],
+   "mean": "\\frac{r}{r+s}",
+   "variance": "\\frac{rs}{(r+s)^{2}(r+s+1)}",
+   "conditions": [
+    "Values in (0,1)."
+   ],
+   "uses": [
+    "The k-th smallest of n independent uniform(0,1) variables.",
+    "Recognise $\\int_0^1 x^{a}(1-x)^{b}dx$ integrals."
+   ],
+   "example": {
+    "problem": "Five independent uniform(0,1) numbers are drawn. Find the expected value of the second smallest.",
+    "steps": [
+     "$U_{(2)}$ ~ beta(2, 5−2+1) = beta(2, 4).",
+     "$E=r/(r+s)=2/6=1/3$ (in general k/(n+1))."
+    ],
+    "answer": "1/3"
+   },
+   "mistakes": [
+    "Using beta(k, n−k) instead of beta(k, n−k+1)."
+   ],
+   "related": [
+    "uniform",
+    "order-statistics",
+    "gamma"
+   ],
+   "pitman": [
+    {
+     "section": "4.6",
+     "note": "order statistics and the beta distribution"
+    }
+   ],
+   "sympy": {
+    "type": "continuous",
+    "symbols": {
+     "r": "positive",
+     "s": "positive"
+    },
+    "x": "x",
+    "density": "gamma(r+s)/(gamma(r)*gamma(s))*x**(r-1)*(1-x)**(s-1)",
+    "support": [
+     0,
+     1
+    ],
+    "check_at": [
+     {
+      "r": 1,
+      "s": 1
+     },
+     {
+      "r": 2,
+      "s": 4
+     },
+     {
+      "r": 3,
+      "s": "5/2"
+     }
+    ],
+    "mean": "r/(r+s)",
+    "variance": "r*s/((r+s)**2*(r+s+1))"
+   }
+  },
+  {
+   "slug": "bivariate-normal",
+   "name_en": "Bivariate normal distribution",
+   "name_da": "Todimensional normalfordeling",
+   "aliases": [
+    "bivariat normal",
+    "joint normal",
+    "simultan normalfordeling",
+    "correlated normals",
+    "korrelation"
+   ],
+   "family": "joint",
+   "notation": "\\text{bivariate normal}(\\mu_X,\\mu_Y,\\sigma_X^2,\\sigma_Y^2,\\rho)",
+   "parameters": [
+    {
+     "symbol": "\\mu_X,\\ \\mu_Y",
+     "name": "means",
+     "constraint": "\\in\\mathbb R"
+    },
+    {
+     "symbol": "\\sigma_X,\\ \\sigma_Y",
+     "name": "standard deviations",
+     "constraint": ">0"
+    },
+    {
+     "symbol": "\\rho",
+     "name": "correlation",
+     "constraint": "-1<\\rho<1"
+    }
+   ],
+   "support": "\\mathbb{R}^2",
+   "formulas": [
+    {
+     "label": "Joint PDF (standard, μ = 0, σ = 1)",
+     "latex": "f(x,y)=\\frac{1}{2\\pi\\sqrt{1-\\rho^2}}\\exp\\!\\left(-\\frac{x^2-2\\rho xy+y^2}{2(1-\\rho^2)}\\right)"
+    },
+    {
+     "label": "Construction",
+     "latex": "X=Z_1,\\quad Y=\\rho Z_1+\\sqrt{1-\\rho^2}\\,Z_2,\\quad Z_1,Z_2\\ \\text{i.i.d. Normal}(0,1)"
+    },
+    {
+     "label": "Conditional distribution",
+     "latex": "Y\\mid X=x\\ \\sim\\ \\text{Normal}\\!\\left(\\mu_Y+\\rho\\frac{\\sigma_Y}{\\sigma_X}(x-\\mu_X),\\ \\sigma_Y^2(1-\\rho^2)\\right)"
+    },
+    {
+     "label": "Linear combinations",
+     "latex": "aX+bY\\sim\\text{Normal}\\!\\left(a\\mu_X+b\\mu_Y,\\ a^2\\sigma_X^2+b^2\\sigma_Y^2+2ab\\rho\\sigma_X\\sigma_Y\\right)"
+    },
+    {
+     "label": "Independence",
+     "latex": "\\rho=0\\iff X,Y\\ \\text{independent}"
+    }
+   ],
+   "mean": "(\\mu_X,\\ \\mu_Y)",
+   "variance": "Var(X)=\\sigma_X^2,\\ Var(Y)=\\sigma_Y^2,\\ Cov(X,Y)=\\rho\\sigma_X\\sigma_Y",
+   "conditions": [
+    "Marginals are normal and every linear combination aX + bY is normal."
+   ],
+   "uses": [
+    "Regression: best prediction of Y from X is $E(Y\\mid X)$, linear in x.",
+    "Probabilities of $aX+bY$ events: reduce to one normal.",
+    "For bivariate normals, uncorrelated means independent."
+   ],
+   "example": {
+    "problem": "(X, Y) is standard bivariate normal with ρ = 0.6. Find P(Y > 1 | X = 1) and Var(X + Y).",
+    "steps": [
+     "Conditional: $Y\\mid X=1\\sim$ Normal(0.6, 1 − 0.36 = 0.64), SD 0.8.",
+     "$P(Y>1\\mid X=1)=1-\\Phi((1-0.6)/0.8)=1-\\Phi(0.5)\\approx0.309$.",
+     "$Var(X+Y)=1+1+2\\cdot0.6=3.2$."
+    ],
+    "answer": "≈ 0.309, Var(X + Y) = 3.2"
+   },
+   "mistakes": [
+    "Conditional variance is $\\sigma_Y^2(1-\\rho^2)$: it does not depend on x.",
+    "Forgetting the $2ab\\,Cov$ term in $Var(aX+bY)$.",
+    "Assuming uncorrelated implies independent for non-normal variables."
+   ],
+   "related": [
+    "normal",
+    "covariance",
+    "correlation",
+    "conditional-density",
+    "linear-combination-normal"
+   ],
+   "pitman": [
+    {
+     "section": "6.5",
+     "note": "bivariate normal distribution, conditional distributions"
+    },
+    {
+     "section": "6.4",
+     "note": "covariance and correlation"
+    }
+   ],
+   "sympy": {
+    "type": "bivariate_normal"
+   }
+  }
+ ]
+}
