@@ -1,4 +1,4 @@
-"""Command line entry point: ``python -m dtu02405 import|serve|check|classify|stats``."""
+"""Command line entry point: ``python -m dtu02405 import|serve|check|index|model|classify|stats|readiness|ocr|bench``."""
 from __future__ import annotations
 
 import argparse
@@ -30,8 +30,26 @@ def main(argv: list[str] | None = None) -> int:
     st.add_argument("--level", choices=["section", "chapter"], default="section")
     st.add_argument("--csv", type=Path, help="also write the table to this CSV file")
     st.add_argument("--exclude-review", action="store_true", help="leave out questions flagged for review")
+    rdy = sub.add_parser("readiness", help="pre-exam readiness report; exits non-zero when not ready")
+    rdy.add_argument("--full", action="store_true", help="also verify the SHA-256 of every original file")
+    rdy.add_argument("--markdown", type=Path, metavar="OUT.md", help="also write the printable Markdown report")
+    rdy.add_argument("--json", action="store_true", help="print the report as JSON")
+    ocr = sub.add_parser("ocr", help="OCR pages of imported documents that have no text layer")
+    ocr.add_argument("--all-missing", action="store_true", help="every document whose text status is not full")
+    ocr.add_argument("--doc", type=int, nargs="+", default=[], metavar="ID", help="document ids")
+    ocr.add_argument("--force", action="store_true", help="re-OCR pages that were OCR'd before")
+    bench = sub.add_parser("bench", help="benchmark import, search latency and retrieval accuracy (read-only)")
+    bench.add_argument("--data-dir", dest="bench_data_dir", type=Path, help="library to benchmark")
+    bench.add_argument("--import", dest="bench_import", type=Path, help="import this folder into a temp dir first")
+    bench.add_argument("--json", dest="bench_json", type=Path, help="also write the results as JSON")
+    bench.add_argument("--queries", type=int, default=60, help="queries per query set (default 60)")
     args = parser.parse_args(argv)
 
+    if args.cmd == "bench":
+        offline.install()
+        from .bench import main as bench_main
+
+        return bench_main(args.bench_data_dir or args.data_dir, args.bench_import, args.bench_json, args.queries)
     settings = Settings.load(args.data_dir)
     if args.cmd == "model":
         from .search.cli import model_command
@@ -80,13 +98,33 @@ def main(argv: list[str] | None = None) -> int:
     if args.cmd == "stats":
         return _stats(settings, args)
 
+    if args.cmd == "readiness":
+        from .readiness import render_markdown, render_text, run_readiness
+
+        report = run_readiness(settings, full=args.full)
+        print(json.dumps(report, indent=2) if args.json else render_text(report))
+        if args.markdown:
+            args.markdown.write_text(render_markdown(report), encoding="utf-8")
+            print(f"report written to {args.markdown}")
+        return 1 if report["status"] == "fail" else 0
+
+    if args.cmd == "ocr":
+        from .ocr_cli import run_ocr
+
+        return run_ocr(connect(settings.db_path), settings, args.doc, args.all_missing, args.force)
+
     from .api.app import create_app
 
     app = create_app(settings)
     if args.cmd == "check":
-        from fastapi.testclient import TestClient
+        try:
+            from fastapi.testclient import TestClient  # needs httpx (dev extra)
+        except ImportError:
+            from .readiness import run_readiness
 
-        result = TestClient(app).get("/self-check").json()
+            result = run_readiness(settings)
+        else:
+            result = TestClient(app).get("/self-check").json()
         print(json.dumps(result, indent=2))
         return 0 if result["ok"] else 1
 

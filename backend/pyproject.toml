@@ -33,3 +33,6 @@ include = ["dtu02405*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+# Perf tests build a full-size synthetic collection (~1 min); opt in with `pytest -m perf`.
+markers = ["perf: performance budgets on a full-size synthetic collection (opt-in: pytest -m perf)"]
+addopts = '-m "not perf"'

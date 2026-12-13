@@ -9,6 +9,7 @@ import LibraryPage from "./pages/LibraryPage";
 import PracticePage from "./pages/PracticePage";
 import ProgressPage from "./pages/ProgressPage";
 import QuestionPage from "./pages/QuestionPage";
+import ReadinessPage from "./pages/ReadinessPage";
 import SearchPage from "./pages/SearchPage";
 
 const NAV = [
@@ -20,6 +21,7 @@ const NAV = [
   { to: "/progress", label: "Progress" },
   { to: "/library", label: "Library" },
   { to: "/import", label: "Import" },
+  { to: "/readiness", label: "Readiness" },
 ];
 
 export default function App() {
@@ -54,6 +56,7 @@ export default function App() {
         <Route path="/flashcards" element={<FlashcardsPage />} />
         <Route path="/exam-sim/*" element={<ExamSimPage />} />
         <Route path="/progress" element={<ProgressPage />} />
+        <Route path="/readiness" element={<ReadinessPage />} />
       </Routes>
     </div>
   );

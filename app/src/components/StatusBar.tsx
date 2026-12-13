@@ -1,16 +1,17 @@
-import { api } from "../api";
-import { useAsync } from "../useAsync";
+import OfflineIndicator, { useReadinessPoll } from "./OfflineIndicator";
 
-/** Offline self-check summary; shown on every screen so problems are visible before the exam. */
+/** Offline/readiness indicator plus library counts; shown on every screen so problems are visible before the exam. */
 export default function StatusBar() {
-  const { data, error } = useAsync(() => api.selfCheck(), []);
-  if (error) return <span className="text-xs text-red-700">Backend not reachable</span>;
-  if (!data) return <span className="text-xs text-slate-400">Checking…</span>;
-  const failed = Object.entries(data.checks).filter(([, ok]) => !ok).map(([k]) => k.replaceAll("_", " "));
+  const { report, error } = useReadinessPoll();
+  const c = report?.counts;
   return (
-    <span className={`text-xs ${data.ok ? "text-emerald-700" : "text-amber-700"}`} title={data.data_dir}>
-      {data.ok ? "Offline ready" : `Check: ${failed.join(", ")}`} · {data.counts.source_document ?? 0} documents ·{" "}
-      {data.counts.question ?? 0} questions · {data.counts.official_answer ?? 0} official answers
+    <span className="flex flex-wrap items-center gap-2">
+      <OfflineIndicator report={report} error={error} />
+      {c && (
+        <span className="text-xs text-slate-500">
+          {c.source_document ?? 0} documents · {c.question ?? 0} questions · {c.official_answer ?? 0} official answers
+        </span>
+      )}
     </span>
   );
 }
