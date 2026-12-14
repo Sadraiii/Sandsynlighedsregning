@@ -1,67 +1,104 @@
-# DTU 02405 Sandsynlighedsregning: offline study app
+# DTU 02405 Probability: offline study app
 
-A desktop app for DTU course 02405 (Probability, autumn 2026) that works with no
-internet connection. Its main job is exam use: paste a question, and the app
-finds the matching question in the past-exam archive, shows the official
-answer, and opens the official worked solution page that shows **how to get
-there**, with a citation to the document and page for everything it shows.
+This is a study app for the DTU course 02405 Probability (Sandsynlighedsregning).
+It runs on your own computer and works without internet, so you can use it
+during the exam.
 
-It is not a chatbot. It never invents an answer: if no official answer has been
-imported for a question, it says so.
+**What it is for:** during the exam, you paste or type a question and the app
+finds the same kind of question in old exams and course material. It shows the
+official answer and, more importantly, **how to get there**: the worked
+solution page, the method, and a reference (document and page) for everything
+it shows.
 
-## What works now (Phase 1)
+It is not a chatbot and never makes up an answer. If there is no official
+answer for a question, it tells you so.
 
-- **Search**: paste a question straight from an exam PDF (accent and fraction
-  artefacts such as `p˚a` and `1 5` are handled) or type keywords. Results show
-  matching exam questions with their official answer, plus matching pages in
-  every document (slides, newsletters, exercise solutions ...). Filters for
-  source type, language and year.
-- **Question view**: the question verbatim with its options, the official answer
-  highlighted, every official source for it (answer key, worked solution), and
-  the worked solution page text, with a link to the original PDF page.
-- **Exam archive**: 20 sittings (2003 to 2025 plus two practice exams), 720
-  questions in Danish and English, official answers for 689 of them.
-- **Library**: every imported document with category, Pitman section, language,
-  page count, text status (full / partial / needs OCR) and source priority.
-- **Import**: import a folder; identical files are skipped; an indexing report
-  lists every file that needs attention (scanned pages without text, questions
-  whose layout could not be parsed, missing or conflicting answers).
-- **Offline guard**: the backend refuses any outbound connection; the status
-  bar shows the self-check on every screen.
-- **Pre-exam readiness**: a header badge (green / amber / red) on every screen
-  and a Readiness page that checks the guard, database, search index, every
-  original file (optionally by SHA-256), answer coverage, OCR and the math
-  engine, and saves a printable report (`python -m dtu02405 readiness --full`).
+## How to start it (Windows)
 
-See [docs/ROADMAP.md](docs/ROADMAP.md) for what comes next (problem solver,
-formula reference, learning mode, OCR, semantic search).
+You need two free programs installed once:
 
-## Quick start: double-click `run.bat`
+- **Python 3.11 or newer** from https://www.python.org/downloads/ (tick
+  "Add python.exe to PATH" during install)
+- **Node.js (LTS)** from https://nodejs.org/
 
-With Python 3.11+ and Node.js installed, double-click `run.bat` in the repository
-folder. The first run (needs internet) creates `backend\.venv`, installs the
-Python and npm packages, imports the course files from
-`Documents\DTU-02405\sources`, downloads the search model and builds the index.
-Every later run just starts the backend and opens the app in your browser at
-http://127.0.0.1:5173, fully offline.
+Then:
 
-Options: `run.bat -Desktop` (Tauri window, needs Rust), `run.bat -Sources <folder>`
-(other import folder), `run.bat -Reimport` (import new files again).
+1. Get the latest version of this repository (`git pull` on the `main` branch,
+   or download it as a zip from GitHub).
+2. Put the course PDFs in `Documents\DTU-02405\sources` (see
+   [Getting the course files](#getting-the-course-files)).
+3. **Double-click `run.bat`** in the repository folder.
 
-## Install (Windows, no Python needed)
+The app opens in your browser at http://127.0.0.1:5173.
 
-Download the installer from GitHub Actions: **Actions > Windows installer >**
-latest green run > artifact **dtu02405-windows-installer** (a zip with
-`DTU 02405_<version>_x64-setup.exe`). Run it; it installs for your user only (no
-admin rights) and contains everything: the backend, Tesseract OCR with English
-and Danish, and the WebView2 runtime, so it also works on a machine with no
-internet. SmartScreen may warn because it is not code-signed (**More info > Run
-anyway**). Then import your course folder from the Import page.
+**The first start needs internet** and takes a few minutes. It installs what
+the app needs, imports your course files and downloads the search model
+(about 470 MB). **Every start after that works fully offline** and is quick.
 
-Build it yourself, data/log locations and the offline check after install:
-[docs/PACKAGING.md](docs/PACKAGING.md).
+Two small windows open in the background (the backend and the user
+interface). Leave them open while you use the app; close them to stop it.
 
-## Development quick start (Windows)
+### Before the exam
+
+Open the **Readiness** page (click the coloured badge in the header, or
+http://127.0.0.1:5173/#/readiness). Green means everything works offline.
+Do this at home, with internet off, so there are no surprises on exam day.
+
+### Options for run.bat
+
+| Command | What it does |
+| --- | --- |
+| `run.bat -Reimport` | Import the sources folder again after you add new files (duplicates are skipped) |
+| `run.bat -Sources D:\pdfs` | Import from another folder instead of `Documents\DTU-02405\sources` |
+| `run.bat -Desktop` | Open it as a desktop window instead of in the browser (needs Rust; first build is slow) |
+
+## What you can do in the app
+
+| Page | What it does |
+| --- | --- |
+| **Search** | Paste a question straight from an exam PDF, or type keywords. Finds similar exam questions with their official answers, plus matching pages in slides, newsletters and exercise solutions. Filter by source, language and year. |
+| **Problem solver** | Recognises the type of problem, lists the method step by step with references, and computes the result. |
+| **Exam archive** | All past exams (2003 to 2025 plus practice exams, about 720 questions in Danish and English) with official answers. |
+| **Formulas** | Distribution and formula reference using the course book's (Pitman's) notation. |
+| **Practice** | Practise exam questions by topic and difficulty, with hints before the solution. |
+| **Flashcards** | Definitions, formulas and distributions with spaced repetition. |
+| **Exam simulator** | 30 questions, options 1 to 6 (6 = "ved ikke"), +5/-1 scoring, timer and explanations. |
+| **Progress** | Your weak topics and what to practise next. |
+| **Library** | Every imported document and whether its text could be read. |
+| **Import** | Add more course files and see which files need attention. |
+| **Readiness** | Checks that everything works offline before the exam. |
+
+## Getting the course files
+
+The course material is copyrighted by DTU and the authors, so it is **not** in
+this repository. Download it from the course website
+(www2.imm.dtu.dk/courses/02405/) while you have internet, and put it in
+`Documents\DTU-02405\sources`.
+
+- `docs/research/source_inventory.csv` lists every known file and its URL.
+- `docs/research/manual_import_tasks.csv` lists files you cannot download
+  directly (some old exams, the Pitman textbook) and what to do about them.
+
+## Troubleshooting
+
+- **"Python is not installed" or "Node.js is not installed"**: install it
+  (links above), then double-click `run.bat` again.
+- **"pip install failed" or "npm ci failed"**: you are probably offline. The
+  first start needs internet.
+- **Search model download failed**: search still works with a simpler
+  fallback. Run `run.bat` again when you are online.
+- **Search finds nothing**: no course files were imported. Put them in
+  `Documents\DTU-02405\sources` and run `run.bat -Reimport`, or use the
+  Import page.
+
+Your data is stored in `%APPDATA%\dtu02405` (the database plus a read-only
+copy of every imported file).
+
+---
+
+## For developers: manual setup
+
+You only need this if you do not want to use `run.bat`.
 
 Requirements: Python 3.11+, Node 20+, and for the desktop window the
 [Tauri prerequisites](https://tauri.app/start/prerequisites/) (Rust, WebView2).
@@ -73,43 +110,49 @@ python -m venv .venv
 .venv\Scripts\activate
 pip install -e ".[dev]"
 
-# 2. Import the course files you downloaded (see "Getting the course files")
+# 2. Import the course files and set up search
 python -m dtu02405 import C:\Users\<you>\Documents\DTU-02405\sources
-python -m dtu02405 model fetch    # once, with internet: semantic search model (~470 MB)
-python -m dtu02405 index          # embed the archive (import does this too)
-python -m dtu02405 check          # self-check, prints JSON
+python -m dtu02405 model fetch    # once, with internet: search model (~470 MB)
+python -m dtu02405 index          # build the search index (import does this too)
+python -m dtu02405 check          # offline self-check, prints JSON
 
-# 3. Desktop app (starts the backend itself)
+# 3a. Browser version: start the backend (port 8765) and the UI
+python -m dtu02405 serve          # in one terminal, from backend\
+npm install; npm run dev          # in another terminal, from app\
+# then open http://127.0.0.1:5173
+
+# 3b. Or the desktop window (starts the backend itself)
 cd ..\app
 npm install
 $env:DTU02405_PYTHON = "$PWD\..\backend\.venv\Scripts\python.exe"
 npm run tauri dev
 ```
 
-Without Rust you can run the same UI in a browser: start the backend with
-`python -m dtu02405 serve` and the UI with `npm run dev`, then open
-http://127.0.0.1:5173.
+Other commands: `python -m dtu02405 readiness --full` (printable pre-exam
+report), `ocr --all-missing` (read scanned pages), `classify`, `stats`, `bench`.
+Run `python -m dtu02405 --help` for the full list.
 
-Data lives in `%APPDATA%\dtu02405` (override with `DTU02405_DATA` or
-`--data-dir`): `library.sqlite3` plus a read-only copy of every imported file.
+The data folder can be changed with the `DTU02405_DATA` environment variable
+or `--data-dir`.
 
-## Getting the course files
+### Windows installer
 
-The course material is copyrighted by DTU and the authors, so it is **not** in
-this repository. Download it from the course site while you have internet
-(www2.imm.dtu.dk/courses/02405/), then import the folder.
-`docs/research/source_inventory.csv` lists every known file and URL, and
-`docs/research/manual_import_tasks.csv` lists files that are not publicly
-reachable (old exams behind 403, the Pitman textbook) and what to do about them.
+A Windows installer (no Python or Node needed, includes OCR) is built by
+GitHub Actions: **Actions > Windows installer >** latest green run > artifact
+**dtu02405-windows-installer**. It is not code-signed, so SmartScreen may warn
+(**More info > Run anyway**). Building it yourself:
+[docs/PACKAGING.md](docs/PACKAGING.md).
 
-## Repository layout
+### Repository layout
 
 | Path | What |
 | --- | --- |
-| `backend/dtu02405/` | Python backend: import, parsing, SQLite + FTS5 search, FastAPI |
+| `run.bat`, `run.ps1` | One-click setup and start on Windows |
+| `backend/dtu02405/` | Python backend: import, parsing, search, problem solver, API |
 | `backend/tests/` | pytest suite (synthetic PDFs, no course material) |
-| `app/src/` | React + TypeScript + Tailwind UI |
+| `app/src/` | React + TypeScript user interface |
 | `app/src-tauri/` | Tauri desktop shell that starts the backend |
-| `docs/` | Developer guide, roadmap, research inventory |
+| `docs/` | Developer guide, roadmap, solver notes, research inventory |
 
-Developer details: [docs/DEVELOPER.md](docs/DEVELOPER.md). Open work: [TODO.md](TODO.md).
+More: [docs/DEVELOPER.md](docs/DEVELOPER.md), [docs/ROADMAP.md](docs/ROADMAP.md),
+[docs/SOLVER.md](docs/SOLVER.md), [TODO.md](TODO.md).
